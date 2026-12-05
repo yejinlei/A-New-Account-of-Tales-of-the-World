@@ -139,5 +139,100 @@ themeData.themes.forEach(t => {
   lines.push(`    rdfs:comment "${esc(t.desc)} 全书命中 ${t.hitCount} 则（占比 ${t.ratio}%），核心分布于：${esc(t.topChapters.slice(0, 3).map(c => c.name).join('、'))}。"@zh .`);
 });
 
+// === 5.9 故事条目本体论（全部 1,128 则 Entry 实例）===
+// 数据由 tools/gen_entry_ontology.js 生成（临时模块 _entry_ontology_tmp.js）
+const entryData = require('./_entry_ontology_tmp.js');
+const { entries, summary } = entryData;
+
+// 人物 IRI 映射：已知 16 人用 data.persons 的 ss:Person_{id}，新匹配人物自动生成 ss:Person_ext_{N}
+const personIriByCanon = {};
+for (const p of data.persons) personIriByCanon[p.name] = `ss:Person_${p.id}`;
+const extPersons = []; // 新人物（正名 → IRI）
+const seenExt = new Set();
+for (const e of entries) {
+  for (const p of e.persons || []) {
+    if (!personIriByCanon[p] && !seenExt.has(p)) {
+      seenExt.add(p);
+      const n = extPersons.length + 1;
+      personIriByCanon[p] = `ss:Person_ext_${String(n).padStart(2, '0')}`;
+      extPersons.push(p);
+    }
+  }
+}
+// 章节 IRI：原文顺序 id（1..36）→ ss:Chapter_XX
+const chapterIriByKey = {};
+const chapterIriById = {};
+for (const ch of data.chapters) {
+  const iri = `ss:Chapter_${String(ch.id).padStart(2, '0')}`;
+  chapterIriById[ch.id] = iri;
+}
+for (const e of entries) chapterIriByKey[e.chapter] = chapterIriById[parseInt(e.chapterId, 10)];
+// 成语 IRI：data.idioms 数组索引 → ss:Idiom_XX
+const idiomIriByName = {};
+data.idioms.forEach((id, idx) => { idiomIriByName[id.name] = `ss:Idiom_${String(idx + 1).padStart(2, '0')}`; });
+
+// 地点 IRI：data.places 按 name 映射；未收录地点自动生成 ss:Place_ext_N
+const placeIriByName = {};
+for (const pl of data.places) placeIriByName[pl.name] = `ss:Place_${pl.id}`;
+const extPlaces = [];
+const seenPlace = new Set();
+for (const e of entries) {
+  for (const pl of e.places || []) {
+    if (!placeIriByName[pl] && !seenPlace.has(pl)) {
+      seenPlace.add(pl);
+      placeIriByName[pl] = `ss:Place_ext_${String(extPlaces.length + 1).padStart(2, '0')}`;
+      extPlaces.push(pl);
+    }
+  }
+}
+
+// 输出新匹配人物（扩充 ABox，使 involvesPerson 可指向完整个体）
+if (extPersons.length) {
+  lines.push('');
+  lines.push(`# 5.9.0 故事本体新匹配人物（${extPersons.length} 人，由 1,128 则语料自动抽取）`);
+  extPersons.forEach((p, idx) => {
+    lines.push(`${personIriByCanon[p]} a ss:Person, owl:NamedIndividual ;`);
+    lines.push(`    rdfs:label "${esc(p)}"@zh ;`);
+    lines.push(`    rdfs:comment "《世说新语》故事本体论自动抽取人物。"@zh .`);
+  });
+}
+
+// 输出新匹配地点（扩充 ABox，使 locatedIn 可指向完整个体）
+if (extPlaces.length) {
+  lines.push('');
+  lines.push(`# 5.9.0b 故事本体新匹配地点（${extPlaces.length} 处，由 1,128 则语料自动抽取）`);
+  extPlaces.forEach((pl) => {
+    lines.push(`${placeIriByName[pl]} a ss:Place, owl:NamedIndividual ;`);
+    lines.push(`    rdfs:label "${esc(pl)}"@zh ;`);
+    lines.push(`    rdfs:comment "《世说新语》故事本体论自动抽取地点。"@zh .`);
+  });
+}
+
+// 输出全部 Entry 实例
+lines.push('');
+lines.push(`# 5.9 故事条目本体（${entries.length} 则 Entry 实例）`);
+lines.push('# 每条：entryText + belongsToChapter + involvesPerson + locatedIn + spawnsIdiom + embodiesEthos');
+for (const e of entries) {
+  const rel = [];
+  if (chapterIriByKey[e.chapter]) rel.push(`    ss:belongsToChapter ${chapterIriByKey[e.chapter]} ;`);
+  (e.persons || []).forEach((p) => {
+    if (personIriByCanon[p]) rel.push(`    ss:involvesPerson ${personIriByCanon[p]} ;`);
+  });
+  (e.places || []).forEach((pl) => {
+    if (placeIriByName[pl]) rel.push(`    ss:locatedIn ${placeIriByName[pl]} ;`);
+  });
+  if (e.idiom && idiomIriByName[e.idiom]) rel.push(`    ss:spawnsIdiom ${idiomIriByName[e.idiom]} ;`);
+  (e.themes || []).forEach((t) => { rel.push(`    ss:embodiesEthos ${t} ;`); });
+
+  lines.push(`${e.id} a ss:Entry, owl:NamedIndividual ;`);
+  lines.push(`    rdfs:label "《世说新语·${e.chapter}》第${e.seq}则"@zh ;`);
+  lines.push(`    ss:chapterName "${esc(e.chapter)}"@zh ;`);
+  lines.push(`    ss:entrySeq "${e.seq}"^^xsd:integer ;`);
+  if (rel.length) lines.push(rel.join('\n'));
+  lines.push(`    ss:entryText "${esc(e.text)}"@zh .`);
+}
+
 fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
 console.log(`Generated full TBox+ABox ${outPath} (${lines.length} lines).`);
+console.log(`  - Entry 实例：${entries.length} 则（人物关联 ${summary.withPersons}、主题关联 ${summary.withTheme}、成语 ${summary.withIdiom}）`);
+console.log(`  - 新匹配人物：${extPersons.length} 人`);

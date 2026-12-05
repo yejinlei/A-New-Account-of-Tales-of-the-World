@@ -578,7 +578,64 @@ const SHISHUO_APP = (() => {
           </tbody>
         </table>
       </section>
+
+      ${typeof SHISHUO_ENTRY_ONTOLOGY !== 'undefined' ? `
+      <section class="ancient-box mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="ink-title text-lg">四、故事条目本体 ABox（ss:Entry · 全本 ${SHISHUO_ENTRY_ONTOLOGY.totalEntries} 则）</h2>
+            <p class="text-xs text-gray-600 mt-1">全部 1128 则故事均已实例化为 <code>ss:Entry</code>，通过 <code>belongsToChapter / involvesPerson / locatedIn / spawnsIdiom / embodiesEthos</code> 关联章节、人物、地点、成语与主题。</p>
+          </div>
+          <div class="text-sm">
+            <span class="badge badge-celadon">人物关联 ${SHISHUO_ENTRY_ONTOLOGY.entries.filter(e=>e.persons.length).length} 则</span>
+            <span class="badge badge-default">地点关联 ${SHISHUO_ENTRY_ONTOLOGY.entries.filter(e=>e.places.length).length} 则</span>
+            <span class="badge badge-seal">成语 ${SHISHUO_ENTRY_ONTOLOGY.idioms.filter(i=>i.source).length} 条</span>
+          </div>
+        </div>
+        <input id="entry-search" placeholder="🔍 检索 1128 则故事（门类 / 人物 / 成语 / 主题 / 原文关键字）……"
+          class="px-3 py-2 border rounded w-full mb-4" style="border-color:var(--border-wood); background:var(--card-bg); font-size:14px;">
+        <div id="entry-count" class="text-xs text-gray-500 mb-2">共 ${SHISHUO_ENTRY_ONTOLOGY.totalEntries} 则</div>
+        <div id="entry-grid" class="card-grid"></div>
+      </section>
+      ` : ''}
     `;
+
+    // 故事条目本体检索与渲染
+    if (typeof SHISHUO_ENTRY_ONTOLOGY !== 'undefined') {
+      const eo = SHISHUO_ENTRY_ONTOLOGY;
+      const grid = document.getElementById('entry-grid');
+      const input = document.getElementById('entry-search');
+      const count = document.getElementById('entry-count');
+      const ALL = eo.entries;
+
+      function renderEntries(q) {
+        const kw = (q || '').trim();
+        const list = kw
+          ? ALL.filter(e =>
+              e.chapter.includes(kw) || e.text.includes(kw) ||
+              e.persons.some(p => p.includes(kw)) ||
+              e.idiom.includes(kw) ||
+              e.themes.some(t => t.includes(kw)))
+          : ALL.slice(0, 60);
+        count.textContent = kw ? `命中 ${list.length} 则（全本 ${ALL.length} 则）` : `默认展示前 60 则，输入关键词可检索全部 ${ALL.length} 则`;
+        grid.innerHTML = list.map(e => `
+          <div class="card">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="badge badge-celadon">${esc(e.chapter)} · 第${e.seq}则</span>
+              ${e.idiom ? `<span class="badge badge-seal">成语·${esc(e.idiom)}</span>` : ''}
+            </div>
+            <div class="text-xs leading-6" style="color: var(--ink-muted);">${esc(e.text)}</div>
+            <div class="mt-2 pt-2 border-t border-gray-200 text-xs">
+              ${e.persons.length ? `<div class="mb-1"><span class="font-semibold" style="color:var(--celadon);">人物：</span>${e.persons.map(p=>`<span class="badge badge-default">${esc(p)}</span>`).join('')}</div>` : ''}
+              ${e.places.length ? `<div class="mb-1"><span class="font-semibold" style="color:var(--celadon);">地点：</span>${e.places.map(p=>`<span class="badge badge-default">${esc(p)}</span>`).join('')}</div>` : ''}
+              ${e.themes.length ? `<div><span class="font-semibold" style="color:var(--celadon);">主题：</span>${e.themes.map(t=>`<span class="badge badge-fact">${esc(t.replace('ss:Theme_',''))}</span>`).join('')}</div>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      renderEntries('');
+      if (input) input.oninput = (e) => renderEntries(e.target.value);
+    }
   }
 
   // ========== 5. 学术研究 (research.html) ==========

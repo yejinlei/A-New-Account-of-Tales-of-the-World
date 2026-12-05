@@ -9,3 +9,6 @@ pdf/meipi_sheets/
 Thumbs.db
 .DS_Store
 node_modules/
+
+# 构建中间产物（由 gen_entry_ontology.js 生成，供 gen_ttl.js 消费）
+tools/_entry_ontology_tmp.js
