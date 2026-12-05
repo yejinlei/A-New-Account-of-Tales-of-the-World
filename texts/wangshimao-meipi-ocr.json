@@ -1,0 +1,786 @@
+{
+  "edition": "明万历九年乔懋敬刊·王世懋批点本",
+  "total_meipi": 130,
+  "items": [
+    {
+      "page": 26,
+      "file": "meipi_p0026.png",
+      "text": "叔度查是E一",
+      "confidence": 0.718
+    },
+    {
+      "page": 38,
+      "file": "meipi_p0038.png",
+      "text": "晚節心握竿前李核",
+      "confidence": 0.74
+    },
+    {
+      "page": 42,
+      "file": "meipi_p0042.png",
+      "text": "乃禾答奴二以入祖如故妞王於考此光换平排行始禄得北",
+      "confidence": 0.877
+    },
+    {
+      "page": 44,
+      "file": "meipi_p0044.png",
+      "text": "難萬不式川全世可势系少一高本树何不大欲必寫周之公人今殺成中興建是為不情",
+      "confidence": 0.845
+    },
+    {
+      "page": 48,
+      "file": "meipi_p0048.png",
+      "text": "年故爲盛",
+      "confidence": 0.778
+    },
+    {
+      "page": 51,
+      "file": "meipi_p0051.png",
+      "text": "得入见子無无律有尚離平者此書主婚得宋故敬奉敬德楚遗子以甚之不過",
+      "confidence": 0.858
+    },
+    {
+      "page": 59,
+      "file": "meipi_p0059.png",
+      "text": "愿之孝·廉人無完行",
+      "confidence": 0.77
+    },
+    {
+      "page": 62,
+      "file": "meipi_p0062.png",
+      "text": "不如此两段可播言語",
+      "confidence": 0.921
+    },
+    {
+      "page": 74,
+      "file": "meipi_p0074.png",
+      "text": "朝之不传云贵俑平金死以病六始毒悟往散族",
+      "confidence": 0.942
+    },
+    {
+      "page": 75,
+      "file": "meipi_p0075.png",
+      "text": "具嵇石但一中經知故此知中世事有郎人",
+      "confidence": 0.963
+    },
+    {
+      "page": 84,
+      "file": "meipi_p0084.png",
+      "text": "馬太原人當土風之如此",
+      "confidence": 0.878
+    },
+    {
+      "page": 85,
+      "file": "meipi_p0085.png",
+      "text": "千里湖名轉沿华匹",
+      "confidence": 0.719
+    },
+    {
+      "page": 88,
+      "file": "meipi_p0088.png",
+      "text": "音面聆者",
+      "confidence": 0.867
+    },
+    {
+      "page": 97,
+      "file": "meipi_p0097.png",
+      "text": "今史虎是勤健子",
+      "confidence": 0.699
+    },
+    {
+      "page": 101,
+      "file": "meipi_p0101.png",
+      "text": "合究俞自见",
+      "confidence": 0.679
+    },
+    {
+      "page": 112,
+      "file": "meipi_p0112.png",
+      "text": "此在榭自",
+      "confidence": 0.78
+    },
+    {
+      "page": 122,
+      "file": "meipi_p0122.png",
+      "text": "殊汤子厚",
+      "confidence": 0.798
+    },
+    {
+      "page": 132,
+      "file": "meipi_p0132.png",
+      "text": "輕得既7重妖可若浮",
+      "confidence": 0.952
+    },
+    {
+      "page": 140,
+      "file": "meipi_p0140.png",
+      "text": "濱公雅士巩不需爾",
+      "confidence": 0.727
+    },
+    {
+      "page": 141,
+      "file": "meipi_p0141.png",
+      "text": "人似味不排",
+      "confidence": 0.793
+    },
+    {
+      "page": 152,
+      "file": "meipi_p0152.png",
+      "text": "文能言，坐帝安簡石以爲流其崇此",
+      "confidence": 0.82
+    },
+    {
+      "page": 159,
+      "file": "meipi_p0159.png",
+      "text": "令人畏至那得不為所中开",
+      "confidence": 0.83
+    },
+    {
+      "page": 161,
+      "file": "meipi_p0161.png",
+      "text": "明老莊退身_一止舍恐非木名",
+      "confidence": 0.76
+    },
+    {
+      "page": 166,
+      "file": "meipi_p0166.png",
+      "text": "片機語北名理甚精",
+      "confidence": 0.792
+    },
+    {
+      "page": 172,
+      "file": "meipi_p0172.png",
+      "text": "出仰",
+      "confidence": 0.656
+    },
+    {
+      "page": 173,
+      "file": "meipi_p0173.png",
+      "text": "默公然况它人乎",
+      "confidence": 0.895
+    },
+    {
+      "page": 174,
+      "file": "meipi_p0174.png",
+      "text": "此言到善攻不能已之墨守",
+      "confidence": 0.826
+    },
+    {
+      "page": 175,
+      "file": "meipi_p0175.png",
+      "text": "等政不必韭似癫",
+      "confidence": 0.8
+    },
+    {
+      "page": 177,
+      "file": "meipi_p0177.png",
+      "text": "何至作封罩",
+      "confidence": 0.841
+    },
+    {
+      "page": 179,
+      "file": "meipi_p0179.png",
+      "text": "鲜奇可此偷一種",
+      "confidence": 0.802
+    },
+    {
+      "page": 181,
+      "file": "meipi_p0181.png",
+      "text": "意大乘最上乘總早11乘故云T人俞",
+      "confidence": 0.68
+    },
+    {
+      "page": 186,
+      "file": "meipi_p0186.png",
+      "text": "此亦豆是理于谈",
+      "confidence": 0.788
+    },
+    {
+      "page": 188,
+      "file": "meipi_p0188.png",
+      "text": "明問答但名言名言",
+      "confidence": 0.972
+    },
+    {
+      "page": 196,
+      "file": "meipi_p0196.png",
+      "text": "大不可",
+      "confidence": 0.813
+    },
+    {
+      "page": 198,
+      "file": "meipi_p0198.png",
+      "text": "强作去聲今浴語",
+      "confidence": 0.908
+    },
+    {
+      "page": 199,
+      "file": "meipi_p0199.png",
+      "text": "上以玄另以文了上條文出一",
+      "confidence": 0.859
+    },
+    {
+      "page": 202,
+      "file": "meipi_p0202.png",
+      "text": "思三腻安止非传重安肆持此不是乃思一人序朽爾而卢彈薄士時何耳思不人足士故傅於售",
+      "confidence": 0.847
+    },
+    {
+      "page": 210,
+      "file": "meipi_p0210.png",
+      "text": "妙鼓得二字殊",
+      "confidence": 0.992
+    },
+    {
+      "page": 211,
+      "file": "meipi_p0211.png",
+      "text": "等丽爾所免一理當毕乃時",
+      "confidence": 0.763
+    },
+    {
+      "page": 214,
+      "file": "meipi_p0214.png",
+      "text": "語難能相此知我者亦名然算解1",
+      "confidence": 0.954
+    },
+    {
+      "page": 216,
+      "file": "meipi_p0216.png",
+      "text": "鞍此語最",
+      "confidence": 0.868
+    },
+    {
+      "page": 217,
+      "file": "meipi_p0217.png",
+      "text": "利而己汾事古文人恨自",
+      "confidence": 0.86
+    },
+    {
+      "page": 220,
+      "file": "meipi_p0220.png",
+      "text": "行散行骤",
+      "confidence": 0.87
+    },
+    {
+      "page": 228,
+      "file": "meipi_p0228.png",
+      "text": "正临地宣循心首款不川稍下不為督楼以亦以知所為此富陳虚乎方以或言以居華",
+      "confidence": 0.846
+    },
+    {
+      "page": 230,
+      "file": "meipi_p0230.png",
+      "text": "丰全",
+      "confidence": 0.614
+    },
+    {
+      "page": 239,
+      "file": "meipi_p0239.png",
+      "text": "何外名杜戚士元方豪济干",
+      "confidence": 0.907
+    },
+    {
+      "page": 240,
+      "file": "meipi_p0240.png",
+      "text": "秀何何叔南乃戚物不名方以爭王羊去士正慢富惯渠耶镇者名",
+      "confidence": 0.903
+    },
+    {
+      "page": 241,
+      "file": "meipi_p0241.png",
+      "text": "故是長潮不方此正嘉之抗却得云强",
+      "confidence": 0.844
+    },
+    {
+      "page": 249,
+      "file": "meipi_p0249.png",
+      "text": "會世此此无以王思阮充意故宣衡有文",
+      "confidence": 0.887
+    },
+    {
+      "page": 252,
+      "file": "meipi_p0252.png",
+      "text": "智傲郑伯无仁仲正正狠關方",
+      "confidence": 0.795
+    },
+    {
+      "page": 253,
+      "file": "meipi_p0253.png",
+      "text": "然得無過",
+      "confidence": 0.814
+    },
+    {
+      "page": 255,
+      "file": "meipi_p0255.png",
+      "text": "是或當作元帝",
+      "confidence": 0.96
+    },
+    {
+      "page": 257,
+      "file": "meipi_p0257.png",
+      "text": "叙事如畫可目正",
+      "confidence": 0.754
+    },
+    {
+      "page": 259,
+      "file": "meipi_p0259.png",
+      "text": "相末年人意扳義在大诸介",
+      "confidence": 0.816
+    },
+    {
+      "page": 260,
+      "file": "meipi_p0260.png",
+      "text": "正氣語乃竹爾許巧妙",
+      "confidence": 0.795
+    },
+    {
+      "page": 261,
+      "file": "meipi_p0261.png",
+      "text": "耶那计得得懷之方凤关正憾此語不当重1",
+      "confidence": 0.796
+    },
+    {
+      "page": 262,
+      "file": "meipi_p0262.png",
+      "text": "陶二众尚一免是一檀鼠上便人梅奪动方吉而陶可收核正宣拜私紀擅欺纪石放账無",
+      "confidence": 0.809
+    },
+    {
+      "page": 264,
+      "file": "meipi_p0264.png",
+      "text": "秋义為安語蕴藉似工公",
+      "confidence": 0.666
+    },
+    {
+      "page": 265,
+      "file": "meipi_p0265.png",
+      "text": "當以使君受句義自明道人乃籍主名卿拒",
+      "confidence": 0.902
+    },
+    {
+      "page": 266,
+      "file": "meipi_p0266.png",
+      "text": "出多尚秘老郎故以作郎寫第引别傅寶述之方",
+      "confidence": 0.882
+    },
+    {
+      "page": 267,
+      "file": "meipi_p0267.png",
+      "text": "孫多行地累受此辱屹何典方",
+      "confidence": 0.86
+    },
+    {
+      "page": 271,
+      "file": "meipi_p0271.png",
+      "text": "是不平語崔以面儿浮所订以照始膨一口大度凝",
+      "confidence": 0.715
+    },
+    {
+      "page": 272,
+      "file": "meipi_p0272.png",
+      "text": "子敬故慕世二人必须其",
+      "confidence": 0.865
+    },
+    {
+      "page": 274,
+      "file": "meipi_p0274.png",
+      "text": "證更委此亦得",
+      "confidence": 0.851
+    },
+    {
+      "page": 279,
+      "file": "meipi_p0279.png",
+      "text": "夏侯故雅县1.然得無薄小山自是队市阿開雅量",
+      "confidence": 0.753
+    },
+    {
+      "page": 282,
+      "file": "meipi_p0282.png",
+      "text": "間當当之解似云默受",
+      "confidence": 0.872
+    },
+    {
+      "page": 303,
+      "file": "meipi_p0303.png",
+      "text": "能是人不谊至K",
+      "confidence": 0.731
+    },
+    {
+      "page": 305,
+      "file": "meipi_p0305.png",
+      "text": "，余放别動手傅舆年叛不交少乃福父智淤太明初交J.",
+      "confidence": 0.833
+    },
+    {
+      "page": 307,
+      "file": "meipi_p0307.png",
+      "text": "公藏更别史云一下当國羊公征德更住",
+      "confidence": 0.789
+    },
+    {
+      "page": 308,
+      "file": "meipi_p0308.png",
+      "text": "无容阿斥之語是也",
+      "confidence": 0.727
+    },
+    {
+      "page": 311,
+      "file": "meipi_p0311.png",
+      "text": "可死耳如壁得人此质定欺會",
+      "confidence": 0.922
+    },
+    {
+      "page": 316,
+      "file": "meipi_p0316.png",
+      "text": "駕驭劉桓識豐浩可王",
+      "confidence": 0.793
+    },
+    {
+      "page": 319,
+      "file": "meipi_p0319.png",
+      "text": "史墅姓蒲命竹北郎蒲石是符也待正虎時正不得云饺",
+      "confidence": 0.9
+    },
+    {
+      "page": 329,
+      "file": "meipi_p0329.png",
+      "text": "只解",
+      "confidence": 0.975
+    },
+    {
+      "page": 334,
+      "file": "meipi_p0334.png",
+      "text": "言如然有言不勝子巴敬居父王月濟實有父處",
+      "confidence": 0.836
+    },
+    {
+      "page": 350,
+      "file": "meipi_p0350.png",
+      "text": "逢萌梅福彈可凝",
+      "confidence": 0.736
+    },
+    {
+      "page": 352,
+      "file": "meipi_p0352.png",
+      "text": "1得见爲幸不二言沉沈記深字深沉涉能兄此谈為按生",
+      "confidence": 0.849
+    },
+    {
+      "page": 358,
+      "file": "meipi_p0358.png",
+      "text": "約叛臣何不足贵",
+      "confidence": 0.836
+    },
+    {
+      "page": 362,
+      "file": "meipi_p0362.png",
+      "text": "存是贼意耳",
+      "confidence": 0.99
+    },
+    {
+      "page": 366,
+      "file": "meipi_p0366.png",
+      "text": "一十",
+      "confidence": 0.524
+    },
+    {
+      "page": 384,
+      "file": "meipi_p0384.png",
+      "text": "不言劉开言于敬基",
+      "confidence": 0.812
+    },
+    {
+      "page": 392,
+      "file": "meipi_p0392.png",
+      "text": "似得之耳未亦",
+      "confidence": 0.96
+    },
+    {
+      "page": 394,
+      "file": "meipi_p0394.png",
+      "text": "世意已樂優於裴",
+      "confidence": 0.776
+    },
+    {
+      "page": 402,
+      "file": "meipi_p0402.png",
+      "text": "此言毁馨半疑是不诺",
+      "confidence": 0.781
+    },
+    {
+      "page": 410,
+      "file": "meipi_p0410.png",
+      "text": "#然多教语",
+      "confidence": 0.827
+    },
+    {
+      "page": 418,
+      "file": "meipi_p0418.png",
+      "text": "殊有生缸殊不人孝此標定入",
+      "confidence": 0.925
+    },
+    {
+      "page": 422,
+      "file": "meipi_p0422.png",
+      "text": "定窥子敬中",
+      "confidence": 0.93
+    },
+    {
+      "page": 424,
+      "file": "meipi_p0424.png",
+      "text": "可便勝",
+      "confidence": 0.824
+    },
+    {
+      "page": 427,
+      "file": "meipi_p0427.png",
+      "text": "以為奇",
+      "confidence": 0.815
+    },
+    {
+      "page": 432,
+      "file": "meipi_p0432.png",
+      "text": "何晏悦片而無救败",
+      "confidence": 0.812
+    },
+    {
+      "page": 434,
+      "file": "meipi_p0434.png",
+      "text": "人性不同今負不整鼠宾",
+      "confidence": 0.746
+    },
+    {
+      "page": 438,
+      "file": "meipi_p0438.png",
+      "text": "叙得情状击二字未解",
+      "confidence": 0.809
+    },
+    {
+      "page": 459,
+      "file": "meipi_p0459.png",
+      "text": "可温人敦兒所有以餘败欺畏",
+      "confidence": 0.83
+    },
+    {
+      "page": 467,
+      "file": "meipi_p0467.png",
+      "text": "未学",
+      "confidence": 0.683
+    },
+    {
+      "page": 469,
+      "file": "meipi_p0469.png",
+      "text": "語事开太之所人林，亦",
+      "confidence": 0.975
+    },
+    {
+      "page": 474,
+      "file": "meipi_p0474.png",
+      "text": "雄王意重殷",
+      "confidence": 0.951
+    },
+    {
+      "page": 478,
+      "file": "meipi_p0478.png",
+      "text": "東亭媚便安此石恐未役",
+      "confidence": 0.912
+    },
+    {
+      "page": 501,
+      "file": "meipi_p0501.png",
+      "text": "俊此語只浅盖青中夜公知能语用似别庚無自刺容",
+      "confidence": 0.756
+    },
+    {
+      "page": 506,
+      "file": "meipi_p0506.png",
+      "text": "族卖衫区生故傅耳胡子非洋漢坊世立也昭",
+      "confidence": 0.712
+    },
+    {
+      "page": 510,
+      "file": "meipi_p0510.png",
+      "text": "當耐其奇",
+      "confidence": 0.906
+    },
+    {
+      "page": 512,
+      "file": "meipi_p0512.png",
+      "text": "醋不载其高識至此可舆司有汪對付",
+      "confidence": 0.873
+    },
+    {
+      "page": 513,
+      "file": "meipi_p0513.png",
+      "text": "大迁是老標讀史至妻王經母曾不流澡",
+      "confidence": 0.804
+    },
+    {
+      "page": 527,
+      "file": "meipi_p0527.png",
+      "text": "沈言蔬铁",
+      "confidence": 0.662
+    },
+    {
+      "page": 543,
+      "file": "meipi_p0543.png",
+      "text": "器袁何边所小以乃仿虎器",
+      "confidence": 0.884
+    },
+    {
+      "page": 549,
+      "file": "meipi_p0549.png",
+      "text": "何嘉崖可得可訓中久也儿丽L",
+      "confidence": 0.723
+    },
+    {
+      "page": 554,
+      "file": "meipi_p0554.png",
+      "text": "今此言手此故有致",
+      "confidence": 0.869
+    },
+    {
+      "page": 556,
+      "file": "meipi_p0556.png",
+      "text": "達何欲達乃以色",
+      "confidence": 0.894
+    },
+    {
+      "page": 570,
+      "file": "meipi_p0570.png",
+      "text": "佳境乃在語道得靈寶情狀",
+      "confidence": 0.925
+    },
+    {
+      "page": 573,
+      "file": "meipi_p0573.png",
+      "text": "精翻印",
+      "confidence": 0.743
+    },
+    {
+      "page": 580,
+      "file": "meipi_p0580.png",
+      "text": "語循今你云此他不作住",
+      "confidence": 0.876
+    },
+    {
+      "page": 587,
+      "file": "meipi_p0587.png",
+      "text": "見致名類觀此",
+      "confidence": 0.889
+    },
+    {
+      "page": 589,
+      "file": "meipi_p0589.png",
+      "text": "語乃很也工逐!.Lp",
+      "confidence": 0.783
+    },
+    {
+      "page": 593,
+      "file": "meipi_p0593.png",
+      "text": "此兰婷恐胃宜有此",
+      "confidence": 0.825
+    },
+    {
+      "page": 601,
+      "file": "meipi_p0601.png",
+      "text": "妙似酵不醉",
+      "confidence": 0.76
+    },
+    {
+      "page": 604,
+      "file": "meipi_p0604.png",
+      "text": "更佳在結注不如矣",
+      "confidence": 0.902
+    },
+    {
+      "page": 621,
+      "file": "meipi_p0621.png",
+      "text": "此言得其偶然語亦定瓶",
+      "confidence": 0.91
+    },
+    {
+      "page": 624,
+      "file": "meipi_p0624.png",
+      "text": "殊不令此大都足重出",
+      "confidence": 0.85
+    },
+    {
+      "page": 630,
+      "file": "meipi_p0630.png",
+      "text": "着然乃旦公享福虑",
+      "confidence": 0.843
+    },
+    {
+      "page": 631,
+      "file": "meipi_p0631.png",
+      "text": "右萬以不嘉之此促耶思题是邮",
+      "confidence": 0.917
+    },
+    {
+      "page": 632,
+      "file": "meipi_p0632.png",
+      "text": "苦至死人",
+      "confidence": 0.999
+    },
+    {
+      "page": 639,
+      "file": "meipi_p0639.png",
+      "text": "字無是字",
+      "confidence": 0.97
+    },
+    {
+      "page": 644,
+      "file": "meipi_p0644.png",
+      "text": "桃致不秘",
+      "confidence": 0.608
+    },
+    {
+      "page": 654,
+      "file": "meipi_p0654.png",
+      "text": "晦默吾道何請田宅恐至是",
+      "confidence": 0.929
+    },
+    {
+      "page": 664,
+      "file": "meipi_p0664.png",
+      "text": "俊关见渡復北此楼",
+      "confidence": 0.815
+    },
+    {
+      "page": 674,
+      "file": "meipi_p0674.png",
+      "text": "作是劉頭何可氣大敬恨者都徹",
+      "confidence": 0.84
+    },
+    {
+      "page": 679,
+      "file": "meipi_p0679.png",
+      "text": "曲尽奸雄人語文景同馬兄弟也",
+      "confidence": 0.921
+    },
+    {
+      "page": 680,
+      "file": "meipi_p0680.png",
+      "text": "之良難不文何心此知生二是簡居而愧稼长五",
+      "confidence": 0.936
+    },
+    {
+      "page": 681,
+      "file": "meipi_p0681.png",
+      "text": "潮之三德語",
+      "confidence": 0.836
+    },
+    {
+      "page": 683,
+      "file": "meipi_p0683.png",
+      "text": "賀錄",
+      "confidence": 0.735
+    },
+    {
+      "page": 690,
+      "file": "meipi_p0690.png",
+      "text": "然近",
+      "confidence": 0.997
+    }
+  ]
+}

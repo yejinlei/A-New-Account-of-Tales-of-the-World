@@ -1,0 +1,776 @@
+{
+  "total_pdf_pages": 704,
+  "meipi_count": 154,
+  "pages": [
+    {
+      "page": 26,
+      "file": "meipi_p0026.png",
+      "dark_ratio": 0.0122
+    },
+    {
+      "page": 38,
+      "file": "meipi_p0038.png",
+      "dark_ratio": 0.0094
+    },
+    {
+      "page": 42,
+      "file": "meipi_p0042.png",
+      "dark_ratio": 0.0216
+    },
+    {
+      "page": 44,
+      "file": "meipi_p0044.png",
+      "dark_ratio": 0.0342
+    },
+    {
+      "page": 48,
+      "file": "meipi_p0048.png",
+      "dark_ratio": 0.0212
+    },
+    {
+      "page": 51,
+      "file": "meipi_p0051.png",
+      "dark_ratio": 0.0373
+    },
+    {
+      "page": 59,
+      "file": "meipi_p0059.png",
+      "dark_ratio": 0.0138
+    },
+    {
+      "page": 62,
+      "file": "meipi_p0062.png",
+      "dark_ratio": 0.0138
+    },
+    {
+      "page": 74,
+      "file": "meipi_p0074.png",
+      "dark_ratio": 0.0228
+    },
+    {
+      "page": 75,
+      "file": "meipi_p0075.png",
+      "dark_ratio": 0.0186
+    },
+    {
+      "page": 83,
+      "file": "meipi_p0083.png",
+      "dark_ratio": 0.0169
+    },
+    {
+      "page": 84,
+      "file": "meipi_p0084.png",
+      "dark_ratio": 0.0112
+    },
+    {
+      "page": 85,
+      "file": "meipi_p0085.png",
+      "dark_ratio": 0.014
+    },
+    {
+      "page": 88,
+      "file": "meipi_p0088.png",
+      "dark_ratio": 0.0161
+    },
+    {
+      "page": 97,
+      "file": "meipi_p0097.png",
+      "dark_ratio": 0.0089
+    },
+    {
+      "page": 101,
+      "file": "meipi_p0101.png",
+      "dark_ratio": 0.0138
+    },
+    {
+      "page": 112,
+      "file": "meipi_p0112.png",
+      "dark_ratio": 0.0187
+    },
+    {
+      "page": 122,
+      "file": "meipi_p0122.png",
+      "dark_ratio": 0.0083
+    },
+    {
+      "page": 132,
+      "file": "meipi_p0132.png",
+      "dark_ratio": 0.011
+    },
+    {
+      "page": 140,
+      "file": "meipi_p0140.png",
+      "dark_ratio": 0.0105
+    },
+    {
+      "page": 141,
+      "file": "meipi_p0141.png",
+      "dark_ratio": 0.015
+    },
+    {
+      "page": 144,
+      "file": "meipi_p0144.png",
+      "dark_ratio": 0.0088
+    },
+    {
+      "page": 152,
+      "file": "meipi_p0152.png",
+      "dark_ratio": 0.0148
+    },
+    {
+      "page": 159,
+      "file": "meipi_p0159.png",
+      "dark_ratio": 0.0116
+    },
+    {
+      "page": 161,
+      "file": "meipi_p0161.png",
+      "dark_ratio": 0.0118
+    },
+    {
+      "page": 166,
+      "file": "meipi_p0166.png",
+      "dark_ratio": 0.0151
+    },
+    {
+      "page": 172,
+      "file": "meipi_p0172.png",
+      "dark_ratio": 0.0119
+    },
+    {
+      "page": 173,
+      "file": "meipi_p0173.png",
+      "dark_ratio": 0.01
+    },
+    {
+      "page": 174,
+      "file": "meipi_p0174.png",
+      "dark_ratio": 0.0146
+    },
+    {
+      "page": 175,
+      "file": "meipi_p0175.png",
+      "dark_ratio": 0.019
+    },
+    {
+      "page": 177,
+      "file": "meipi_p0177.png",
+      "dark_ratio": 0.0083
+    },
+    {
+      "page": 179,
+      "file": "meipi_p0179.png",
+      "dark_ratio": 0.0156
+    },
+    {
+      "page": 181,
+      "file": "meipi_p0181.png",
+      "dark_ratio": 0.0216
+    },
+    {
+      "page": 186,
+      "file": "meipi_p0186.png",
+      "dark_ratio": 0.0129
+    },
+    {
+      "page": 188,
+      "file": "meipi_p0188.png",
+      "dark_ratio": 0.0194
+    },
+    {
+      "page": 190,
+      "file": "meipi_p0190.png",
+      "dark_ratio": 0.0286
+    },
+    {
+      "page": 191,
+      "file": "meipi_p0191.png",
+      "dark_ratio": 0.026
+    },
+    {
+      "page": 196,
+      "file": "meipi_p0196.png",
+      "dark_ratio": 0.0187
+    },
+    {
+      "page": 198,
+      "file": "meipi_p0198.png",
+      "dark_ratio": 0.0086
+    },
+    {
+      "page": 199,
+      "file": "meipi_p0199.png",
+      "dark_ratio": 0.0209
+    },
+    {
+      "page": 202,
+      "file": "meipi_p0202.png",
+      "dark_ratio": 0.0278
+    },
+    {
+      "page": 207,
+      "file": "meipi_p0207.png",
+      "dark_ratio": 0.0097
+    },
+    {
+      "page": 210,
+      "file": "meipi_p0210.png",
+      "dark_ratio": 0.015
+    },
+    {
+      "page": 211,
+      "file": "meipi_p0211.png",
+      "dark_ratio": 0.0358
+    },
+    {
+      "page": 214,
+      "file": "meipi_p0214.png",
+      "dark_ratio": 0.0204
+    },
+    {
+      "page": 216,
+      "file": "meipi_p0216.png",
+      "dark_ratio": 0.0083
+    },
+    {
+      "page": 217,
+      "file": "meipi_p0217.png",
+      "dark_ratio": 0.0216
+    },
+    {
+      "page": 220,
+      "file": "meipi_p0220.png",
+      "dark_ratio": 0.0082
+    },
+    {
+      "page": 228,
+      "file": "meipi_p0228.png",
+      "dark_ratio": 0.0318
+    },
+    {
+      "page": 230,
+      "file": "meipi_p0230.png",
+      "dark_ratio": 0.0092
+    },
+    {
+      "page": 239,
+      "file": "meipi_p0239.png",
+      "dark_ratio": 0.0111
+    },
+    {
+      "page": 240,
+      "file": "meipi_p0240.png",
+      "dark_ratio": 0.0253
+    },
+    {
+      "page": 241,
+      "file": "meipi_p0241.png",
+      "dark_ratio": 0.015
+    },
+    {
+      "page": 247,
+      "file": "meipi_p0247.png",
+      "dark_ratio": 0.011
+    },
+    {
+      "page": 249,
+      "file": "meipi_p0249.png",
+      "dark_ratio": 0.0214
+    },
+    {
+      "page": 252,
+      "file": "meipi_p0252.png",
+      "dark_ratio": 0.0114
+    },
+    {
+      "page": 253,
+      "file": "meipi_p0253.png",
+      "dark_ratio": 0.0107
+    },
+    {
+      "page": 255,
+      "file": "meipi_p0255.png",
+      "dark_ratio": 0.0097
+    },
+    {
+      "page": 257,
+      "file": "meipi_p0257.png",
+      "dark_ratio": 0.0083
+    },
+    {
+      "page": 259,
+      "file": "meipi_p0259.png",
+      "dark_ratio": 0.0243
+    },
+    {
+      "page": 260,
+      "file": "meipi_p0260.png",
+      "dark_ratio": 0.0106
+    },
+    {
+      "page": 261,
+      "file": "meipi_p0261.png",
+      "dark_ratio": 0.0216
+    },
+    {
+      "page": 262,
+      "file": "meipi_p0262.png",
+      "dark_ratio": 0.0264
+    },
+    {
+      "page": 264,
+      "file": "meipi_p0264.png",
+      "dark_ratio": 0.014
+    },
+    {
+      "page": 265,
+      "file": "meipi_p0265.png",
+      "dark_ratio": 0.0222
+    },
+    {
+      "page": 266,
+      "file": "meipi_p0266.png",
+      "dark_ratio": 0.0325
+    },
+    {
+      "page": 267,
+      "file": "meipi_p0267.png",
+      "dark_ratio": 0.0247
+    },
+    {
+      "page": 270,
+      "file": "meipi_p0270.png",
+      "dark_ratio": 0.0187
+    },
+    {
+      "page": 271,
+      "file": "meipi_p0271.png",
+      "dark_ratio": 0.016
+    },
+    {
+      "page": 272,
+      "file": "meipi_p0272.png",
+      "dark_ratio": 0.0148
+    },
+    {
+      "page": 274,
+      "file": "meipi_p0274.png",
+      "dark_ratio": 0.0123
+    },
+    {
+      "page": 279,
+      "file": "meipi_p0279.png",
+      "dark_ratio": 0.0146
+    },
+    {
+      "page": 282,
+      "file": "meipi_p0282.png",
+      "dark_ratio": 0.0084
+    },
+    {
+      "page": 302,
+      "file": "meipi_p0302.png",
+      "dark_ratio": 0.0084
+    },
+    {
+      "page": 303,
+      "file": "meipi_p0303.png",
+      "dark_ratio": 0.0141
+    },
+    {
+      "page": 305,
+      "file": "meipi_p0305.png",
+      "dark_ratio": 0.0306
+    },
+    {
+      "page": 307,
+      "file": "meipi_p0307.png",
+      "dark_ratio": 0.0196
+    },
+    {
+      "page": 308,
+      "file": "meipi_p0308.png",
+      "dark_ratio": 0.0105
+    },
+    {
+      "page": 311,
+      "file": "meipi_p0311.png",
+      "dark_ratio": 0.0153
+    },
+    {
+      "page": 316,
+      "file": "meipi_p0316.png",
+      "dark_ratio": 0.0148
+    },
+    {
+      "page": 319,
+      "file": "meipi_p0319.png",
+      "dark_ratio": 0.0283
+    },
+    {
+      "page": 329,
+      "file": "meipi_p0329.png",
+      "dark_ratio": 0.009
+    },
+    {
+      "page": 334,
+      "file": "meipi_p0334.png",
+      "dark_ratio": 0.015
+    },
+    {
+      "page": 350,
+      "file": "meipi_p0350.png",
+      "dark_ratio": 0.0156
+    },
+    {
+      "page": 352,
+      "file": "meipi_p0352.png",
+      "dark_ratio": 0.0326
+    },
+    {
+      "page": 357,
+      "file": "meipi_p0357.png",
+      "dark_ratio": 0.0119
+    },
+    {
+      "page": 358,
+      "file": "meipi_p0358.png",
+      "dark_ratio": 0.0161
+    },
+    {
+      "page": 362,
+      "file": "meipi_p0362.png",
+      "dark_ratio": 0.0125
+    },
+    {
+      "page": 366,
+      "file": "meipi_p0366.png",
+      "dark_ratio": 0.009
+    },
+    {
+      "page": 367,
+      "file": "meipi_p0367.png",
+      "dark_ratio": 0.0095
+    },
+    {
+      "page": 384,
+      "file": "meipi_p0384.png",
+      "dark_ratio": 0.0102
+    },
+    {
+      "page": 392,
+      "file": "meipi_p0392.png",
+      "dark_ratio": 0.0111
+    },
+    {
+      "page": 394,
+      "file": "meipi_p0394.png",
+      "dark_ratio": 0.0127
+    },
+    {
+      "page": 402,
+      "file": "meipi_p0402.png",
+      "dark_ratio": 0.016
+    },
+    {
+      "page": 410,
+      "file": "meipi_p0410.png",
+      "dark_ratio": 0.0178
+    },
+    {
+      "page": 414,
+      "file": "meipi_p0414.png",
+      "dark_ratio": 0.0269
+    },
+    {
+      "page": 418,
+      "file": "meipi_p0418.png",
+      "dark_ratio": 0.0171
+    },
+    {
+      "page": 422,
+      "file": "meipi_p0422.png",
+      "dark_ratio": 0.0084
+    },
+    {
+      "page": 424,
+      "file": "meipi_p0424.png",
+      "dark_ratio": 0.0162
+    },
+    {
+      "page": 427,
+      "file": "meipi_p0427.png",
+      "dark_ratio": 0.0136
+    },
+    {
+      "page": 432,
+      "file": "meipi_p0432.png",
+      "dark_ratio": 0.0147
+    },
+    {
+      "page": 434,
+      "file": "meipi_p0434.png",
+      "dark_ratio": 0.0193
+    },
+    {
+      "page": 438,
+      "file": "meipi_p0438.png",
+      "dark_ratio": 0.0124
+    },
+    {
+      "page": 439,
+      "file": "meipi_p0439.png",
+      "dark_ratio": 0.0097
+    },
+    {
+      "page": 440,
+      "file": "meipi_p0440.png",
+      "dark_ratio": 0.0131
+    },
+    {
+      "page": 444,
+      "file": "meipi_p0444.png",
+      "dark_ratio": 0.0171
+    },
+    {
+      "page": 453,
+      "file": "meipi_p0453.png",
+      "dark_ratio": 0.0102
+    },
+    {
+      "page": 459,
+      "file": "meipi_p0459.png",
+      "dark_ratio": 0.0123
+    },
+    {
+      "page": 467,
+      "file": "meipi_p0467.png",
+      "dark_ratio": 0.0117
+    },
+    {
+      "page": 469,
+      "file": "meipi_p0469.png",
+      "dark_ratio": 0.0171
+    },
+    {
+      "page": 474,
+      "file": "meipi_p0474.png",
+      "dark_ratio": 0.0134
+    },
+    {
+      "page": 478,
+      "file": "meipi_p0478.png",
+      "dark_ratio": 0.0108
+    },
+    {
+      "page": 501,
+      "file": "meipi_p0501.png",
+      "dark_ratio": 0.031
+    },
+    {
+      "page": 506,
+      "file": "meipi_p0506.png",
+      "dark_ratio": 0.0131
+    },
+    {
+      "page": 510,
+      "file": "meipi_p0510.png",
+      "dark_ratio": 0.0101
+    },
+    {
+      "page": 512,
+      "file": "meipi_p0512.png",
+      "dark_ratio": 0.0255
+    },
+    {
+      "page": 513,
+      "file": "meipi_p0513.png",
+      "dark_ratio": 0.0206
+    },
+    {
+      "page": 523,
+      "file": "meipi_p0523.png",
+      "dark_ratio": 0.0099
+    },
+    {
+      "page": 525,
+      "file": "meipi_p0525.png",
+      "dark_ratio": 0.0093
+    },
+    {
+      "page": 527,
+      "file": "meipi_p0527.png",
+      "dark_ratio": 0.0133
+    },
+    {
+      "page": 543,
+      "file": "meipi_p0543.png",
+      "dark_ratio": 0.0101
+    },
+    {
+      "page": 549,
+      "file": "meipi_p0549.png",
+      "dark_ratio": 0.0095
+    },
+    {
+      "page": 553,
+      "file": "meipi_p0553.png",
+      "dark_ratio": 0.0112
+    },
+    {
+      "page": 554,
+      "file": "meipi_p0554.png",
+      "dark_ratio": 0.0109
+    },
+    {
+      "page": 556,
+      "file": "meipi_p0556.png",
+      "dark_ratio": 0.0212
+    },
+    {
+      "page": 563,
+      "file": "meipi_p0563.png",
+      "dark_ratio": 0.0089
+    },
+    {
+      "page": 570,
+      "file": "meipi_p0570.png",
+      "dark_ratio": 0.0198
+    },
+    {
+      "page": 573,
+      "file": "meipi_p0573.png",
+      "dark_ratio": 0.0143
+    },
+    {
+      "page": 578,
+      "file": "meipi_p0578.png",
+      "dark_ratio": 0.0145
+    },
+    {
+      "page": 580,
+      "file": "meipi_p0580.png",
+      "dark_ratio": 0.0152
+    },
+    {
+      "page": 587,
+      "file": "meipi_p0587.png",
+      "dark_ratio": 0.0116
+    },
+    {
+      "page": 589,
+      "file": "meipi_p0589.png",
+      "dark_ratio": 0.0116
+    },
+    {
+      "page": 593,
+      "file": "meipi_p0593.png",
+      "dark_ratio": 0.0113
+    },
+    {
+      "page": 601,
+      "file": "meipi_p0601.png",
+      "dark_ratio": 0.0125
+    },
+    {
+      "page": 603,
+      "file": "meipi_p0603.png",
+      "dark_ratio": 0.0107
+    },
+    {
+      "page": 604,
+      "file": "meipi_p0604.png",
+      "dark_ratio": 0.0099
+    },
+    {
+      "page": 608,
+      "file": "meipi_p0608.png",
+      "dark_ratio": 0.0092
+    },
+    {
+      "page": 621,
+      "file": "meipi_p0621.png",
+      "dark_ratio": 0.0114
+    },
+    {
+      "page": 624,
+      "file": "meipi_p0624.png",
+      "dark_ratio": 0.0168
+    },
+    {
+      "page": 630,
+      "file": "meipi_p0630.png",
+      "dark_ratio": 0.017
+    },
+    {
+      "page": 631,
+      "file": "meipi_p0631.png",
+      "dark_ratio": 0.0243
+    },
+    {
+      "page": 632,
+      "file": "meipi_p0632.png",
+      "dark_ratio": 0.0132
+    },
+    {
+      "page": 639,
+      "file": "meipi_p0639.png",
+      "dark_ratio": 0.0113
+    },
+    {
+      "page": 642,
+      "file": "meipi_p0642.png",
+      "dark_ratio": 0.0111
+    },
+    {
+      "page": 644,
+      "file": "meipi_p0644.png",
+      "dark_ratio": 0.0091
+    },
+    {
+      "page": 645,
+      "file": "meipi_p0645.png",
+      "dark_ratio": 0.0125
+    },
+    {
+      "page": 654,
+      "file": "meipi_p0654.png",
+      "dark_ratio": 0.0155
+    },
+    {
+      "page": 664,
+      "file": "meipi_p0664.png",
+      "dark_ratio": 0.0216
+    },
+    {
+      "page": 674,
+      "file": "meipi_p0674.png",
+      "dark_ratio": 0.018
+    },
+    {
+      "page": 679,
+      "file": "meipi_p0679.png",
+      "dark_ratio": 0.0173
+    },
+    {
+      "page": 680,
+      "file": "meipi_p0680.png",
+      "dark_ratio": 0.0242
+    },
+    {
+      "page": 681,
+      "file": "meipi_p0681.png",
+      "dark_ratio": 0.0123
+    },
+    {
+      "page": 683,
+      "file": "meipi_p0683.png",
+      "dark_ratio": 0.0098
+    },
+    {
+      "page": 690,
+      "file": "meipi_p0690.png",
+      "dark_ratio": 0.0095
+    }
+  ]
+}

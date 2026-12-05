@@ -1,0 +1,11 @@
+# 排除超大扫描 PDF 原件（不上库，仅本地研究）
+*.pdf
+
+# 排除无前端引用的整页/合成图（仅保留 pdf/meipi/ 眉批原图）
+pdf/pages/
+pdf/meipi_sheets/
+
+# 系统与编辑器杂项
+Thumbs.db
+.DS_Store
+node_modules/

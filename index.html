@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《世说新语》深度本体论 · 导论</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/tailwind.js"></script>
+  <script src="./assets/echarts.min.js"></script>
+  <script src="./data/ontology-schema.js"></script>
+  <script src="./data/shishuo-data.js"></script>
+  <script src="./data/shishuo-topics.js"></script>
+  <script src="./assets/app.js"></script>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="index.html">《世说新语》深度本体论</a>
+      <span class="topnav-sub">OWL 2 DL · 四轴七层 · 魏晋风流</span>
+      <div class="topnav-links">
+        <a href="index.html" class="active">导论·总览</a>
+        <a href="read.html">版本阅读</a>
+        <a href="graph.html">本体图谱</a>
+        <a href="ontology.html">本体架构</a>
+        <a href="research.html">学术研究</a>
+        <a href="topics.html">专题深研</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main-container" id="main-content"></main>
+  <footer class="footer">
+    《世说新语》深度本体论 · 纯静态站 · 基于 OWL 2 DL 规范与历代公版文献构建
+  </footer>
+  <script>document.addEventListener('DOMContentLoaded', () => SHISHUO_APP.appInit('home'));</script>
+</body>
+</html>

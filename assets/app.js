@@ -1,0 +1,855 @@
+// 《世说新语》深度本体论 前端应用引擎
+const SHISHUO_APP = (() => {
+  const esc = (s) => String(s || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function renderVerdictBadge(v, label) {
+    if (v === 'fact') return `<span class="badge badge-fact">${esc(label || '信史实录')}</span>`;
+    return `<span class="badge badge-embellished">${esc(label || '清流润色/传闻')}</span>`;
+  }
+
+  // ========== 1. 导论·总览 (index.html) ==========
+  function renderHome(root) {
+    const totalEntries = SHISHUO_DATA.chapters.reduce((s, c) => s + c.count, 0);
+    root.innerHTML = `
+      <section class="ancient-box mb-6" style="background: linear-gradient(135deg, #fffdf7 0%, #edf4f5 100%);">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div style="max-width: 780px;">
+            <span class="badge badge-seal">OWL 2 DL · 四轴七层正交本体</span>
+            <span class="badge badge-celadon">南朝宋·刘义庆撰 · 梁·刘孝标注</span>
+            <h1 class="text-3xl font-bold mt-3 mb-3" style="color: var(--celadon);">《世说新语》深度本体论</h1>
+            <p class="text-sm leading-7" style="color: var(--ink-muted);">
+              <em>A New Account of Tales of the World Ontology</em> — 以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，
+              融合宋淳熙本、明袁褧嘉趣堂本、明凌瀛初四色套印本及余嘉锡《笺疏》等历代校注成果，构建覆盖
+              <strong>版本注疏、门类玄理、士族人物、时代风物</strong>的纯前端知识图谱与可读平台。
+            </p>
+            <div class="flex flex-wrap gap-3 mt-5">
+              <a href="read.html" class="btn btn-primary">📖 进入版本与名篇阅读</a>
+              <a href="graph.html" class="btn">🕸️ 探索名士关系图谱</a>
+              <a href="ontology.html" class="btn">🏛️ 查看 4×7 本体架构</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3" style="min-width: 260px;">
+            <div class="ancient-box text-center p-4">
+              <div class="text-2xl font-bold" style="color: var(--celadon);">36 门</div>
+              <div class="text-xs mt-1 text-gray-600">上中下三卷 · ${totalEntries} 则</div>
+            </div>
+            <div class="ancient-box text-center p-4">
+              <div class="text-2xl font-bold" style="color: var(--seal-red);">${SHISHUO_ONTOLOGY.classes.length} 类</div>
+              <div class="text-xs mt-1 text-gray-600">${SHISHUO_ONTOLOGY.objectProperties.length} 对象属性</div>
+            </div>
+            <div class="ancient-box text-center p-4">
+              <div class="text-2xl font-bold" style="color: var(--celadon);">${SHISHUO_DATA.editions.length} 版</div>
+              <div class="text-xs mt-1 text-gray-600">历代刊本与校笺源流</div>
+            </div>
+            <div class="ancient-box text-center p-4">
+              <div class="text-2xl font-bold" style="color: var(--seal-red);">400+</div>
+              <div class="text-xs mt-1 text-gray-600">刘孝标注引魏晋典籍</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-6">
+        <h2 class="ink-title text-xl">一、四轴正交本体总览</h2>
+        <div class="card-grid">
+          ${SHISHUO_ONTOLOGY.axes.map(a => `
+            <div class="card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge badge-celadon">${a.id}</span>
+                <span class="text-xs text-gray-500">${esc(a.en)}</span>
+              </div>
+              <h3>${esc(a.name)}</h3>
+              <p>${esc(a.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="ancient-box mb-6">
+        <h2 class="ink-title text-xl">二、三十六门条目分布可视化</h2>
+        <div id="home-chapter-chart" style="width: 100%; height: 340px;"></div>
+      </section>
+
+      <section>
+        <h2 class="ink-title text-xl">三、精选名篇速览</h2>
+        <div class="card-grid">
+          ${SHISHUO_DATA.entries.slice(0, 6).map(e => `
+            <div class="card" onclick="location.href='read.html#${e.id}'" style="cursor:pointer;">
+              <div class="mb-2">
+                <span class="badge badge-celadon">${esc(e.chapterName)}</span>
+                ${renderVerdictBadge(e.verdict)}
+              </div>
+              <h3>${esc(e.title)}</h3>
+              <p>${esc(e.text.slice(0, 72))}……</p>
+              <div class="mt-3 text-xs" style="color: var(--celadon);">
+                人物：${e.persons.map(esc).join(' · ')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+
+    if (window.echarts) {
+      const chart = echarts.init(document.getElementById('home-chapter-chart'));
+      chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: 40, right: 20, top: 24, bottom: 70 },
+        xAxis: {
+          type: 'category',
+          data: SHISHUO_DATA.chapters.map(c => c.name),
+          axisLabel: { rotate: 45, fontSize: 11, color: '#3d484d' }
+        },
+        yAxis: { type: 'value', name: '则数' },
+        series: [{
+          name: '条目数',
+          type: 'bar',
+          data: SHISHUO_DATA.chapters.map(c => ({
+            value: c.count,
+            itemStyle: {
+              color: c.volume === '上卷' ? '#1f4e5f' : (c.volume === '中卷' ? '#5c7a6b' : '#8b261d')
+            }
+          }))
+        }]
+      });
+      window.addEventListener('resize', () => chart.resize());
+    }
+
+    const allMeipi = typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED : [];
+    const meipiGrid = document.getElementById('meipi-grid');
+    const meipiInput = document.getElementById('meipi-search');
+    function renderMeipiList(q) {
+      if (!meipiGrid) return;
+      const list = q ? allMeipi.filter(w => w.text.includes(q) || String(w.page).includes(q)) : allMeipi.slice(0, 24);
+      meipiGrid.innerHTML = list.map(w => `
+        <div class="card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="badge badge-celadon">王世懋眉批 #${w.id}</span>
+            <span class="text-xs text-gray-500">原书第 ${w.page} 页</span>
+          </div>
+          <img src="${esc(w.file)}" loading="lazy" alt="第${w.page}页眉批原影" class="w-full mb-2 border rounded" style="max-height:110px; object-fit:contain; background:#fff; border-color:var(--border-wood);">
+          <div class="font-bold text-sm leading-6" style="color: var(--seal-red);">「${esc(w.text)}」</div>
+        </div>
+      `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
+    }
+    renderMeipiList('');
+    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+  }
+
+  // ========== 2. 版本阅读 (read.html) — 全本 36 门 1,128 则 繁/简/白 + 批注勾选 ==========
+  function renderRead(root) {
+    let activeTab = 'reader';
+    let chIdx = 0;
+    let query = '';
+    let scriptMode = 'simp'; // 'simp' | 'trad' | 'baihua' | 'parallel'
+    let showLiuAnno = true;
+    let showAnnoBaihua = true;
+    let showAppreciation = true;
+
+    function renderItemCard(chTitle, item) {
+      let bodyHtml = '';
+      if (scriptMode === 'simp') {
+        bodyHtml = `<div class="entry-text">${esc(item.simp)}</div>`;
+      } else if (scriptMode === 'trad') {
+        bodyHtml = `<div class="entry-text" style="color:#3a2818;">${esc(item.trad)}</div>`;
+      } else if (scriptMode === 'baihua') {
+        bodyHtml = `<div class="entry-text" style="border-left-color:var(--seal-red);">${item.baihua ? esc(item.baihua) : `<span class="text-xs text-gray-500">【原文】</span>${esc(item.simp)}<div class="text-xs text-gray-500 mt-1">（本则白话精译持续补全中，可切至「繁/简」或「三栏对照」研读）</div>`}</div>`;
+      } else {
+        bodyHtml = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-2">
+            <div class="p-3 rounded text-sm leading-7" style="background:#f9f4e8; border-left:3px solid #6e5a44;">
+              <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
+            </div>
+            <div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
+              <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
+            </div>
+            <div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">
+              <div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话</div>${item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>'}
+            </div>
+          </div>
+        `;
+      }
+
+      const liuHtml = (showLiuAnno && item.anno) ? `<div class="entry-anno"><strong>【刘孝标注】</strong>${esc(item.anno)}</div>` : '';
+      const annoBhHtml = (showAnnoBaihua && item.annoBaihua) ? `<div class="p-2.5 rounded text-xs leading-6 mt-1.5" style="background:#eef5f6; border-left:3px solid var(--celadon); color:#2c4a52;">${esc(item.annoBaihua)}</div>` : '';
+      const appHtml = (showAppreciation && item.appreciation) ? `<div class="text-xs leading-6 mt-2 text-gray-600"><strong>【赏析与史实考辨】</strong>${esc(item.appreciation)} ${item.verdictNote ? `（${esc(item.verdictNote)}）` : ''}</div>` : '';
+
+      return `
+        <article class="pb-4 border-b border-gray-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="badge badge-celadon">《${esc(chTitle)}》第 ${item.seq} 则</span>
+              ${item.verdict ? renderVerdictBadge(item.verdict) : ''}
+              ${(item.idioms || []).map(id => `<span class="badge badge-seal">典故：${esc(id)}</span>`).join('')}
+            </div>
+          </div>
+          ${bodyHtml}
+          ${liuHtml}
+          ${annoBhHtml}
+          ${appHtml}
+        </article>
+      `;
+    }
+
+    function draw() {
+      const chapters = (typeof SHISHUO_UNIFIED !== 'undefined') ? SHISHUO_UNIFIED : [];
+      const totalCount = chapters.reduce((s, c) => s + c.count, 0);
+
+      root.innerHTML = `
+        <div class="subtabs">
+          <button class="subtab ${activeTab === 'reader' ? 'active' : ''}" data-tab="reader">📖 全本阅读器（36门 · ${totalCount}则 · 繁/简/白）</button>
+          <button class="subtab ${activeTab === 'chapters' ? 'active' : ''}" data-tab="chapters">📑 三十六门完整目录</button>
+          <button class="subtab ${activeTab === 'editions' ? 'active' : ''}" data-tab="editions">📚 历代版本源流</button>
+        </div>
+        <div id="read-body"></div>
+      `;
+
+      root.querySelectorAll('.subtab').forEach(btn => {
+        btn.onclick = () => { activeTab = btn.dataset.tab; draw(); };
+      });
+
+      const body = document.getElementById('read-body');
+      if (activeTab === 'reader') {
+        let listHtml = '';
+        if (query) {
+          const hits = [];
+          chapters.forEach(ch => {
+            ch.items.forEach(it => {
+              if ((it.simp + it.trad + it.anno + it.baihua).includes(query)) hits.push({ chTitle: ch.title, item: it });
+            });
+          });
+          listHtml = `
+            <div class="ancient-box">
+              <div class="text-sm text-gray-600 mb-3">全书检索“<strong>${esc(query)}</strong>”：共命中 <strong>${hits.length}</strong> 则（展示前 100 则）</div>
+              <div class="space-y-4">${hits.slice(0, 100).map(h => renderItemCard(h.chTitle, h.item)).join('') || '<div class="text-gray-500">未找到匹配条目。</div>'}</div>
+            </div>
+          `;
+        } else if (chapters[chIdx]) {
+          const cur = chapters[chIdx];
+          listHtml = `
+            <div class="ancient-box">
+              <h2 class="ink-title text-xl">《${esc(cur.title)}》（${esc(cur.tradTitle)}）· 全本共 ${cur.count} 则</h2>
+              <div class="space-y-4">${cur.items.map(it => renderItemCard(cur.title, it)).join('')}</div>
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <div class="ancient-box mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-gray-600">文本模式：</span>
+                <button class="btn ${scriptMode === 'simp' ? 'active' : ''}" data-mode="simp">简</button>
+                <button class="btn ${scriptMode === 'trad' ? 'active' : ''}" data-mode="trad">繁</button>
+                <button class="btn ${scriptMode === 'baihua' ? 'active' : ''}" data-mode="baihua">白（现代文）</button>
+                <button class="btn ${scriptMode === 'parallel' ? 'active' : ''}" data-mode="parallel">繁·简·白三栏对照</button>
+              </div>
+              <input id="unified-search" value="${esc(query)}" placeholder="全书 ${totalCount} 则实时检索（正文/刘注/白话）……"
+                class="px-3 py-1.5 border rounded text-sm" style="min-width:260px; border-color:var(--border-wood); background:var(--card-bg);">
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs mb-3 pb-3 border-b border-gray-200">
+              <span class="font-bold text-gray-600">批注勾选：</span>
+              <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-liu" ${showLiuAnno ? 'checked' : ''}> 刘孝标注（南朝梁）</label>
+              <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-annobh" ${showAnnoBaihua ? 'checked' : ''}> 批注白话导读</label>
+              <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-app" ${showAppreciation ? 'checked' : ''}> 现代赏析与正史考辨</label>
+              <a href="research.html" class="underline" style="color:var(--seal-red);">查看明代王世懋 149 条眉批全集 ↗</a>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${chapters.map((c, idx) => `
+                <button class="btn ${!query && chIdx === idx ? 'active' : ''}" style="padding:3px 9px; font-size:12px;" data-chidx="${idx}">${esc(c.title)}(${c.count})</button>
+              `).join('')}
+            </div>
+          </div>
+          ${listHtml}
+        `;
+
+        body.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { scriptMode = b.dataset.mode; draw(); }; });
+        body.querySelectorAll('[data-chidx]').forEach(b => { b.onclick = () => { query = ''; chIdx = Number(b.dataset.chidx); draw(); }; });
+        document.getElementById('chk-liu').onchange = (e) => { showLiuAnno = e.target.checked; draw(); };
+        document.getElementById('chk-annobh').onchange = (e) => { showAnnoBaihua = e.target.checked; draw(); };
+        document.getElementById('chk-app').onchange = (e) => { showAppreciation = e.target.checked; draw(); };
+        const inp = document.getElementById('unified-search');
+        if (inp) inp.oninput = (e) => { query = e.target.value.trim(); draw(); document.getElementById('unified-search').focus(); };
+      } else if (activeTab === 'chapters') {
+        body.innerHTML = `
+          <div class="ancient-box overflow-x-auto">
+            <h2 class="ink-title text-lg">《世说新语》上中下三卷 · 三十六门全目</h2>
+            <table class="data-table">
+              <thead>
+                <tr><th>序号</th><th>卷次</th><th>门类</th><th>则数</th><th>核心主旨</th><th>代表名篇</th><th>代表人物</th></tr>
+              </thead>
+              <tbody>
+                ${SHISHUO_DATA.chapters.map(c => `
+                  <tr>
+                    <td>${c.id}</td>
+                    <td><span class="badge badge-default">${esc(c.volume)}</span></td>
+                    <td class="font-bold" style="color: var(--celadon);">${esc(c.name)}</td>
+                    <td>${c.count}</td>
+                    <td>${esc(c.theme)}</td>
+                    <td>${esc(c.representative)}</td>
+                    <td>${c.keyPersons.map(esc).join('、')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="ancient-box mb-4">
+            <h2 class="ink-title text-lg">《世说新语》历代重要版本源流</h2>
+            <p class="text-sm text-gray-600 mb-3">
+              参考版本考证文献：
+              <a href="https://mp.weixin.qq.com/s?__biz=MjM5Mzc0Njk1MA==&mid=206196621&idx=3&sn=2acb18a639a6b220d186ced5200147aa&chksm=2f2cb6e4185b3ff2e511fea74d536f6224208d0ab63a739ff557998ce2e966f1be89de91890e&scene=27"
+                 target="_blank" rel="noopener" style="color: var(--celadon); text-decoration: underline;">
+                《世说新语》版本源流专题介绍 ↗
+              </a>
+            </p>
+            <div class="card-grid">
+              ${SHISHUO_DATA.editions.map(ed => `
+                <div class="card">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="badge badge-celadon">${esc(ed.dynasty)}</span>
+                    <span class="text-xs text-gray-500">公元 ${ed.year} 年</span>
+                  </div>
+                  <h3>${esc(ed.name)}</h3>
+                  <div class="text-xs text-gray-600 mb-2">编校：${esc(ed.editor)}</div>
+                  <p>${esc(ed.description)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+    draw();
+  }
+
+  // ========== 3. 本体图谱 (graph.html) ==========
+  function renderGraph(root) {
+    let tab = 'network';
+    let keyword = '';
+
+    function draw() {
+      root.innerHTML = `
+        <div class="subtabs">
+          <button class="subtab ${tab === 'network' ? 'active' : ''}" data-tab="network">🕸️ 名士关系力导向图</button>
+          <button class="subtab ${tab === 'freq' ? 'active' : ''}" data-tab="freq">📊 全本人物出场统计</button>
+          <button class="subtab ${tab === 'persons' ? 'active' : ''}" data-tab="persons">👤 魏晋名士 (${SHISHUO_DATA.persons.length})</button>
+          <button class="subtab ${tab === 'clans' ? 'active' : ''}" data-tab="clans">🏯 门阀士族 (${SHISHUO_DATA.clans.length})</button>
+          <button class="subtab ${tab === 'places' ? 'active' : ''}" data-tab="places">🗺️ 地理空间 (${SHISHUO_DATA.places.length})</button>
+          <button class="subtab ${tab === 'idioms' ? 'active' : ''}" data-tab="idioms">💬 典故成语 (${SHISHUO_DATA.idioms.length})</button>
+          <button class="subtab ${tab === 'artifacts' ? 'active' : ''}" data-tab="artifacts">🏺 魏晋名物 (${SHISHUO_DATA.artifacts.length})</button>
+        </div>
+        <div id="graph-body"></div>
+      `;
+      root.querySelectorAll('.subtab').forEach(b => {
+        b.onclick = () => { tab = b.dataset.tab; draw(); };
+      });
+
+      const body = document.getElementById('graph-body');
+      if (tab === 'network') {
+        body.innerHTML = `
+          <div class="ancient-box">
+            <h2 class="ink-title text-lg">魏晋名士交游、宗族与清谈关系网络</h2>
+            <p class="text-xs text-gray-600 mb-3">支持拖拽节点、缩放画布；悬停查看人物门阀与关系类型。</p>
+            <div id="person-network" style="width: 100%; height: 540px;"></div>
+          </div>
+        `;
+        if (window.echarts) {
+          const chart = echarts.init(document.getElementById('person-network'));
+          const groups = [...new Set(SHISHUO_DATA.persons.map(p => p.group))];
+          const nodes = SHISHUO_DATA.persons.map(p => ({
+            name: p.name,
+            category: groups.indexOf(p.group),
+            symbolSize: ['王导', '谢安', '王羲之', '嵇康', '阮籍'].includes(p.name) ? 46 : 34,
+            value: `${p.era} · ${p.clan} · ${p.appraisal}`
+          }));
+          const links = SHISHUO_DATA.relations.map(r => ({
+            source: r.source,
+            target: r.target,
+            label: { show: true, formatter: r.label, fontSize: 10, color: '#666' },
+            lineStyle: { curveness: 0.15 }
+          }));
+          chart.setOption({
+            tooltip: {
+              formatter: (params) => params.dataType === 'node'
+                ? `<strong>${params.name}</strong><br/>${params.value}`
+                : `${params.data.source} — ${params.data.target}`
+            },
+            legend: [{ data: groups, top: 0 }],
+            series: [{
+              type: 'graph',
+              layout: 'force',
+              roam: true,
+              draggable: true,
+              label: { show: true, position: 'inside', color: '#fff', fontSize: 12 },
+              categories: groups.map(g => ({ name: g })),
+              data: nodes,
+              links: links,
+              force: { repulsion: 420, edgeLength: [90, 160] },
+              color: ['#1f4e5f', '#8b261d', '#5c7a6b', '#8c6200', '#4a5568', '#7b4b94']
+            }]
+          });
+          window.addEventListener('resize', () => chart.resize());
+        }
+      } else if (tab === 'freq') {
+        const cs = typeof SHISHUO_CORPUS_STATS !== 'undefined' ? SHISHUO_CORPUS_STATS : null;
+        body.innerHTML = `
+          <div class="ancient-box">
+            <h2 class="ink-title text-lg">全本 1,128 则语料核心人物出场频次（含字号/官称归并）</h2>
+            <div id="person-freq-chart" style="width: 100%; height: 420px;"></div>
+          </div>
+        `;
+        if (cs && window.echarts) {
+          const top20 = cs.topPersons.slice(0, 20);
+          const chart = echarts.init(document.getElementById('person-freq-chart'));
+          chart.setOption({
+            tooltip: { trigger: 'axis' },
+            grid: { left: 45, right: 20, top: 24, bottom: 60 },
+            xAxis: { type: 'category', data: top20.map(p => p.name), axisLabel: { rotate: 35, fontSize: 12 } },
+            yAxis: { type: 'value', name: '出场则数' },
+            series: [{
+              name: '出场则数',
+              type: 'bar',
+              data: top20.map(p => p.count),
+              itemStyle: { color: '#8b261d' }
+            }]
+          });
+          window.addEventListener('resize', () => chart.resize());
+        }
+      } else if (tab === 'persons') {
+        const list = SHISHUO_DATA.persons.filter(p => !keyword || (p.name + p.clan + p.group + p.bio).includes(keyword));
+        body.innerHTML = `
+          <div class="mb-4">
+            <input id="search-person" value="${esc(keyword)}" placeholder="检索名士姓名、门阀、群体或事迹……"
+              class="w-full max-w-md px-3 py-2 border rounded" style="border-color: var(--border-wood); background: var(--card-bg);">
+          </div>
+          <div class="card-grid">
+            ${list.map(p => `
+              <div class="card">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="badge badge-celadon">${esc(p.era)}</span>
+                  <span class="badge badge-default">${esc(p.clan)}</span>
+                </div>
+                <h3>${esc(p.name)} <span class="text-sm font-normal text-gray-500">字${esc(p.courtesy)} (${esc(p.lifespan)})</span></h3>
+                <div class="text-xs mb-2" style="color: var(--seal-red);">品藻：${esc(p.appraisal)}</div>
+                <p>${esc(p.bio)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        const inp = document.getElementById('search-person');
+        inp.oninput = (e) => { keyword = e.target.value.trim(); draw(); document.getElementById('search-person').focus(); };
+      } else if (tab === 'clans') {
+        body.innerHTML = `
+          <div class="card-grid">
+            ${SHISHUO_DATA.clans.map(c => `
+              <div class="card">
+                <span class="badge badge-seal">${esc(c.peak)}</span>
+                <h3 class="mt-2">${esc(c.name)}</h3>
+                <div class="text-xs text-gray-600 mb-2">迁徙与郡望：${esc(c.region)}</div>
+                <p>${esc(c.desc)}</p>
+                <div class="mt-3 text-xs">代表人物：${c.members.map(m => `<span class="badge badge-celadon">${esc(m)}</span>`).join('')}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'places') {
+        body.innerHTML = `
+          <div class="card-grid">
+            ${SHISHUO_DATA.places.map(pl => `
+              <div class="card">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="badge badge-celadon">${esc(pl.era)}</span>
+                  <span class="text-xs text-gray-500">今 ${esc(pl.modern)}</span>
+                </div>
+                <h3>${esc(pl.name)}</h3>
+                <p>${esc(pl.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'idioms') {
+        body.innerHTML = `
+          <div class="ancient-box overflow-x-auto">
+            <table class="data-table">
+              <thead><tr><th>典故成语</th><th>出处门类</th><th>关联人物</th><th>释义与源流</th></tr></thead>
+              <tbody>
+                ${SHISHUO_DATA.idioms.map(i => `
+                  <tr>
+                    <td class="font-bold" style="color: var(--seal-red);">${esc(i.name)}</td>
+                    <td><span class="badge badge-celadon">${esc(i.chapter)}</span></td>
+                    <td>${i.persons.map(esc).join('、')}</td>
+                    <td>${esc(i.meaning)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'artifacts') {
+        body.innerHTML = `
+          <div class="card-grid">
+            ${SHISHUO_DATA.artifacts.map(a => `
+              <div class="card">
+                <span class="badge badge-default">${esc(a.category)}</span>
+                <h3 class="mt-2">${esc(a.name)}</h3>
+                <p>${esc(a.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+    draw();
+  }
+
+  // ========== 4. 本体架构 (ontology.html) ==========
+  function renderOntology(root) {
+    const s = SHISHUO_ONTOLOGY;
+    root.innerHTML = `
+      <section class="ancient-box mb-6">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h1 class="ink-title text-2xl mb-2">${esc(s.meta.title)} · Schema v${esc(s.meta.version)}</h1>
+            <p class="text-sm text-gray-600">${esc(s.meta.description)}</p>
+          </div>
+          <a href="shishuo-ontology.ttl" download class="btn btn-primary">⬇️ 下载 OWL/Turtle (.ttl)</a>
+        </div>
+      </section>
+
+      <section class="ancient-box mb-6 overflow-x-auto">
+        <h2 class="ink-title text-lg">一、4 轴 × 7 层 正交本体矩阵</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>层级 \\ 轴向</th>
+              ${s.axes.map(a => `<th>${a.id} ${esc(a.name)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${s.layers.map(l => `
+              <tr>
+                <td class="font-bold" style="color: var(--celadon); white-space:nowrap;">${l.id} ${esc(l.name)}</td>
+                ${s.axes.map(a => {
+                  const cs = s.classes.filter(c => c.axis === a.id && c.layer === l.id);
+                  return `<td>${cs.length ? cs.map(c => `<span class="badge badge-celadon" title="${esc(c.desc)}">${esc(c.label)}</span>`).join('') : '<span class="text-xs text-gray-400">—</span>'}</td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ancient-box mb-6 overflow-x-auto">
+        <h2 class="ink-title text-lg">二、核心类定义（Classes，共 ${s.classes.length} 类）</h2>
+        <table class="data-table">
+          <thead><tr><th>IRI</th><th>中文名</th><th>轴/层</th><th>预估规模</th><th>定义说明</th></tr></thead>
+          <tbody>
+            ${s.classes.map(c => `
+              <tr>
+                <td><code>ss:${esc(c.id)}</code></td>
+                <td class="font-bold">${esc(c.label)}</td>
+                <td><span class="badge badge-default">${c.axis} / ${c.layer}</span></td>
+                <td>${c.estCount}</td>
+                <td>${esc(c.desc)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ancient-box overflow-x-auto">
+        <h2 class="ink-title text-lg">三、对象属性定义（Object Properties，共 ${s.objectProperties.length} 项）</h2>
+        <table class="data-table">
+          <thead><tr><th>属性 IRI</th><th>中文名</th><th>定义域 (Domain)</th><th>值域 (Range)</th><th>语义说明</th></tr></thead>
+          <tbody>
+            ${s.objectProperties.map(p => `
+              <tr>
+                <td><code>ss:${esc(p.id)}</code></td>
+                <td class="font-bold">${esc(p.label)}</td>
+                <td><code>ss:${esc(p.domain)}</code></td>
+                <td><code>ss:${esc(p.range)}</code></td>
+                <td>${esc(p.desc)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+    `;
+  }
+
+  // ========== 5. 学术研究 (research.html) ==========
+  function renderResearch(root) {
+    const cs = typeof SHISHUO_CORPUS_STATS !== 'undefined' ? SHISHUO_CORPUS_STATS : null;
+    root.innerHTML = `
+      ${cs ? `
+      <section class="ancient-box mb-6">
+        <h2 class="ink-title text-xl">一、刘孝标注高频引书统计（真实 Kanripo 宋本语料抽取）</h2>
+        <p class="text-sm text-gray-600 mb-3">
+          基于四部丛刊影印明嘉靖袁褧嘉趣堂重雕宋本（<code>texts/kanripo-KR3l0002/</code>）共 <strong>${cs.corpusSummary.kanripoAnnotationSegments}</strong> 处双行小注自动统计：
+        </p>
+        <div id="cited-books-chart" style="width: 100%; height: 380px;"></div>
+      </section>
+      <section class="ancient-box mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="ink-title text-xl mb-1">二、明万历九年乔懋敬刊本 · 王世懋全本天头眉批（VLM 精校全集）</h2>
+            <p class="text-sm text-gray-600 m-0">
+              从 704 页古本 PDF 中精准筛出并 VLM 逐帧精校全部 <strong>${(typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED.length : 0)} 条</strong>王世懋天头眉批（附高清原影）：
+            </p>
+          </div>
+          <input id="meipi-search" placeholder="检索王世懋眉批（如：孝標、謝、雅量、方正）……"
+            class="px-3 py-1.5 border rounded text-sm" style="min-width:260px; border-color:var(--border-wood); background:var(--card-bg);">
+        </div>
+        <div id="meipi-grid" class="card-grid"></div>
+      </section>
+      <section class="ancient-box mb-6">
+        <h2 class="ink-title text-xl">三、宋明善本题跋原貌（董弅 · 陆游 · 袁褧）</h2>
+        <div class="card-grid">
+          ${cs.colophons.map(c => `
+            <div class="card">
+              <h3>${esc(c.author)}</h3>
+              <p>${esc(c.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+      ` : ''}
+
+      <section class="mb-6">
+        <h2 class="ink-title text-xl">三、历代注家、评点家与现代名家</h2>
+        <div class="card-grid">
+          ${SHISHUO_TOPICS.scholars.map(sc => `
+            <div class="card">
+              <span class="badge badge-celadon">${esc(sc.era)}</span>
+              <h3 class="mt-2">${esc(sc.name)}</h3>
+              <div class="text-xs font-semibold mb-2" style="color: var(--seal-red);">代表作：${esc(sc.work)}</div>
+              <p>${esc(sc.contribution)}</p>
+              <div class="mt-3 pt-2 border-t border-gray-200 text-xs italic text-gray-600">“${esc(sc.quote)}”</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="ancient-box overflow-x-auto">
+        <h2 class="ink-title text-xl">四、《世说新语》与正史虚实对照考辨</h2>
+        <table class="data-table">
+          <thead><tr><th>条目</th><th>判词</th><th>《世说》叙事</th><th>正史互证与考辨</th><th>依据文献</th></tr></thead>
+          <tbody>
+            ${SHISHUO_TOPICS.historicalComparisons.map(h => `
+              <tr>
+                <td class="font-bold" style="color: var(--celadon);">${esc(h.entry)}</td>
+                <td>${renderVerdictBadge(h.verdict, h.verdictLabel)}</td>
+                <td>${esc(h.shishuo)}</td>
+                <td>${esc(h.history)}</td>
+                <td class="text-xs text-gray-600">${esc(h.source)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+    `;
+
+    if (cs && window.echarts && document.getElementById('cited-books-chart')) {
+      const top15 = cs.citedBooks.slice(0, 15).reverse();
+      const chart = echarts.init(document.getElementById('cited-books-chart'));
+      chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: 100, right: 30, top: 16, bottom: 30 },
+        xAxis: { type: 'value', name: '引用次数' },
+        yAxis: { type: 'category', data: top15.map(b => b.name), axisLabel: { fontSize: 12 } },
+        series: [{
+          name: '刘注引用次数',
+          type: 'bar',
+          data: top15.map(b => b.count),
+          itemStyle: { color: '#1f4e5f' }
+        }]
+      });
+      window.addEventListener('resize', () => chart.resize());
+    }
+
+    const allMeipi = typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED : [];
+    const meipiGrid = document.getElementById('meipi-grid');
+    const meipiInput = document.getElementById('meipi-search');
+    function renderMeipiList(q) {
+      if (!meipiGrid) return;
+      const list = q ? allMeipi.filter(w => w.text.includes(q) || String(w.page).includes(q)) : allMeipi.slice(0, 24);
+      meipiGrid.innerHTML = list.map(w => `
+        <div class="card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="badge badge-celadon">王世懋眉批 #${w.id}</span>
+            <span class="text-xs text-gray-500">原书第 ${w.page} 页</span>
+          </div>
+          <img src="${esc(w.file)}" loading="lazy" alt="第${w.page}页眉批原影" class="w-full mb-2 border rounded" style="max-height:110px; object-fit:contain; background:#fff; border-color:var(--border-wood);">
+          <div class="font-bold text-sm leading-6" style="color: var(--seal-red);">「${esc(w.text)}」</div>
+        </div>
+      `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
+    }
+    renderMeipiList('');
+    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+  }
+
+  // ========== 6. 专题深研与真实主题分析 (topics.html) ==========
+  function renderTopics(root) {
+    const ta = typeof SHISHUO_THEME_ANALYSIS !== 'undefined' ? SHISHUO_THEME_ANALYSIS : null;
+    root.innerHTML = `
+      <h1 class="ink-title text-2xl">本体论驱动的《世说新语》真实主题分析</h1>
+      ${ta ? `
+      <section class="ancient-box mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold m-0" style="color: var(--celadon);">一、全书 ${ta.totalEntries} 则语料六大本体主题量化分布</h2>
+            <p class="text-xs text-gray-600 mt-1">基于本地真实全本语料自动抽取，所有主题均已同步写入 <code>shishuo-ontology.ttl</code>（<code>ss:EthosConcept</code> 实例）。</p>
+          </div>
+          <a href="shishuo-ontology.ttl" download class="btn">⬇️ 下载含主题实例的 .ttl</a>
+        </div>
+        <div id="theme-dist-chart" style="width: 100%; height: 340px;"></div>
+      </section>
+
+      <section class="space-y-5 mb-8">
+        <h2 class="ink-title text-xl">二、六大主题本体拆解与原句证据溯源</h2>
+        ${ta.themes.map(t => `
+          <article class="ancient-box">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="badge badge-celadon">${esc(t.iri)}</span>
+                <span class="badge badge-default">${esc(t.axis)}</span>
+                <h3 class="text-xl font-bold mt-2 mb-1" style="color: var(--celadon);">${esc(t.name)}</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold" style="color: var(--seal-red);">${t.hitCount} 则</div>
+                <div class="text-xs text-gray-500">占全书 ${t.ratio}%</div>
+              </div>
+            </div>
+            <p class="text-sm leading-7 my-2" style="color: var(--ink-muted);">${esc(t.desc)}</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs my-3 p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+              <div>
+                <strong style="color:var(--celadon);">核心分布门类：</strong>
+                <div class="mt-1">${t.topChapters.map(c => `<span class="badge badge-celadon">${esc(c.name)} (${c.count})</span>`).join('')}</div>
+              </div>
+              <div>
+                <strong style="color:var(--seal-red);">该主题高频人物：</strong>
+                <div class="mt-1">${t.topPersons.map(p => `<span class="badge badge-seal">${esc(p.name)} (${p.count})</span>`).join('') || '—'}</div>
+              </div>
+              <div>
+                <strong style="color:#5a4632;">高频语义关键词：</strong>
+                <div class="mt-1">${t.topKeywords.map(k => `<span class="badge badge-default">${esc(k.word)} (${k.count})</span>`).join('')}</div>
+              </div>
+            </div>
+            <details class="mt-2">
+              <summary class="cursor-pointer text-sm font-semibold" style="color: var(--celadon);">🔍 展开查看本主题真实原句证据（${t.evidences.length} 则精选）</summary>
+              <div class="space-y-2 mt-3">
+                ${t.evidences.map(ev => `
+                  <div class="p-3 rounded text-sm leading-7" style="background:#f5efe0; border-left:3px solid var(--celadon);">
+                    <div class="text-xs mb-1" style="color:var(--seal-red);">
+                      <strong>《${esc(ev.chapter)}》第 ${ev.seq} 则</strong> · 命中词：${ev.keywords.map(esc).join(' / ')}
+                    </div>
+                    <div>${esc(ev.text)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          </article>
+        `).join('')}
+      </section>
+      ` : ''}
+
+      <h2 class="ink-title text-xl">三、魏晋关键历史大事件年表（《世说》时代坐标）</h2>
+      <section class="ancient-box mb-8 overflow-x-auto">
+        <table class="data-table">
+          <thead><tr><th>年份</th><th>朝代</th><th>重大事件</th><th>地理</th><th>核心人物</th><th>历史与本体意义</th></tr></thead>
+          <tbody>
+            ${(SHISHUO_TOPICS.timelineEvents || []).map(ev => `
+              <tr>
+                <td class="font-bold" style="color:var(--seal-red); white-space:nowrap;">${ev.year}年</td>
+                <td><span class="badge badge-celadon">${esc(ev.era)}</span></td>
+                <td class="font-bold" style="color:var(--celadon);">${esc(ev.name)}</td>
+                <td>${esc(ev.place)}</td>
+                <td>${ev.persons.map(esc).join('、')}</td>
+                <td>${esc(ev.desc)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+
+      <h2 class="ink-title text-xl">四、魏晋风度人文专题导读</h2>
+      <div class="space-y-5">
+        ${SHISHUO_TOPICS.topics.map(t => `
+          <article class="ancient-box">
+            <h3 class="text-lg font-bold m-0" style="color: var(--celadon);">${esc(t.title)}</h3>
+            <div class="text-xs mt-1 mb-2" style="color: var(--seal-red);">${esc(t.subtitle)}</div>
+            <p class="text-sm leading-7 mb-2" style="color: var(--ink-muted);">${esc(t.summary)}</p>
+            <ul class="list-disc pl-5 text-sm space-y-1 mb-2" style="color: var(--ink-dark);">
+              ${t.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}
+            </ul>
+            <div class="text-xs">
+              关联门类：${t.relatedChapters.map(c => `<span class="badge badge-celadon">${esc(c)}</span>`).join('')}
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+
+    if (ta && window.echarts && document.getElementById('theme-dist-chart')) {
+      const chart = echarts.init(document.getElementById('theme-dist-chart'));
+      chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: 45, right: 20, top: 24, bottom: 55 },
+        xAxis: {
+          type: 'category',
+          data: ta.themes.map(t => t.name.split(' · ')[0]),
+          axisLabel: { fontSize: 12, color: '#3d484d' }
+        },
+        yAxis: { type: 'value', name: '命中则数' },
+        series: [{
+          name: '命中则数',
+          type: 'bar',
+          barWidth: '45%',
+          data: ta.themes.map((t, i) => ({
+            value: t.hitCount,
+            itemStyle: { color: i % 2 === 0 ? '#1f4e5f' : '#8b261d' }
+          })),
+          label: { show: true, position: 'top', formatter: '{c} 则' }
+        }]
+      });
+      window.addEventListener('resize', () => chart.resize());
+    }
+
+    const allMeipi = typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED : [];
+    const meipiGrid = document.getElementById('meipi-grid');
+    const meipiInput = document.getElementById('meipi-search');
+    function renderMeipiList(q) {
+      if (!meipiGrid) return;
+      const list = q ? allMeipi.filter(w => w.text.includes(q) || String(w.page).includes(q)) : allMeipi.slice(0, 24);
+      meipiGrid.innerHTML = list.map(w => `
+        <div class="card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="badge badge-celadon">王世懋眉批 #${w.id}</span>
+            <span class="text-xs text-gray-500">原书第 ${w.page} 页</span>
+          </div>
+          <img src="${esc(w.file)}" loading="lazy" alt="第${w.page}页眉批原影" class="w-full mb-2 border rounded" style="max-height:110px; object-fit:contain; background:#fff; border-color:var(--border-wood);">
+          <div class="font-bold text-sm leading-6" style="color: var(--seal-red);">「${esc(w.text)}」</div>
+        </div>
+      `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
+    }
+    renderMeipiList('');
+    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+  }
+
+  function appInit(page) {
+    const root = document.getElementById('main-content');
+    if (!root) return;
+    if (page === 'home') renderHome(root);
+    else if (page === 'read') renderRead(root);
+    else if (page === 'graph') renderGraph(root);
+    else if (page === 'ontology') renderOntology(root);
+    else if (page === 'research') renderResearch(root);
+    else if (page === 'topics') renderTopics(root);
+  }
+
+  return { appInit };
+})();

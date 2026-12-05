@@ -1,0 +1,483 @@
+@prefix ss:   <https://example.org/shishuo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+################################################################
+# 《世说新语》深度本体论 · Schema v1.0.0 (TBox + ABox)
+# 4 轴 × 7 层 正交本体 + 真实公版语料实例
+# 本文件由 tools/gen_ttl.js 自动生成
+# 生成日期：2026-12-05
+################################################################
+
+<https://example.org/shishuo>
+    a owl:Ontology ;
+    schema:dateModified "2026-12-05" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "《世说新语》深度本体论"@zh , "A New Account of Tales of the World Ontology"@en ;
+    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。"@zh .
+
+# === 〇、四轴（Axes） ===
+ss:Axis_A1 a owl:Class, skos:Concept ; rdfs:label "版本注疏轴"@zh ; rdfs:comment "回答“哪一卷、哪一版、谁作注”：刘义庆原著 → 刘孝标注（引魏晋佚书 400 余种）→ 宋元明清刊本（宋淳熙本、明袁褧嘉趣堂本、王世懋批点本）→ 现代校笺本（余嘉锡《笺疏》、徐震堮《校笺》）。"@zh ; ss:axisId "A1" ; ss:axisEn "Edition & Commentary Axis" .
+ss:Axis_A2 a owl:Class, skos:Concept ; rdfs:label "门类玄理轴"@zh ; rdfs:comment "回答“归何门、谈何理、如何品评”：36 门分类体系（德行至仇隙）→ 魏晋玄学命题（名教与自然、言意之辨、才性四本）→ 人物品藻目题 → 典故成语与叙事修辞。"@zh ; ss:axisId "A2" ; ss:axisEn "Category & Metaphysics Axis" .
+ss:Axis_A3 a owl:Class, skos:Concept ; rdfs:label "士族人物轴"@zh ; rdfs:comment "回答“谁、属何门阀、与谁交游”：汉末清流 → 正始名士 → 竹林七贤 → 中朝名士 → 过江名士（琅邪王氏、陈郡谢氏、颍川庾氏、谯国桓氏等）→ 闺秀与方外高僧。"@zh ; ss:axisId "A3" ; ss:axisEn "Clan & Figure Axis" .
+ss:Axis_A4 a owl:Class, skos:Concept ; rdfs:label "时代风物轴"@zh ; rdfs:comment "回答“何时、何地、何雅集、何名物”：东汉末至东晋南渡的政局嬗变 → 洛阳/建康/会稽/荆州地理空间 → 兰亭、竹林、新亭等雅集 → 麈尾、五石散、古琴、书法等魏晋名物。"@zh ; ss:axisId "A4" ; ss:axisEn "Era & Milieu Axis" .
+
+# === 一、七层（Layers） ===
+ss:Layer_L0 a owl:Class, skos:Concept ; rdfs:label "元模型层"@zh ; rdfs:comment "本体的轴、层、粒度与约束规则自身的定义。"@zh ; ss:layerId "L0" ; ss:layerOrder "0"^^xsd:integer .
+ss:Layer_L1 a owl:Class, skos:Concept ; rdfs:label "义理玄学层"@zh ; rdfs:comment "名教、自然、风流、雅量、识鉴、玄虚——统摄魏晋士人精神世界的最高价值坐标。"@zh ; ss:layerId "L1" ; ss:layerOrder "1"^^xsd:integer .
+ss:Layer_L2 a owl:Class, skos:Concept ; rdfs:label "品藻论断层"@zh ; rdfs:comment "人物品题（如“双珠”“玉山将崩”）、刘孝标注辨伪、以及演义/笔记与正史的虚实四级判词。"@zh ; ss:layerId "L2" ; ss:layerOrder "2"^^xsd:integer .
+ss:Layer_L3 a owl:Class, skos:Concept ; rdfs:label "门阀谱系层"@zh ; rdfs:comment "士族门阀世系（王谢庾桓）、姻亲联结、玄学师承与清谈交游网络。"@zh ; ss:layerId "L3" ; ss:layerOrder "3"^^xsd:integer .
+ss:Layer_L4 a owl:Class, skos:Concept ; rdfs:label "文献注疏层"@zh ; rdfs:comment "版本源流、三卷三十六门、1130 则条目、刘孝标注及所引汉魏六朝典籍。"@zh ; ss:layerId "L4" ; ss:layerOrder "4"^^xsd:integer .
+ss:Layer_L5 a owl:Class, skos:Concept ; rdfs:label "叙事风物层"@zh ; rdfs:comment "人物、雅集事件、地理空间、名物器用、典故成语——回答“谁、何时、何地、言行何如”。"@zh ; ss:layerId "L5" ; ss:layerOrder "5"^^xsd:integer .
+ss:Layer_L6 a owl:Class, skos:Concept ; rdfs:label "史传外延层"@zh ; rdfs:comment "《晋书》《三国志》《后汉书》正史互证、世说体后世仿作与现当代学术研究。"@zh ; ss:layerId "L6" ; ss:layerOrder "6"^^xsd:integer .
+
+# === 二、核心类（Classes，21） ===
+ss:Edition a owl:Class ; rdfs:label "版本/刊本"@zh ; rdfs:comment "独立刊刻或校笺的《世说新语》文献实体（如宋淳熙本、明嘉趣堂本、余嘉锡笺疏本）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
+ss:Volume a owl:Class ; rdfs:label "卷次（上/中/下）"@zh ; rdfs:comment "《世说新语》三卷形制：上卷（德行—文学）、中卷（方正—豪爽）、下卷（容止—仇隙）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
+ss:Chapter a owl:Class ; rdfs:label "门类（三十六门）"@zh ; rdfs:comment "按德行、言语、政事、文学等三十六目分门别类的核心编纂单元。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
+ss:Entry a owl:Class ; rdfs:label "条目（则）"@zh ; rdfs:comment "《世说新语》最小独立叙事单元，全书共约 1130 则。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
+ss:Annotation a owl:Class ; rdfs:label "刘孝标注"@zh ; rdfs:comment "南朝梁刘孝标所作注文，旁征博引汉魏六朝典籍四百余种，多所补正与辨伪。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
+ss:CitedBook a owl:Class ; rdfs:label "刘注引书"@zh ; rdfs:comment "刘孝标注引用的古籍（如《晋阳秋》《竹林七贤论》《语林》《王氏谱》等），今多亡佚。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L6 .
+ss:EthosConcept a owl:Class ; rdfs:label "魏晋精神/玄理概念"@zh ; rdfs:comment "名教与自然、越名教而任自然、雅量、风流、言不尽意、声无哀乐等核心思想命题。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L1 .
+ss:Appraisal a owl:Class ; rdfs:label "人物品藻/目题"@zh ; rdfs:comment "魏晋名士相互品评的精警评语（如“朗朗如日月之入怀”“岩岩若孤松之独立”）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L2 .
+ss:Idiom a owl:Class ; rdfs:label "典故成语"@zh ; rdfs:comment "出自《世说新语》并流传至今的成语典故（如望梅止渴、东床快婿、雪夜访戴、新亭对泣）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L5 .
+ss:HistoricalVerdict a owl:Class ; rdfs:label "史实考辨/虚实判词"@zh ; rdfs:comment "对照《晋书》《三国志》与刘注，对条目史实性作出的四级判定（信史/润色/移花接木/传闻失实）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L2 .
+ss:DebateTopic a owl:Class ; rdfs:label "清谈论题"@zh ; rdfs:comment "魏晋玄学清谈会上的核心辩题（如才性四本论、养生论、庄子逍遥游义）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L1 .
+ss:Person a owl:Class ; rdfs:label "人物"@zh ; rdfs:comment "书中登场的汉末魏晋士人、帝王、闺秀、高僧等历史人物。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L5 .
+ss:Clan a owl:Class ; rdfs:label "门阀士族"@zh ; rdfs:comment "魏晋南北朝高门大族（如琅邪王氏、陈郡谢氏、太原王氏、颍川庾氏、谯国桓氏、陈郡袁氏）。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L3 .
+ss:ScholarGroup a owl:Class ; rdfs:label "名士群体"@zh ; rdfs:comment "历史形成的士人雅集或思想群体（如竹林七贤、正始名士、建安七子、中朝八达、江左名士）。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L3 .
+ss:Monk a owl:Class ; rdfs:label "方外高僧"@zh ; rdfs:comment "参与玄学清谈与名士交游的东晋高僧（如支遁、竺法深、康僧渊、慧远）。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L5 .
+ss:Commentator a owl:Class ; rdfs:label "注家/评点家/学者"@zh ; rdfs:comment "历代为《世说》作注、评点、校笺的学者（刘孝标、刘辰翁、王世懋、余嘉锡、鲁迅、宗白华等）。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L6 .
+ss:Era a owl:Class ; rdfs:label "时代分期"@zh ; rdfs:comment "东汉末、曹魏、西晋、东晋、南朝宋等历史时期。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L6 .
+ss:Gathering a owl:Class ; rdfs:label "雅集/历史事件"@zh ; rdfs:comment "兰亭修禊、竹林之游、新亭之会、淝水之战、衣冠南渡、王敦之乱等关键事件与雅集。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L5 .
+ss:Place a owl:Class ; rdfs:label "地理空间"@zh ; rdfs:comment "洛阳、建康、会稽、山阴、荆州、武昌、金谷园、乌衣巷、新亭等历史地标。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L5 .
+ss:Artifact a owl:Class ; rdfs:label "魏晋名物/器用"@zh ; rdfs:comment "麈尾、五石散（寒食散）、广陵散/古琴、屐（谢公屐）、清酒、屏风、书法名帖等物质文化符号。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L5 .
+ss:OfficialHistory a owl:Class ; rdfs:label "正史典籍"@zh ; rdfs:comment "《三国志》《晋书》《后汉书》《宋书》《资治通鉴》等互证正史。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L6 .
+
+# === 三、对象属性（Object Properties，15） ===
+ss:belongsToChapter a owl:ObjectProperty ; rdfs:label "隶属门类"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Chapter .
+ss:belongsToVolume a owl:ObjectProperty ; rdfs:label "隶属卷次"@zh ; rdfs:domain ss:Chapter ; rdfs:range ss:Volume .
+ss:hasAnnotation a owl:ObjectProperty ; rdfs:label "附刘孝标注"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Annotation .
+ss:citesBook a owl:ObjectProperty ; rdfs:label "引书"@zh ; rdfs:domain ss:Annotation ; rdfs:range ss:CitedBook .
+ss:belongsToClan a owl:ObjectProperty ; rdfs:label "出身门阀"@zh ; rdfs:domain ss:Person ; rdfs:range ss:Clan .
+ss:memberOfGroup a owl:ObjectProperty ; rdfs:label "所属名士群体"@zh ; rdfs:domain ss:Person ; rdfs:range ss:ScholarGroup .
+ss:appraises a owl:ObjectProperty ; rdfs:label "品藻/评价"@zh ; rdfs:domain ss:Person ; rdfs:range ss:Person .
+ss:debatesWith a owl:ObjectProperty ; rdfs:label "清谈论难"@zh ; rdfs:domain ss:Person ; rdfs:range ss:Person .
+ss:relatedByKinship a owl:ObjectProperty ; rdfs:label "宗族/姻亲关系"@zh ; rdfs:domain ss:Person ; rdfs:range ss:Person .
+ss:involvesPerson a owl:ObjectProperty ; rdfs:label "涉及人物"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Person .
+ss:locatedIn a owl:ObjectProperty ; rdfs:label "发生地/活动地"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Place .
+ss:embodiesEthos a owl:ObjectProperty ; rdfs:label "体现精神/玄理"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:EthosConcept .
+ss:spawnsIdiom a owl:ObjectProperty ; rdfs:label "衍生典故成语"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Idiom .
+ss:usesArtifact a owl:ObjectProperty ; rdfs:label "涉及名物器用"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Artifact .
+ss:corroboratedBy a owl:ObjectProperty ; rdfs:label "正史互证"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:OfficialHistory .
+
+# === 四、数据属性（Datatype Properties，8） ===
+ss:courtesyName a owl:DatatypeProperty ; rdfs:label "字"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
+ss:sobriquet a owl:DatatypeProperty ; rdfs:label "小字/号"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
+ss:lifespan a owl:DatatypeProperty ; rdfs:label "生卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
+ss:nativePlace a owl:DatatypeProperty ; rdfs:label "郡望/籍贯"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
+ss:entryText a owl:DatatypeProperty ; rdfs:label "正文原文"@zh ; rdfs:domain ss:Entry ; rdfs:range xsd:string .
+ss:annotationText a owl:DatatypeProperty ; rdfs:label "刘注原文"@zh ; rdfs:domain ss:Annotation ; rdfs:range xsd:string .
+ss:reliabilityLevel a owl:DatatypeProperty ; rdfs:label "史实可信度"@zh ; rdfs:domain ss:HistoricalVerdict ; rdfs:range xsd:string .
+ss:editionYear a owl:DatatypeProperty ; rdfs:label "刊刻/成书年份"@zh ; rdfs:domain ss:Edition ; rdfs:range xsd:integer .
+
+################################################################
+# 五、本体实例（ABox Individuals）
+################################################################
+
+# 5.1 历代版本（8）
+ss:Edition_liuyiqing a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "刘义庆原著本（《世说》八卷）"@zh ;
+    ss:editionYear "440"^^xsd:integer ;
+    rdfs:comment "《隋书·经籍志》著录《世说》八卷，临川王刘义庆招聚文学之士编纂而成，记录汉末至东晋士人言行轶事，初无刘注。"@zh .
+ss:Edition_liuxiaobiao a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "刘孝标注本（《世说新语》十卷）"@zh ;
+    ss:editionYear "515"^^xsd:integer ;
+    rdfs:comment "刘孝标旁征博引汉魏六朝典籍四百余种为之作注，不仅补苴史实、详述世系，更屡屡辨正正文之误，与裴松之《三国志注》、郦道元《水经注》并称六朝注书绝唱。"@zh .
+ss:Edition_shaoxing a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "宋绍兴八年董弅刻本（绍兴本）"@zh ;
+    ss:editionYear "1138"^^xsd:integer ;
+    rdfs:comment "现存最早的《世说新语》完整宋刻三卷本系统源头，今存日本尊经阁文库，奠定后世三卷本形制。"@zh .
+ss:Edition_chunxi a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "宋淳熙十五年陆游刻本（淳熙本）"@zh ;
+    ss:editionYear "1188"^^xsd:integer ;
+    rdfs:comment "据绍兴本重刻于严州（新定），校勘精良，明代袁褧嘉趣堂本即据陆游此本翻刻。"@zh .
+ss:Edition_yuanjiong a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "明嘉靖袁褧嘉趣堂刻本"@zh ;
+    ss:editionYear "1535"^^xsd:integer ;
+    rdfs:comment "吴郡藏书家袁褧于嘉趣堂据宋陆游刻本精工覆刻，版式清雅、校勘精审，为明清以降最受推重之善本底本。"@zh .
+ss:Edition_lingyingchu a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "明万历凌瀛初四色套印本"@zh ;
+    ss:editionYear "1620"^^xsd:integer ;
+    rdfs:comment "乌程凌氏闵凌刻书代表作，以墨、朱、黄、蓝四色套印正文与诸家批点，色彩烂然，入选《第一批国家珍贵古籍名录》。"@zh .
+ss:Edition_wangshimao a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "明王世懋批点本（《世说新语补》系统）"@zh ;
+    ss:editionYear "1586"^^xsd:integer ;
+    rdfs:comment "晚明文人批点风气之代表，将《世说》与《何氏语林》合编并加朱墨批点，极大推动了《世说新语》在明清及东亚（日本江户）的传播。"@zh .
+ss:Edition_yujiaksi a ss:Edition, owl:NamedIndividual ;
+    rdfs:label "《世说新语笺疏》（余嘉锡）"@zh ;
+    ss:editionYear "1983"^^xsd:integer ;
+    rdfs:comment "当代《世说》研究集大成之作，考证人物世系、辨析史实异同、疏通魏晋名物与方言俗语，学术价值极高。"@zh .
+
+# 5.2 三十六门（36）
+ss:Chapter_01 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "德行"@zh ;
+    rdfs:comment "儒家德操与魏晋风骨的典范，开篇立德"@zh .
+ss:Chapter_02 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "言语"@zh ;
+    rdfs:comment "辞令机锋、清谈妙语与家国感慨，全书条目最多之门"@zh .
+ss:Chapter_03 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "政事"@zh ;
+    rdfs:comment "士族治政方略、清静无为与务实理政之辨"@zh .
+ss:Chapter_04 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "文学"@zh ;
+    rdfs:comment "玄学清谈、诗文创作与学术论辩，魏晋思想史之核心"@zh .
+ss:Chapter_05 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "方正"@zh ;
+    rdfs:comment "刚直不阿、恪守礼法与士人独立人格"@zh .
+ss:Chapter_06 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "雅量"@zh ;
+    rdfs:comment "临危不乱、喜怒不形于色的魏晋名士最高修养"@zh .
+ss:Chapter_07 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "识鉴"@zh ;
+    rdfs:comment "洞察时局、知人善任的政治与人生远见"@zh .
+ss:Chapter_08 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "赏誉"@zh ;
+    rdfs:comment "人物品评与互相标榜，九品中正制下的士林清议"@zh .
+ss:Chapter_09 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "品藻"@zh ;
+    rdfs:comment "比较人物高下、精炼目题，展现魏晋审美批评艺术"@zh .
+ss:Chapter_10 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "规箴"@zh ;
+    rdfs:comment "以委婉机智之言规劝君主、长辈或同僚"@zh .
+ss:Chapter_11 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "捷悟"@zh ;
+    rdfs:comment "敏捷颖悟、一语破的的才智瞬间"@zh .
+ss:Chapter_12 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "夙惠"@zh ;
+    rdfs:comment "早慧神童的聪敏应答"@zh .
+ss:Chapter_13 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "豪爽"@zh ;
+    rdfs:comment "英雄气概、慷慨激昂的豪迈风神"@zh .
+ss:Chapter_14 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "容止"@zh ;
+    rdfs:comment "魏晋对男性仪容、风姿与神韵的极致审美"@zh .
+ss:Chapter_15 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "自新"@zh ;
+    rdfs:comment "改过迁善、痛改前非的励志典范"@zh .
+ss:Chapter_16 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "企羡"@zh ;
+    rdfs:comment "对高洁风范与名士气度的仰慕追随"@zh .
+ss:Chapter_17 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "伤逝"@zh ;
+    rdfs:comment "悼亡怀友、人琴俱亡的深挚情愫"@zh .
+ss:Chapter_18 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "栖逸"@zh ;
+    rdfs:comment "隐逸山林、不慕荣利的高士情怀"@zh .
+ss:Chapter_19 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "贤媛"@zh ;
+    rdfs:comment "魏晋名门闺秀的识见、才情与独立风采"@zh .
+ss:Chapter_20 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "术解"@zh ;
+    rdfs:comment "音律、医术、堪舆、星象等专门技艺"@zh .
+ss:Chapter_21 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "巧艺"@zh ;
+    rdfs:comment "绘画、书法、弹棋、射箭等艺术绝技"@zh .
+ss:Chapter_22 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "宠礼"@zh ;
+    rdfs:comment "帝王对名士的殊荣礼遇"@zh .
+ss:Chapter_23 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "任诞"@zh ;
+    rdfs:comment "越名教而任自然，纵酒放达、率性而为的名士风度"@zh .
+ss:Chapter_24 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "简傲"@zh ;
+    rdfs:comment "孤高傲岸、蔑视权贵与礼法之态"@zh .
+ss:Chapter_25 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "排调"@zh ;
+    rdfs:comment "名士间的机智调侃与幽默戏谑"@zh .
+ss:Chapter_26 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "轻诋"@zh ;
+    rdfs:comment "尖刻讽刺与士族门第间的相互轻蔑"@zh .
+ss:Chapter_27 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "假谲"@zh ;
+    rdfs:comment "权谋机变与诈术应变"@zh .
+ss:Chapter_28 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "黜免"@zh ;
+    rdfs:comment "仕途贬谪与失意时的心态写照"@zh .
+ss:Chapter_29 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "俭啬"@zh ;
+    rdfs:comment "士族吝啬守财的讽刺写照"@zh .
+ss:Chapter_30 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "汰侈"@zh ;
+    rdfs:comment "西晋豪门斗富与极度奢靡之风"@zh .
+ss:Chapter_31 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "忿狷"@zh ;
+    rdfs:comment "性情暴躁、急怒失态的士人百态"@zh .
+ss:Chapter_32 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "谗险"@zh ;
+    rdfs:comment "权谋倾轧与谗言陷害"@zh .
+ss:Chapter_33 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "尤悔"@zh ;
+    rdfs:comment "失误遗憾与事后追悔"@zh .
+ss:Chapter_34 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "纰漏"@zh ;
+    rdfs:comment "名士失言、疏忽出丑的尴尬瞬间"@zh .
+ss:Chapter_35 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "惑溺"@zh ;
+    rdfs:comment "痴情执迷与声色沉溺"@zh .
+ss:Chapter_36 a ss:Chapter, owl:NamedIndividual ;
+    rdfs:label "仇隙"@zh ;
+    rdfs:comment "门阀恩怨、政治仇杀与深仇大恨"@zh .
+
+# 5.3 门阀士族（6）
+ss:Clan_c_langyawang a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "琅邪王氏"@zh ;
+    rdfs:comment "东晋第一侨姓高门，“王与马，共天下”，政治与书法艺术皆冠绝一时。"@zh .
+ss:Clan_c_chenjunxie a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "陈郡谢氏"@zh ;
+    rdfs:comment "以淝水之战与山水诗文闻名，“旧时王谢堂前燕”，风流雅量与家族教育为世所宗。"@zh .
+ss:Clan_c_qiaoguohuan a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "谯国桓氏"@zh ;
+    rdfs:comment "久镇上游荆州，手握重兵，与王、谢二氏在东晋朝堂形成“上游—京师”政治制衡。"@zh .
+ss:Clan_c_yingchuanyu a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "颍川庾氏"@zh ;
+    rdfs:comment "外戚高门，庾亮清谈风流、掌权朝政，与王导既合作又暗中角力。"@zh .
+ss:Clan_c_qiaoguoji a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "谯国嵇氏"@zh ;
+    rdfs:comment "以嵇康清峻风骨与嵇绍“侍中血”名垂青史，兼具玄学与忠烈双重象征。"@zh .
+ss:Clan_c_chenliuruan a ss:Clan, owl:NamedIndividual ;
+    rdfs:label "陈留阮氏"@zh ;
+    rdfs:comment "竹林任诞之风的核心家族，历代多出名士与音律大家。"@zh .
+
+# 5.4 核心人物（16）
+ss:Person_p_wangdao a ss:Person, owl:NamedIndividual ;
+    rdfs:label "王导"@zh ; ss:courtesyName "茂弘" ; ss:lifespan "276-339" ; ss:belongsToClan ss:Clan_c_langyawang ;
+    rdfs:comment "东晋政权实际奠基人，辅佐司马睿渡江立国，联络南北士族，以清静宽厚镇抚江左，历仕三朝。"@zh .
+ss:Person_p_xiean a ss:Person, owl:NamedIndividual ;
+    rdfs:label "谢安"@zh ; ss:courtesyName "安石" ; ss:lifespan "320-385" ; ss:belongsToClan ss:Clan_c_chenjunxie ;
+    rdfs:comment "早年隐居会稽东山，四十余始出仕，折冲桓温，指挥淝水之战以少胜多，集魏晋风流与宰辅器量于一身。"@zh .
+ss:Person_p_wangxizhi a ss:Person, owl:NamedIndividual ;
+    rdfs:label "王羲之"@zh ; ss:courtesyName "逸少" ; ss:lifespan "303-361" ; ss:belongsToClan ss:Clan_c_langyawang ;
+    rdfs:comment "琅邪王氏子弟，坦腹东床为郗鉴所赏，永和九年主持兰亭雅集，作《兰亭集序》，被尊为“书圣”。"@zh .
+ss:Person_p_jikang a ss:Person, owl:NamedIndividual ;
+    rdfs:label "嵇康"@zh ; ss:courtesyName "叔夜" ; ss:lifespan "223-263" ; ss:belongsToClan ss:Clan_c_qiaoguoji ;
+    rdfs:comment "竹林七贤精神领袖，主张“越名教而任自然”，善鼓琴、好服食炼丹，著《声无哀乐论》《养生论》，临刑弹《广陵散》而逝。"@zh .
+ss:Person_p_ruanji a ss:Person, owl:NamedIndividual ;
+    rdfs:label "阮籍"@zh ; ss:courtesyName "嗣宗" ; ss:lifespan "210-263" ; ss:belongsToClan ss:Clan_c_chenliuruan ;
+    rdfs:comment "竹林七贤代表人物，以嗜酒佯狂避司马氏之祸，著《咏怀诗》八十二首、《大人先生传》，礼法之外别有深情。"@zh .
+ss:Person_p_wanghuizhi a ss:Person, owl:NamedIndividual ;
+    rdfs:label "王徽之"@zh ; ss:courtesyName "子猷" ; ss:lifespan "338-386" ; ss:belongsToClan ss:Clan_c_langyawang ;
+    rdfs:comment "王羲之第五子，性情卓荦不羁，雪夜访戴、爱竹成癖、人琴俱亡等事迹尽显魏晋任诞与深情。"@zh .
+ss:Person_p_xiedaoyun a ss:Person, owl:NamedIndividual ;
+    rdfs:label "谢道韫"@zh ; ss:courtesyName "—" ; ss:lifespan "约340-约400" ; ss:belongsToClan ss:Clan_c_chenjunxie ;
+    rdfs:comment "谢奕之女、谢安侄女，嫁王凝之。以“未若柳絮因风起”名动士林，孙恩之乱时抽刃出门、从容退敌，兼具才情与胆识。"@zh .
+ss:Person_p_huanwen a ss:Person, owl:NamedIndividual ;
+    rdfs:label "桓温"@zh ; ss:courtesyName "元子" ; ss:lifespan "312-373" ; ss:belongsToClan ss:Clan_c_qiaoguohuan ;
+    rdfs:comment "东晋权臣与军事统帅，三度北伐、灭成汉、复洛阳，性格豪爽雄烈，晚年有篡晋之志，为谢安、王坦之所制。"@zh .
+ss:Person_p_zhidun a ss:Person, owl:NamedIndividual ;
+    rdfs:label "支遁"@zh ; ss:courtesyName "道林" ; ss:lifespan "314-366" ;
+    rdfs:comment "东晋般若学“即色宗”代表，与谢安、王羲之、许询等名士深度交游，以《逍遥论》推动玄佛合流。"@zh .
+ss:Person_p_heyan a ss:Person, owl:NamedIndividual ;
+    rdfs:label "何晏"@zh ; ss:courtesyName "平叔" ; ss:lifespan "约195-249" ;
+    rdfs:comment "正始玄学开创者之一，与王弼共倡“贵无”之学，好服五石散，死于高平陵之变。"@zh .
+ss:Person_p_wangbi a ss:Person, owl:NamedIndividual ;
+    rdfs:label "王弼"@zh ; ss:courtesyName "辅嗣" ; ss:lifespan "226-249" ;
+    rdfs:comment "二十四岁英年早逝，著《周易注》《老子注》，提出“得意忘言”“以无为本”，奠定魏晋玄学哲学根基。"@zh .
+ss:Person_p_zhouyi a ss:Person, owl:NamedIndividual ;
+    rdfs:label "周顗"@zh ; ss:courtesyName "伯仁" ; ss:lifespan "269-322" ;
+    rdfs:comment "东晋名士，新亭对泣之发端者，王敦之乱时暗中救王导而不言，终被王敦所杀，令王导追悔终生。"@zh .
+ss:Person_p_caocao a ss:Person, owl:NamedIndividual ;
+    rdfs:label "曹操"@zh ; ss:courtesyName "孟德" ; ss:lifespan "155-220" ;
+    rdfs:comment "《世说新语》中频繁出场的汉末雄主，多见于《容止》《捷悟》《假谲》等门，凸显其机敏权变与识人眼光。"@zh .
+ss:Person_p_guankaizhi a ss:Person, owl:NamedIndividual ;
+    rdfs:label "顾恺之"@zh ; ss:courtesyName "长康" ; ss:lifespan "348-409" ;
+    rdfs:comment "东晋大画家，提出“以形写神”“传神写照正在阿堵中”，《巧艺》《言语》门多载其趣事。"@zh .
+ss:Person_p_weijie a ss:Person, owl:NamedIndividual ;
+    rdfs:label "卫玠"@zh ; ss:courtesyName "叔宝" ; ss:lifespan "286-312" ;
+    rdfs:comment "西晋著名玄学家与美男子，风神秀异，渡江至建康时观者如堵，劳疾而卒，时称“看杀卫玠”。"@zh .
+ss:Person_p_liuling a ss:Person, owl:NamedIndividual ;
+    rdfs:label "刘伶"@zh ; ss:courtesyName "伯伦" ; ss:lifespan "约221-约300" ;
+    rdfs:comment "竹林七贤之一，纵酒放达，著《酒德颂》，常乘鹿车携酒荷锸随行，以酒反抗虚伪名教。"@zh .
+
+# 5.5 地理空间（7）
+ss:Place_pl_luoyang a ss:Place, owl:NamedIndividual ;
+    rdfs:label "洛阳"@zh ;
+    rdfs:comment "中朝政治与清谈中心，正始玄学、太学、东市（嵇康临刑处）、金谷园皆在此地。"@zh .
+ss:Place_pl_jiankang a ss:Place, owl:NamedIndividual ;
+    rdfs:label "建康（含乌衣巷/新亭）"@zh ;
+    rdfs:comment "东晋都城，衣冠南渡后士族文化心脏，王谢乌衣巷、新亭对泣、白马寺清谈皆发生于此。"@zh .
+ss:Place_pl_kuaiji a ss:Place, owl:NamedIndividual ;
+    rdfs:label "会稽山阴（含兰亭/剡县）"@zh ;
+    rdfs:comment "东晋士族山水审美与隐逸圣地，兰亭修禊、谢安东山高卧、王子猷雪夜访戴皆在于此。"@zh .
+ss:Place_pl_jingzhou a ss:Place, owl:NamedIndividual ;
+    rdfs:label "荆州（江陵）"@zh ;
+    rdfs:comment "东晋上游军事重镇，陶侃、庾亮、桓温历任刺史，与建康朝廷形成东西制衡。"@zh .
+ss:Place_pl_wuchang a ss:Place, owl:NamedIndividual ;
+    rdfs:label "武昌"@zh ;
+    rdfs:comment "庾亮镇守之地，南楼秋夜登楼赏月、与殷浩等清谈之名胜。"@zh .
+ss:Place_pl_shanyang a ss:Place, owl:NamedIndividual ;
+    rdfs:label "山阳（竹林）"@zh ;
+    rdfs:comment "竹林七贤隐居游宴之地，嵇康锻铁、向秀闻笛《思旧赋》皆本于此。"@zh .
+ss:Place_pl_jingkou a ss:Place, owl:NamedIndividual ;
+    rdfs:label "京口"@zh ;
+    rdfs:comment "北府兵驻地与门阀重镇，郗鉴镇京口遣使王家东床择婿。"@zh .
+
+# 5.6 典故成语（16）
+ss:Idiom_01 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "管宁割席"@zh ;
+    rdfs:comment "比喻朋友因志趣不同而绝交。"@zh .
+ss:Idiom_02 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "新亭对泣"@zh ;
+    rdfs:comment "比喻面对国难或山河破碎徒然悲泣而无作为。"@zh .
+ss:Idiom_03 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "咏絮之才"@zh ;
+    rdfs:comment "形容女子极富文学才华。"@zh .
+ss:Idiom_04 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "七步成诗"@zh ;
+    rdfs:comment "形容才思极其敏捷。"@zh .
+ss:Idiom_05 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "广陵散绝"@zh ;
+    rdfs:comment "比喻极珍贵的技艺或精神风范失传。"@zh .
+ss:Idiom_06 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "东床快婿"@zh ;
+    rdfs:comment "指称心如意的女婿，源自王羲之坦腹东床。"@zh .
+ss:Idiom_07 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "绝妙好辞"@zh ;
+    rdfs:comment "赞叹文章辞句极为精妙（黄绢幼妇，外孙齑臼）。"@zh .
+ss:Idiom_08 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "遗臭万年"@zh ;
+    rdfs:comment "原为桓温豪语“既不能流芳后世，不足复遗臭万载邪”。"@zh .
+ss:Idiom_09 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "看杀卫玠"@zh ;
+    rdfs:comment "形容男子容貌风神极美，为众人围观。"@zh .
+ss:Idiom_10 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "周处除三害"@zh ;
+    rdfs:comment "比喻痛改前非、立志自新。"@zh .
+ss:Idiom_11 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "人琴俱亡"@zh ;
+    rdfs:comment "形容看到遗物而痛悼亡友或兄弟之深情。"@zh .
+ss:Idiom_12 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "雪夜访戴"@zh ;
+    rdfs:comment "乘兴而行，兴尽而返，形容率性洒脱。"@zh .
+ss:Idiom_13 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "望梅止渴"@zh ;
+    rdfs:comment "比喻用空想安慰自己或激励他人。"@zh .
+ss:Idiom_14 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "咄咄怪事"@zh ;
+    rdfs:comment "殷浩被废后终日书空作此四字，形容极其惊异。"@zh .
+ss:Idiom_15 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "道旁苦李"@zh ;
+    rdfs:comment "王戎幼年识破路边李子必苦，喻善于观察推理。"@zh .
+ss:Idiom_16 a ss:Idiom, owl:NamedIndividual ;
+    rdfs:label "画饼充饥"@zh ;
+    rdfs:comment "原出《三国志》及魏晋品藻，喻虚名不切实用。"@zh .
+
+# 5.7 刘孝标注高频引书（真实 Kanripo 宋本语料抽取，28 种）
+ss:CitedBook_01 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "晉陽秋"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 155 次。"@zh .
+ss:CitedBook_02 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "中興書"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 96 次。"@zh .
+ss:CitedBook_03 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "續晉陽秋"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 56 次。"@zh .
+ss:CitedBook_04 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "王隱晉書"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 44 次。"@zh .
+ss:CitedBook_05 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "語林"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 32 次。"@zh .
+ss:CitedBook_06 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "名士傳"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 24 次。"@zh .
+ss:CitedBook_07 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "漢書"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 23 次。"@zh .
+ss:CitedBook_08 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "王氏譜"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 22 次。"@zh .
+ss:CitedBook_09 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "鄧粲晉紀"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 21 次。"@zh .
+ss:CitedBook_10 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "文章志"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 21 次。"@zh .
+ss:CitedBook_11 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "魏志"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 20 次。"@zh .
+ss:CitedBook_12 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "文士傳"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 19 次。"@zh .
+ss:CitedBook_13 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "虞預晉書"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 19 次。"@zh .
+ss:CitedBook_14 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "晉諸公贊"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 18 次。"@zh .
+ss:CitedBook_15 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "竹林七賢論"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 16 次。"@zh .
+ss:CitedBook_16 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "莊子"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 16 次。"@zh .
+ss:CitedBook_17 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "世語"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 15 次。"@zh .
+ss:CitedBook_18 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "晉百官名"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 15 次。"@zh .
+ss:CitedBook_19 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "論語"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 15 次。"@zh .
+ss:CitedBook_20 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "魏氏春秋"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 14 次。"@zh .
+ss:CitedBook_21 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "史記"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 14 次。"@zh .
+ss:CitedBook_22 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "徐廣晉紀"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 13 次。"@zh .
+ss:CitedBook_23 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "家傳"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 11 次。"@zh .
+ss:CitedBook_24 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "文字志"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 10 次。"@zh .
+ss:CitedBook_25 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "魏略"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 9 次。"@zh .
+ss:CitedBook_26 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "老子"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 9 次。"@zh .
+ss:CitedBook_27 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "漢晉春秋"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 8 次。"@zh .
+ss:CitedBook_28 a ss:CitedBook, owl:NamedIndividual ;
+    rdfs:label "永嘉流人名"@zh ;
+    rdfs:comment "Kanripo 四部丛刊宋本刘孝标注中共引 7 次。"@zh .
+
+# 5.8 本体论主题分析实例（基于 1,128 则全本语料量化，6 大主题）
+ss:Theme_MingjiaoZiran a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "名教与自然 · 任诞风流"@zh , "Ethos of Spontaneity & Unrestrainedness"@en ;
+    rdfs:comment "考察魏晋士人突破儒家礼法束缚、借酒避世、纵情率性、越名教而任自然的精神图谱。 全书命中 71 则（占比 6.3%），核心分布于：任诞、伤逝、简傲。"@zh .
+ss:Theme_XuanxueQingtan a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "玄学清谈 · 玄佛合流"@zh , "Neo-Daoist Pure Conversation & Buddhism"@en ;
+    rdfs:comment "追踪正始贵无、竹林玄理到东晋高僧入幕清谈的思想演进，量化《易》《老》《庄》与般若学在全书的渗透。 全书命中 125 则（占比 11.1%），核心分布于：文学、言语、赏誉。"@zh .
+ss:Theme_AppraisalAesthetics a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "人物品藻 · 容止审美"@zh , "Character Appraisal & Aesthetics"@en ;
+    rdfs:comment "分析九品中正制下魏晋士人以自然山水比拟人物风神的“目题”艺术与容止审美自觉。 全书命中 168 则（占比 14.9%），核心分布于：赏誉、容止、品藻。"@zh .
+ss:Theme_ClanPolitics a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "门阀政治 · 江左家国"@zh , "Aristocratic Clan Politics & Eastern Jin"@en ;
+    rdfs:comment "量化王、谢、庾、桓四大门阀在东晋朝堂与上游荆州间的权力博弈、联姻网络与衣冠南渡的家国情怀。 全书命中 80 则（占比 7.1%），核心分布于：言语、识鉴、品藻。"@zh .
+ss:Theme_YaliangFangzheng a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "雅量器度 · 方正风骨"@zh , "Magnanimity & Moral Integrity"@en ;
+    rdfs:comment "呈现魏晋士人临危不乱、喜怒不形于色的“雅量”修养与刚直不阿、宁折不弯的“方正”人格。 全书命中 25 则（占比 2.2%），核心分布于：雅量、方正、规箴。"@zh .
+ss:Theme_MilieuArtifacts a ss:EthosConcept, owl:NamedIndividual ;
+    rdfs:label "魏晋名物 · 山水雅集"@zh , "Material Culture & Landscape Gatherings"@en ;
+    rdfs:comment "挖掘古琴、书法、绘画、五石散、木屐、清酒以及会稽山阴、兰亭、东山等物质文化与山水空间。 全书命中 64 则（占比 5.7%），核心分布于：言语、任诞、栖逸。"@zh .
