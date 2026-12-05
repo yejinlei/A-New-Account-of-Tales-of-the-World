@@ -228,21 +228,15 @@ const SHISHUO_APP = (() => {
             <div class="text-xs text-gray-500 mt-1">（本则文言学习批注暂缺，已回退简体原文）</div>`;
         }
       } else {
-        // parallel 三栏对照：繁/简/白。如果有 gloss 数据 + showGloss，繁简两栏带批注
+        // parallel 简/白对照：简体原文 + 现代白话。如果有 gloss 数据 + showGloss，简栏带批注、白栏带虚词译义提示
         const g = lookupGloss(chTitle, item.seq);
         const hasGlossAnnot = showGloss && g && g.tokens && g.tokens.length;
-        let tradCol, simpCol, baihuaCol;
+        let simpCol, baihuaCol;
         if (hasGlossAnnot) {
-          tradCol = `<div class="p-3 rounded text-sm leading-7 gloss-body" style="background:#f9f4e8; border-left:3px solid #6e5a44; color:#3a2818; font-family:'KaiTi','STKaiti','楷体',serif;">
-            <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文（文言批注）</div>${renderGlossTokens(g.tokens, { form: 'trad' })}
-          </div>`;
           simpCol = `<div class="p-3 rounded text-sm leading-7 gloss-body" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
             <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文（文言批注）</div>${renderGlossTokens(g.tokens, { form: 'simp' })}
           </div>`;
         } else {
-          tradCol = `<div class="p-3 rounded text-sm leading-7" style="background:#f9f4e8; border-left:3px solid #6e5a44;">
-            <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
-          </div>`;
           simpCol = `<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
             <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
           </div>`;
@@ -254,8 +248,8 @@ const SHISHUO_APP = (() => {
           ${(hasGlossAnnot && g.patterns && g.patterns.length) ? `<div class="mt-2 text-xs text-gray-500 border-t pt-2">📌 句式：${g.patterns.map(p=>`<b style="color:var(--seal-red);">${esc(p.type)}</b>`).join(' · ')}</div>` : ''}
         </div>`;
         bodyHtml = `
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-2">
-            ${tradCol}${simpCol}${baihuaCol}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
+            ${simpCol}${baihuaCol}
           </div>
           ${hasGlossAnnot && g.patterns ? renderPatterns(g.patterns) : ''}
         `;
@@ -333,7 +327,7 @@ const SHISHUO_APP = (() => {
                 <button class="btn ${scriptMode === 'simp' ? 'active' : ''}" data-mode="simp">简</button>
                 <button class="btn ${scriptMode === 'trad' ? 'active' : ''}" data-mode="trad">繁</button>
                 <button class="btn ${scriptMode === 'baihua' ? 'active' : ''}" data-mode="baihua">白（现代文）</button>
-                <button class="btn ${scriptMode === 'parallel' ? 'active' : ''}" data-mode="parallel">繁·简·白三栏对照</button>
+                <button class="btn ${scriptMode === 'parallel' ? 'active' : ''}" data-mode="parallel">简/白对照</button>
                 <button class="btn ${scriptMode === 'gloss' ? 'active' : ''}" data-mode="gloss" style="background:#1f4e5f; color:#fff;">文言批注学习</button>
               </div>
               <input id="unified-search" value="${esc(query)}" placeholder="全书 ${totalCount} 则实时检索（正文/刘注/白话）……"
