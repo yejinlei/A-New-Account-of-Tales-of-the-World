@@ -9,6 +9,14 @@ const simpJson = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'shishuo-xi
 const tradJson = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'wikisource-shishuo.json'), 'utf8'));
 const baseData = vm.runInNewContext(fs.readFileSync(path.join(root, 'data', 'shishuo-data.js'), 'utf8') + '\n;SHISHUO_DATA;');
 
+// 加载全部 36 门白话译文（texts/baihua/*.json），key 形如「德行_1」→ 白话文
+const baihuaDir = path.join(root, 'texts', 'baihua');
+const baihuaByKey = {};
+for (const f of fs.readdirSync(baihuaDir).filter(f => f.endsWith('.json'))) {
+  const obj = JSON.parse(fs.readFileSync(path.join(baihuaDir, f), 'utf8'));
+  Object.assign(baihuaByKey, obj);
+}
+
 // 精选名篇的高质量白话译文与批注白话映射（按 chapterName + seq 匹配）
 const curatedBaihua = {
   '德行_1': {
@@ -121,7 +129,7 @@ const unifiedChapters = simpJson.articles.map((art, cIdx) => {
       simp: simpText,
       trad: trad || simpText,
       anno: (cur && cur.annotation) ? cur.annotation : anno,
-      baihua: cb ? cb.baihua : '',
+      baihua: baihuaByKey[key] || (cb ? cb.baihua : ''),
       annoBaihua: cb ? cb.annoBaihua : '',
       appreciation: cur ? cur.appreciation : '',
       verdict: cur ? cur.verdict : '',
