@@ -213,7 +213,7 @@ const SHISHUO_APP = (() => {
       } else if (scriptMode === 'trad') {
         bodyHtml = `<div class="entry-text" style="color:#3a2818;">${esc(item.trad)}</div>`;
       } else if (scriptMode === 'baihua') {
-        bodyHtml = `<div class="entry-text" style="border-left-color:var(--seal-red);">${item.baihua ? esc(item.baihua) : `<span class="text-xs text-gray-500">【原文】</span>${esc(item.simp)}<div class="text-xs text-gray-500 mt-1">（本则白话精译持续补全中，可切至「繁/简」或「三栏对照」研读）</div>`}</div>`;
+        bodyHtml = `<div class="entry-text" style="border-left-color:var(--seal-red);">${item.baihua ? esc(item.baihua) : `<span class="text-xs text-gray-500">【原文】</span>${esc(item.simp)}<div class="text-xs text-gray-500 mt-1">（本则白话精译持续补全中，可切至「繁/简」或「简/白对照」研读）</div>`}</div>`;
       } else if (scriptMode === 'gloss') {
         const g = lookupGloss(chTitle, item.seq);
         if (g && g.tokens && g.tokens.length) {
