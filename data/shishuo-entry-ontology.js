@@ -1,7 +1,7 @@
 // 世说新语 1128 则故事本体论（自动生成，勿手改）
 const SHISHUO_ENTRY_ONTOLOGY = {
   "generatedAt": "2026-12-05",
-  "totalEntries": 1128,
+  "totalEntries": 1130,
   "chapters": [
     {
       "name": "德行",
@@ -81,10 +81,10 @@ const SHISHUO_ENTRY_ONTOLOGY = {
     },
     {
       "name": "术解",
-      "count": 10
+      "count": 11
     },
     {
-      "name": "巧蓺",
+      "name": "巧艺",
       "count": 14
     },
     {
@@ -97,7 +97,7 @@ const SHISHUO_ENTRY_ONTOLOGY = {
     },
     {
       "name": "简傲",
-      "count": 16
+      "count": 17
     },
     {
       "name": "排调",
@@ -13946,6 +13946,21 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "chapter": "术解",
       "chapterId": "20",
       "seq": 8,
+      "text": "王丞相令郭璞试作一卦，卦成，郭意色甚恶，云：“公有震厄！”王问：“有可消伏理不？”郭曰：“命驾西出数里，得一柏树，截断如公长，置床上常寝处，灾可消矣。”王从其语。数日中，果震柏粉碎，子弟皆称庆。大将军云：“君乃复委罪于树木。”",
+      "persons": [
+        "王导",
+        "王敦"
+      ],
+      "places": [],
+      "idiom": "",
+      "themes": []
+    },
+    {
+      "id": "ss:Entry_术解_9",
+      "key": "术解_9",
+      "chapter": "术解",
+      "chapterId": "20",
+      "seq": 9,
       "text": "桓公有主簿善别酒，有酒辄令先尝。好者谓“青州从事”，恶者谓“平原督邮”。青州有齐郡，平原有鬲县。“从事”言“到脐”，“督邮”言在“鬲上住”。",
       "persons": [
         "桓温"
@@ -13957,11 +13972,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_术解_9",
-      "key": "术解_9",
+      "id": "ss:Entry_术解_10",
+      "key": "术解_10",
       "chapter": "术解",
       "chapterId": "20",
-      "seq": 9,
+      "seq": 10,
       "text": "郗愔信道甚精勤，常患腹内恶，诸医不可疗。闻于法开有名，往迎之。既来，便脉云：“君侯所患，正是精进太过所致耳。”合一剂汤与之。一服，即大下，去数段许纸如拳大；剖看，乃先所服符也。",
       "persons": [
         "郗愔",
@@ -13972,11 +13987,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_术解_10",
-      "key": "术解_10",
+      "id": "ss:Entry_术解_11",
+      "key": "术解_11",
       "chapter": "术解",
       "chapterId": "20",
-      "seq": 10,
+      "seq": 11,
       "text": "殷中军妙解经脉，中年都废。有常所给使，忽叩头流血。浩问其故？云：“有死事，终不可说。”诘问良久，乃云：“小人母年垂百岁，抱疾来久，若蒙官一脉，便有活理。讫就屠戮无恨。”浩感其至性，遂令舁来，为诊脉处方。始服一剂汤，便愈。于是悉焚经方。",
       "persons": [
         "殷浩"
@@ -13986,9 +14001,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_巧蓺_1",
-      "key": "巧蓺_1",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_1",
+      "key": "巧艺_1",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 1,
       "text": "弹棋始自魏宫内，用妆奁戏。文帝于此戏特妙，用手巾角拂之，无不中。有客自云能，帝使为之。客箸葛巾角，低头拂棋，妙踰于帝。",
@@ -13997,12 +14012,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_2",
-      "key": "巧蓺_2",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_2",
+      "key": "巧艺_2",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 2,
       "text": "陵云台楼观精巧，先称平众木轻重，然后造构，乃无锱铢相负揭。台虽高峻，常随风摇动，而终无倾倒之理。魏明帝登台，惧其势危，别以大材扶持之，楼即颓坏。论者谓轻重力偏故也。",
@@ -14014,9 +14031,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_巧蓺_3",
-      "key": "巧蓺_3",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_3",
+      "key": "巧艺_3",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 3,
       "text": "韦仲将能书。魏明帝起殿，欲安榜，使仲将登梯题之。既下，头鬓皓然，因敕儿孙：“勿复学书。”",
@@ -14025,12 +14042,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_4",
-      "key": "巧蓺_4",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_4",
+      "key": "巧艺_4",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 4,
       "text": "钟会是荀济北从舅，二人情好不协。荀有宝剑，可直百万，常在母钟夫人许。会善书，学荀手迹，作书与母取剑，仍窃去不还。荀勖知是钟而无由得也，思所以报之。后钟兄弟以千万起一宅，始成，甚精丽，未得移住。荀极善画，乃潜往画钟门堂，作太傅形象，衣冠状貌如平生。二钟入门，便大感恸，宅遂空废。",
@@ -14044,9 +14063,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_巧蓺_5",
-      "key": "巧蓺_5",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_5",
+      "key": "巧艺_5",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 5,
       "text": "羊长和博学工书，能骑射，善围棋。诸羊后多知书，而射、奕余蓺莫逮。",
@@ -14058,9 +14077,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_巧蓺_6",
-      "key": "巧蓺_6",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_6",
+      "key": "巧艺_6",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 6,
       "text": "戴安道就范宣学，视范所为：范读书亦读书，范钞书亦钞书。唯独好画，范以为无用，不宜劳思于此。戴乃画南都赋图；范看毕咨嗟，甚以为有益，始重画。",
@@ -14074,9 +14093,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_巧蓺_7",
-      "key": "巧蓺_7",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_7",
+      "key": "巧艺_7",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 7,
       "text": "谢太傅云：“顾长康画，有苍生来所无。”",
@@ -14086,12 +14105,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_8",
-      "key": "巧蓺_8",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_8",
+      "key": "巧艺_8",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 8,
       "text": "戴安道中年画行像甚精妙。庾道季看之，语戴云：“神明太俗，由卿世情未尽。”戴云：“唯务光当免卿此语耳。”",
@@ -14101,12 +14122,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_9",
-      "key": "巧蓺_9",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_9",
+      "key": "巧艺_9",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 9,
       "text": "顾长康画裴叔则，颊上益三毛。人问其故？顾曰：“裴楷俊朗有识具，正此是其识具。”看画者寻之，定觉益三毛如有神明，殊胜未安时。",
@@ -14116,12 +14139,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_10",
-      "key": "巧蓺_10",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_10",
+      "key": "巧艺_10",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 10,
       "text": "王中郎以围棋是坐隐，支公以围棋为手谈。",
@@ -14132,12 +14157,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_11",
-      "key": "巧蓺_11",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_11",
+      "key": "巧艺_11",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 11,
       "text": "顾长康好写起人形。欲图殷荆州，殷曰：“我形恶，不烦耳。”顾曰：“明府正为眼尔。但明点童子，飞白拂其上，使如轻云之蔽日。”",
@@ -14152,9 +14179,9 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_巧蓺_12",
-      "key": "巧蓺_12",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_12",
+      "key": "巧艺_12",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 12,
       "text": "顾长康画谢幼舆在岩石妙。人问其所以？顾曰：“谢云：‘一丘一壑，自谓过之。’此子宜置丘壑中。”",
@@ -14164,12 +14191,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_13",
-      "key": "巧蓺_13",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_13",
+      "key": "巧艺_13",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 13,
       "text": "顾长康画人，或数年不点目精。人问其故？顾曰：“四体妍蚩，本无关于妙处；传神写照，正在阿堵中。”",
@@ -14178,12 +14207,14 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ],
       "places": [],
       "idiom": "",
-      "themes": []
+      "themes": [
+        "ss:Theme_MilieuArtifacts"
+      ]
     },
     {
-      "id": "ss:Entry_巧蓺_14",
-      "key": "巧蓺_14",
-      "chapter": "巧蓺",
+      "id": "ss:Entry_巧艺_14",
+      "key": "巧艺_14",
+      "chapter": "巧艺",
       "chapterId": "21",
       "seq": 14,
       "text": "顾长康道画：“手挥五弦易，目送归鸿难。”",
@@ -14193,7 +14224,8 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "places": [],
       "idiom": "",
       "themes": [
-        "ss:Theme_XuanxueQingtan"
+        "ss:Theme_XuanxueQingtan",
+        "ss:Theme_MilieuArtifacts"
       ]
     },
     {
@@ -15287,6 +15319,20 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "chapter": "简傲",
       "chapterId": "24",
       "seq": 7,
+      "text": "高坐道人于丞相坐，恒偃卧其侧。见卞令，肃然改容云：“彼是礼法人。”",
+      "persons": [],
+      "places": [],
+      "idiom": "",
+      "themes": [
+        "ss:Theme_MingjiaoZiran"
+      ]
+    },
+    {
+      "id": "ss:Entry_简傲_8",
+      "key": "简傲_8",
+      "chapter": "简傲",
+      "chapterId": "24",
+      "seq": 8,
       "text": "桓宣武作徐州，时谢奕为晋陵。先粗经虚怀，而乃无异常。及桓还荆州，将西之间，意气甚笃，奕弗之疑。唯谢虎子妇王悟其旨。每曰：“桓荆州用意殊异，必与晋陵俱西矣！”俄而引奕为司马。奕既上，犹推布衣交。在温坐，岸帻啸咏，无异常日。宣武每曰：“我方外司马。”遂因酒，转无朝夕礼。桓舍入内，奕辄复随去。后至奕醉，温往主许避之。主曰：“君无狂司马，我何由得相见？”",
       "persons": [
         "桓温",
@@ -15304,11 +15350,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_简傲_8",
-      "key": "简傲_8",
+      "id": "ss:Entry_简傲_9",
+      "key": "简傲_9",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 8,
+      "seq": 9,
       "text": "谢万在兄前，欲起索便器。于时阮思旷在坐曰：“新出门户，笃而无礼。”",
       "persons": [
         "谢万",
@@ -15320,11 +15366,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_9",
-      "key": "简傲_9",
+      "id": "ss:Entry_简傲_10",
+      "key": "简傲_10",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 9,
+      "seq": 10,
       "text": "谢中郎是王蓝田女婿，尝箸白纶巾，肩舆径至扬州听事见王，直言曰：“人言君侯痴，君侯信自痴。”蓝田曰：“非无此论，但晚令耳。”",
       "persons": [
         "谢安",
@@ -15339,11 +15385,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_10",
-      "key": "简傲_10",
+      "id": "ss:Entry_简傲_11",
+      "key": "简傲_11",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 10,
+      "seq": 11,
       "text": "王子猷作桓车骑骑兵参军，桓问曰：“卿何署？”答曰：“不知何署，时见牵马来，似是马曹。”桓又问：“官有几马？”答曰：“不问马，何由知其数？”又问：“马比死多少？”答曰：“未知生，焉知死？”",
       "persons": [
         "王徽之",
@@ -15354,11 +15400,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_11",
-      "key": "简傲_11",
+      "id": "ss:Entry_简傲_12",
+      "key": "简傲_12",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 11,
+      "seq": 12,
       "text": "谢公尝与谢万共出西，过吴郡。阿万欲相与共萃王恬许，太傅云：“恐伊不必酬汝，意不足尔！”万犹苦要，太傅坚不回，万乃独往。坐少时，王便入门内，谢殊有欣色，以为厚待已。良久，乃沐头散发而出，亦不坐，仍据胡床，在中庭晒头，神气傲迈，了无相酬对意。谢于是乃还。未至船，逆呼太傅。安曰：“阿螭不作尔！”",
       "persons": [
         "谢安",
@@ -15373,11 +15419,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_12",
-      "key": "简傲_12",
+      "id": "ss:Entry_简傲_13",
+      "key": "简傲_13",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 12,
+      "seq": 13,
       "text": "王子猷作桓车骑参军。桓谓王曰：“卿在府久，比当相料理。”初不答，直高视，以手版拄颊云：“西山朝来，致有爽气。”",
       "persons": [
         "王徽之",
@@ -15388,11 +15434,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_13",
-      "key": "简傲_13",
+      "id": "ss:Entry_简傲_14",
+      "key": "简傲_14",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 13,
+      "seq": 14,
       "text": "谢万北征，常以啸咏自高，未尝抚慰众士。谢公甚器爱万，而审其必败，乃俱行。从容谓万曰：“汝为元帅，宜数唤诸将宴会，以说众心。”万从之。因召集诸将，都无所说，直以如意指四坐云：“诸君皆是劲卒。”诸将甚忿恨之。谢公欲深箸恩信，自队主将帅以下，无不身造，厚相逊谢。及万事败，军中因欲除之。复云：“当为隐士。”故幸而得免。",
       "persons": [
         "谢安",
@@ -15408,11 +15454,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_简傲_14",
-      "key": "简傲_14",
+      "id": "ss:Entry_简傲_15",
+      "key": "简傲_15",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 14,
+      "seq": 15,
       "text": "王子敬兄弟见郗公，蹑履问讯，甚修外生礼。及嘉宾死，皆箸高屐，仪容轻慢。命坐，皆云“有事，不暇坐。”既去，郗公慨然曰：“使嘉宾不死，鼠辈敢尔！”",
       "persons": [
         "郗超",
@@ -15425,11 +15471,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       "themes": []
     },
     {
-      "id": "ss:Entry_简傲_15",
-      "key": "简傲_15",
+      "id": "ss:Entry_简傲_16",
+      "key": "简傲_16",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 15,
+      "seq": 16,
       "text": "王子猷尝行过吴中，见一士大夫家，极有好竹。主已知子猷当往，乃洒埽施设，在听事坐相待。王肩舆径造竹下，讽啸良久。主已失望，犹冀还当通，遂直欲出门。主人大不堪，便令左右闭门不听出。王更以此赏主人，乃留坐，尽欢而去。",
       "persons": [
         "王徽之"
@@ -15443,11 +15489,11 @@ const SHISHUO_ENTRY_ONTOLOGY = {
       ]
     },
     {
-      "id": "ss:Entry_简傲_16",
-      "key": "简傲_16",
+      "id": "ss:Entry_简傲_17",
+      "key": "简傲_17",
       "chapter": "简傲",
       "chapterId": "24",
-      "seq": 16,
+      "seq": 17,
       "text": "王子敬自会稽经吴，闻顾辟疆有名园。先不识主人，径往其家，值顾方集宾友酣燕。而王游历既毕，指麾好恶，傍若无人。顾勃然不堪曰：“傲主人，非礼也；以贵骄人，非道也。失此二者，不足齿人，伧耳！”便驱其左右出门。王独在舆上回转，顾望左右移时不至，然后令送箸门外，怡然不屑。",
       "persons": [
         "王献之"

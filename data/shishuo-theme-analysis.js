@@ -1,7 +1,7 @@
-// 基于《世说新语》真实全本语料（1,128则）自动生成的本体论主题分析数据
+// 基于《世说新语》真实全本语料（1,130则）自动生成的本体论主题分析数据
 const SHISHUO_THEME_ANALYSIS = {
   "generatedAt": "2026-12-05",
-  "totalEntries": 1128,
+  "totalEntries": 1130,
   "themes": [
     {
       "id": "theme_ziran",

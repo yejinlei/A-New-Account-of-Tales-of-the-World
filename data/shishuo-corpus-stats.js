@@ -3,7 +3,7 @@ const SHISHUO_CORPUS_STATS = {
   "generatedAt": "2026-12-05",
   "corpusSummary": {
     "totalChapters": 36,
-    "totalEntries": 1128,
+    "totalEntries": 1130,
     "kanripoAnnotationSegments": 3186,
     "extractedCitedBooks": 28
   },
