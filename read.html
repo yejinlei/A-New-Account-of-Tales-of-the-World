@@ -10,6 +10,7 @@
   <script src="./data/shishuo-data.js"></script>
   <script src="./data/shishuo-unified.js"></script>
   <script src="./data/shishuo-gloss.js"></script>
+  <script src="./assets/gloss-entries.js"></script>
   <script src="./data/shishuo-topics.js"></script>
   <script src="./assets/app.js"></script>
 </head>
@@ -29,6 +30,23 @@
     </div>
   </nav>
   <main class="main-container" id="main-content"></main>
+
+  <!-- 文言深层讲解卡（弹出层） -->
+  <div id="gloss-modal" class="gloss-modal hidden">
+    <div class="gloss-card">
+      <div class="gc-head">
+        <span class="gc-icon" id="gc-icon">之</span>
+        <div class="gc-meta">
+          <span class="gc-title" id="gc-title">「之」—— 文言最活跃的多面手</span>
+          <span class="gc-cat" id="gc-cat">虚词</span>
+        </div>
+        <button class="gc-close" id="gc-close">✕</button>
+      </div>
+      <div class="gc-body" id="gc-body"></div>
+      <div class="gc-tip" id="gc-tip"></div>
+    </div>
+  </div>
+
   <footer class="footer">
     《世说新语》深度本体论 · 纯静态站 · 基于 OWL 2 DL 规范与历代公版文献构建
   </footer>

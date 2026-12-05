@@ -158,16 +158,46 @@ const SHISHUO_APP = (() => {
       return key ? SHISHUO_GLOSS[key] : null;
     }
 
-    function renderGlossTokens(tokens) {
+    function renderGlossTokens(tokens, opts = {}) {
+      const { form = 'simp' } = opts;
       return tokens.map(t => {
-        if (t.pos === 'x' || t.pos === 'eng') return esc(t.w);
+        const isPunct = t.pos === 'x' || t.pos === 'eng';
+        const raw = t.w || '';
+        let display = raw;
+        if (form === 'trad') display = window.SHISHUO_TO_TRAD ? SHISHUO_TO_TRAD(raw) : raw;
+        if (isPunct) return esc(display);
         const parts = [];
-        let tip = `${esc(t.w)} ｜ ${esc(t.zh)} (${esc(t.en)})`;
+        let tip = `${esc(display)} ｜ ${esc(t.zh)} (${esc(t.en)})`;
         if (t.func) { tip += `\n功能：${esc(t.func)}`; parts.push(`<span class="gloss-func-badge">${esc(t.func.split('·')[0])}</span>`); }
         if (t.def)  { tip += `\n释义：${esc(t.def)}`; }
         if (t.ref)  { tip += `\n指代：${esc(t.ref)}`; }
-        return `<span class="gloss-tok gloss-${esc(t.pos)}" title="${tip}">${esc(t.w)}${parts.join('')}<span class="gloss-tag">${esc(t.en)}</span></span>`;
+
+        // 注释图标：虚词或文言关键词
+        const w = raw;
+        const hasNote = (typeof SHISHUO_NOTE_WORDS !== 'undefined' && SHISHUO_NOTE_WORDS.has(w));
+        const hasCard = (typeof SHISHUO_NOTE_ENTRIES !== 'undefined' && SHISHUO_NOTE_ENTRIES.has(w));
+        let iconHtml = '';
+        if (hasCard) {
+          iconHtml = `<button class="note-icon" data-note="${esc(w)}" title="点击查看完整讲解">ⓘ</button>`;
+        } else if (hasNote) {
+          iconHtml = `<span class="note-icon-dim" title="文言虚词·悬停看功能义项">ⓘ</span>`;
+        }
+
+        return `<span class="gloss-tok gloss-${esc(t.pos)}${hasCard?' has-gloss':''}" title="${tip}">${esc(display)}${parts.join('')}${iconHtml}<span class="gloss-tag">${esc(t.en)}</span></span>`;
       }).join('');
+    }
+
+    // 白话栏虚词译义提示
+    function renderBaihuaHint(tokens) {
+      const parts = tokens.filter(t => t.func && t.baihua).map(t => {
+        const w = t.w;
+        const wTrad = window.SHISHUO_TO_TRAD ? SHISHUO_TO_TRAD(w) : w;
+        const bh = t.baihua || '（无实义）';
+        const fnTag = (t.func || '').split('·')[0];
+        return `<span class="bh-ph"><b>${esc(wTrad)}</b><sub>${esc(fnTag)}</sub> → <b class="bh-bai">${esc(bh)}</b></span>`;
+      });
+      if (!parts.length) return '';
+      return `<div class="bh-particle-hint">${parts.join('')}</div>`;
     }
 
     function renderPatterns(patterns) {
@@ -198,18 +228,36 @@ const SHISHUO_APP = (() => {
             <div class="text-xs text-gray-500 mt-1">（本则文言学习批注暂缺，已回退简体原文）</div>`;
         }
       } else {
+        // parallel 三栏对照：繁/简/白。如果有 gloss 数据 + showGloss，繁简两栏带批注
+        const g = lookupGloss(chTitle, item.seq);
+        const hasGlossAnnot = showGloss && g && g.tokens && g.tokens.length;
+        let tradCol, simpCol, baihuaCol;
+        if (hasGlossAnnot) {
+          tradCol = `<div class="p-3 rounded text-sm leading-7 gloss-body" style="background:#f9f4e8; border-left:3px solid #6e5a44; color:#3a2818; font-family:'KaiTi','STKaiti','楷体',serif;">
+            <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文（文言批注）</div>${renderGlossTokens(g.tokens, { form: 'trad' })}
+          </div>`;
+          simpCol = `<div class="p-3 rounded text-sm leading-7 gloss-body" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
+            <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文（文言批注）</div>${renderGlossTokens(g.tokens, { form: 'simp' })}
+          </div>`;
+        } else {
+          tradCol = `<div class="p-3 rounded text-sm leading-7" style="background:#f9f4e8; border-left:3px solid #6e5a44;">
+            <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
+          </div>`;
+          simpCol = `<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
+            <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
+          </div>`;
+        }
+        baihuaCol = `<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">
+          <div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话${hasGlossAnnot?' · 虚词译义提示':''}</div>
+          ${item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>'}
+          ${(hasGlossAnnot && g) ? renderBaihuaHint(g.tokens) : ''}
+          ${(hasGlossAnnot && g.patterns && g.patterns.length) ? `<div class="mt-2 text-xs text-gray-500 border-t pt-2">📌 句式：${g.patterns.map(p=>`<b style="color:var(--seal-red);">${esc(p.type)}</b>`).join(' · ')}</div>` : ''}
+        </div>`;
         bodyHtml = `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-2">
-            <div class="p-3 rounded text-sm leading-7" style="background:#f9f4e8; border-left:3px solid #6e5a44;">
-              <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
-            </div>
-            <div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
-              <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
-            </div>
-            <div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">
-              <div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话</div>${item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>'}
-            </div>
+            ${tradCol}${simpCol}${baihuaCol}
           </div>
+          ${hasGlossAnnot && g.patterns ? renderPatterns(g.patterns) : ''}
         `;
       }
 
@@ -965,3 +1013,48 @@ const SHISHUO_APP = (() => {
 
   return { appInit };
 })();
+
+// ============================================================
+// 文言深层讲解卡（gloss-modal）全局事件绑定
+// ⓘ 图标点击 → 弹出讲解卡；ESC 或点 modal 背景 → 关闭
+// ============================================================
+document.addEventListener('click', (e) => {
+  const modal = document.getElementById('gloss-modal');
+  if (!modal) return;
+  if (e.target.classList && e.target.classList.contains('note-icon')) {
+    e.stopPropagation();
+    const key = e.target.dataset.note;
+    const entry = (typeof SHISHUO_GLOSS_ENTRIES !== 'undefined' && SHISHUO_GLOSS_ENTRIES[key]) || null;
+    if (entry) {
+      const gcIcon = document.getElementById('gc-icon');
+      const gcTitle = document.getElementById('gc-title');
+      const gcCat = document.getElementById('gc-cat');
+      const gcBody = document.getElementById('gc-body');
+      const gcTip = document.getElementById('gc-tip');
+      if (gcIcon) gcIcon.textContent = entry.icon || key;
+      if (gcTitle) gcTitle.textContent = entry.title;
+      if (gcCat) gcCat.textContent = entry.category;
+      if (gcBody) {
+        gcBody.innerHTML = entry.levels.map(l => `
+          <div class="gc-level">
+            <div class="gc-lv-tag">${l.tag}</div>
+            <div class="gc-lv-body">
+              <div class="gc-lv-head">${l.head}</div>
+              <div class="gc-lv-desc">${l.body}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (gcTip) gcTip.textContent = entry.tip || '';
+      modal.classList.remove('hidden');
+    }
+  } else if (e.target === modal || e.target.classList && e.target.classList.contains('gc-close')) {
+    modal.classList.add('hidden');
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('gloss-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+});
