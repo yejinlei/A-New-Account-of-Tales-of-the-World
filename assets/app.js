@@ -348,7 +348,7 @@ const SHISHUO_APP = (() => {
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-liu" ${showLiuAnno ? 'checked' : ''}> 刘孝标注（南朝梁）</label>
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-annobh" ${showAnnoBaihua ? 'checked' : ''}> 批注白话导读</label>
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-app" ${showAppreciation ? 'checked' : ''}> 现代赏析与正史考辨</label>
-              <label class="cursor-pointer flex items-center gap-1" style="color:#1f4e5f; font-weight:600;"><input type="checkbox" id="chk-gloss" ${showGloss ? 'checked' : ''}> 文言文学习批注（逐词词性+虚词功能义项）</label>
+              <label class="cursor-pointer flex items-center gap-1" style="color:#1f4e5f; font-weight:600;"><input type="checkbox" id="chk-gloss" ${showGloss ? 'checked' : ''}> 文言批注</label>
               <a href="research.html" class="underline" style="color:var(--seal-red);">查看明代王世懋 149 条眉批全集 ↗</a>
             </div>
             <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -393,9 +393,8 @@ const SHISHUO_APP = (() => {
         document.getElementById('chk-annobh').onchange = (e) => { showAnnoBaihua = e.target.checked; draw(); };
         document.getElementById('chk-app').onchange = (e) => { showAppreciation = e.target.checked; draw(); };
         document.getElementById('chk-gloss').onchange = (e) => {
+          // 仅切换批注显示，不改变当前文本模式（保持简/白对照等原有布局）
           showGloss = e.target.checked;
-          if (showGloss) { scriptMode = 'gloss'; }
-          else if (scriptMode === 'gloss') { scriptMode = 'simp'; }
           draw();
         };
         const inp = document.getElementById('unified-search');
