@@ -328,7 +328,6 @@ const SHISHUO_APP = (() => {
                 <button class="btn ${scriptMode === 'trad' ? 'active' : ''}" data-mode="trad">繁</button>
                 <button class="btn ${scriptMode === 'baihua' ? 'active' : ''}" data-mode="baihua">白（现代文）</button>
                 <button class="btn ${scriptMode === 'parallel' ? 'active' : ''}" data-mode="parallel">简/白对照</button>
-                <button class="btn ${scriptMode === 'gloss' ? 'active' : ''}" data-mode="gloss" style="background:#1f4e5f; color:#fff;">文言批注学习</button>
               </div>
               <input id="unified-search" value="${esc(query)}" placeholder="全书 ${totalCount} 则实时检索（正文/刘注/白话）……"
                 class="px-3 py-1.5 border rounded text-sm" style="min-width:260px; border-color:var(--border-wood); background:var(--card-bg);">
