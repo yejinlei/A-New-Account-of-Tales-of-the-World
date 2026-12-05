@@ -141,6 +141,7 @@ const SHISHUO_APP = (() => {
   function renderRead(root) {
     let activeTab = 'reader';
     let chIdx = 0;
+    let itemIdx = 0; // 当前选中则索引（只显示一篇）
     let query = '';
     let scriptMode = 'simp'; // 'simp' | 'trad' | 'baihua' | 'parallel' | 'gloss'
     let showLiuAnno = true;
@@ -311,10 +312,20 @@ const SHISHUO_APP = (() => {
           `;
         } else if (chapters[chIdx]) {
           const cur = chapters[chIdx];
+          const it = cur.items[itemIdx];
+          const prevIt = itemIdx > 0 ? cur.items[itemIdx - 1] : null;
+          const nextIt = itemIdx < cur.items.length - 1 ? cur.items[itemIdx + 1] : null;
           listHtml = `
             <div class="ancient-box">
-              <h2 class="ink-title text-xl">《${esc(cur.title)}》（${esc(cur.tradTitle)}）· 全本共 ${cur.count} 则</h2>
-              <div class="space-y-4">${cur.items.map(it => renderItemCard(cur.title, it)).join('')}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="ink-title text-xl" style="margin-bottom:0;">《${esc(cur.title)}》（${esc(cur.tradTitle)}）· 共 ${cur.count} 则</h2>
+                <div class="flex items-center gap-2 text-sm">
+                  <button class="btn ${prevIt ? '' : 'opacity-40 pointer-events-none'}" data-nav="prev" style="padding:4px 12px;">← 上一篇</button>
+                  <span class="text-xs text-gray-600 font-bold">第 <b style="color:var(--celadon);">${itemIdx + 1}</b> / ${cur.count} 则</span>
+                  <button class="btn ${nextIt ? '' : 'opacity-40 pointer-events-none'}" data-nav="next" style="padding:4px 12px;">下一篇 →</button>
+                </div>
+              </div>
+              <div class="space-y-4">${it ? renderItemCard(cur.title, it) : '<div class="text-gray-500">未找到条目。</div>'}</div>
             </div>
           `;
         }
@@ -340,6 +351,13 @@ const SHISHUO_APP = (() => {
               <label class="cursor-pointer flex items-center gap-1" style="color:#1f4e5f; font-weight:600;"><input type="checkbox" id="chk-gloss" ${showGloss ? 'checked' : ''}> 文言文学习批注（逐词词性+虚词功能义项）</label>
               <a href="research.html" class="underline" style="color:var(--seal-red);">查看明代王世懋 149 条眉批全集 ↗</a>
             </div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold text-gray-600">全书书目：</span>
+              <select id="unified-catalog" class="px-2 py-1.5 border rounded text-sm" style="border-color:var(--border-wood); background:var(--card-bg); max-width:420px;">
+                <option value="">— 选择门·则，直接跳转 —</option>
+                ${chapters.map((c, ci) => `<optgroup label="《${esc(c.title)}》 · ${c.count} 则">${c.items.map((it, ii) => `<option value="${ci}_${ii}">${esc(c.title)} · 第${ii+1}则${it.simp ? '：' + esc(it.simp.slice(0, 22)) : ''}${it.simp && it.simp.length > 22 ? '…' : ''}</option>`).join('')}</optgroup>`).join('')}
+              </select>
+            </div>
             <div class="flex flex-wrap gap-1.5">
               ${chapters.map((c, idx) => `
                 <button class="btn ${!query && chIdx === idx ? 'active' : ''}" style="padding:3px 9px; font-size:12px;" data-chidx="${idx}">${esc(c.title)}(${c.count})</button>
@@ -355,7 +373,22 @@ const SHISHUO_APP = (() => {
           if (scriptMode === 'gloss') showGloss = true;
           draw();
         }; });
-        body.querySelectorAll('[data-chidx]').forEach(b => { b.onclick = () => { query = ''; chIdx = Number(b.dataset.chidx); draw(); }; });
+        body.querySelectorAll('[data-chidx]').forEach(b => { b.onclick = () => { query = ''; chIdx = Number(b.dataset.chidx); itemIdx = 0; draw(); }; });
+        // 全书书目下拉框：选择门·则直接跳转
+        const cat = document.getElementById('unified-catalog');
+        if (cat) cat.onchange = (e) => {
+          const [ci, ii] = (e.target.value || '').split('_').map(Number);
+          if (!Number.isFinite(ci) || !Number.isFinite(ii)) return;
+          query = ''; chIdx = ci; itemIdx = ii; draw();
+        };
+        // 上一篇 / 下一篇
+        body.querySelectorAll('[data-nav]').forEach(b => { b.onclick = () => {
+          const cur = chapters[chIdx];
+          if (!cur) return;
+          if (b.dataset.nav === 'prev' && itemIdx > 0) itemIdx--;
+          else if (b.dataset.nav === 'next' && itemIdx < cur.items.length - 1) itemIdx++;
+          draw();
+        }; });
         document.getElementById('chk-liu').onchange = (e) => { showLiuAnno = e.target.checked; draw(); };
         document.getElementById('chk-annobh').onchange = (e) => { showAnnoBaihua = e.target.checked; draw(); };
         document.getElementById('chk-app').onchange = (e) => { showAppreciation = e.target.checked; draw(); };
