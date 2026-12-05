@@ -257,7 +257,8 @@ const SHISHUO_APP = (() => {
       }
 
       const liuHtml = (showLiuAnno && item.anno) ? `<div class="entry-anno"><strong>【刘孝标注】</strong>${esc(item.anno)}</div>` : '';
-      const annoBhHtml = (showAnnoBaihua && item.annoBaihua) ? `<div class="p-2.5 rounded text-xs leading-6 mt-1.5" style="background:#eef5f6; border-left:3px solid var(--celadon); color:#2c4a52;">${esc(item.annoBaihua)}</div>` : '';
+      const annoBaihua = (window.SHISHUO_ANNO_BAIHUA && window.SHISHUO_ANNO_BAIHUA[`${chTitle}_${item.seq}`]) || item.annoBaihua;
+      const annoBhHtml = (showAnnoBaihua && annoBaihua) ? `<div class="p-2.5 rounded text-xs leading-6 mt-1.5" style="background:#eef5f6; border-left:3px solid var(--celadon); color:#2c4a52;">${esc(annoBaihua)}</div>` : '';
       const appHtml = (showAppreciation && item.appreciation) ? `<div class="text-xs leading-6 mt-2 text-gray-600"><strong>【赏析与史实考辨】</strong>${esc(item.appreciation)} ${item.verdictNote ? `（${esc(item.verdictNote)}）` : ''}</div>` : '';
 
       return `
