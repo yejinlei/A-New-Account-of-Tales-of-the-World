@@ -12,3 +12,15 @@ node_modules/
 
 # 构建中间产物（由 gen_entry_ontology.js 生成，供 gen_ttl.js 消费）
 tools/_entry_ontology_tmp.js
+
+# shiwen 库构建产物
+tools/shiwen/__pycache__/
+tools/shiwen/*.pyc
+tools/shiwen/*.egg-info/
+tools/shiwen/build/
+tools/shiwen/dist/
+
+# 临时扫描脚本
+tools/_scan_*.py
+tools/__pycache__/
+tools/_entry_ontology_tmp.js

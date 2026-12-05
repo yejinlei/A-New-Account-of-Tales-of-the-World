@@ -142,10 +142,39 @@ const SHISHUO_APP = (() => {
     let activeTab = 'reader';
     let chIdx = 0;
     let query = '';
-    let scriptMode = 'simp'; // 'simp' | 'trad' | 'baihua' | 'parallel'
+    let scriptMode = 'simp'; // 'simp' | 'trad' | 'baihua' | 'parallel' | 'gloss'
     let showLiuAnno = true;
     let showAnnoBaihua = true;
     let showAppreciation = true;
+    let showGloss = true; // 文言文学习批注开关
+
+    // === 文言学习批注辅助函数 ===
+    function lookupGloss(chTitle, seq) {
+      if (typeof SHISHUO_GLOSS === 'undefined') return null;
+      const direct = SHISHUO_GLOSS[`${chTitle}_${seq}`];
+      if (direct) return direct;
+      // 回退：按 seq 唯一匹配（防 key 漂移）
+      const key = Object.keys(SHISHUO_GLOSS).find(k => k !== '_meta' && k.endsWith(`_${seq}`));
+      return key ? SHISHUO_GLOSS[key] : null;
+    }
+
+    function renderGlossTokens(tokens) {
+      return tokens.map(t => {
+        if (t.pos === 'x' || t.pos === 'eng') return esc(t.w);
+        const parts = [];
+        let tip = `${esc(t.w)} ｜ ${esc(t.zh)} (${esc(t.en)})`;
+        if (t.func) { tip += `\n功能：${esc(t.func)}`; parts.push(`<span class="gloss-func-badge">${esc(t.func.split('·')[0])}</span>`); }
+        if (t.def)  { tip += `\n释义：${esc(t.def)}`; }
+        if (t.ref)  { tip += `\n指代：${esc(t.ref)}`; }
+        return `<span class="gloss-tok gloss-${esc(t.pos)}" title="${tip}">${esc(t.w)}${parts.join('')}<span class="gloss-tag">${esc(t.en)}</span></span>`;
+      }).join('');
+    }
+
+    function renderPatterns(patterns) {
+      if (!patterns || !patterns.length) return '';
+      const items = patterns.slice(0, 3).map(p => `<span class="gloss-pattern">${esc(p.type)}：${esc(p.note)}</span>`).join(' ');
+      return `<div class="gloss-pattern-row">${items}</div>`;
+    }
 
     function renderItemCard(chTitle, item) {
       let bodyHtml = '';
@@ -155,6 +184,19 @@ const SHISHUO_APP = (() => {
         bodyHtml = `<div class="entry-text" style="color:#3a2818;">${esc(item.trad)}</div>`;
       } else if (scriptMode === 'baihua') {
         bodyHtml = `<div class="entry-text" style="border-left-color:var(--seal-red);">${item.baihua ? esc(item.baihua) : `<span class="text-xs text-gray-500">【原文】</span>${esc(item.simp)}<div class="text-xs text-gray-500 mt-1">（本则白话精译持续补全中，可切至「繁/简」或「三栏对照」研读）</div>`}</div>`;
+      } else if (scriptMode === 'gloss') {
+        const g = lookupGloss(chTitle, item.seq);
+        if (g && g.tokens && g.tokens.length) {
+          bodyHtml = `
+            <div class="gloss-body">
+              ${renderGlossTokens(g.tokens)}
+            </div>
+            ${renderPatterns(g.patterns)}
+          `;
+        } else {
+          bodyHtml = `<div class="entry-text">${esc(item.simp)}</div>
+            <div class="text-xs text-gray-500 mt-1">（本则文言学习批注暂缺，已回退简体原文）</div>`;
+        }
       } else {
         bodyHtml = `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-2">
@@ -244,6 +286,7 @@ const SHISHUO_APP = (() => {
                 <button class="btn ${scriptMode === 'trad' ? 'active' : ''}" data-mode="trad">繁</button>
                 <button class="btn ${scriptMode === 'baihua' ? 'active' : ''}" data-mode="baihua">白（现代文）</button>
                 <button class="btn ${scriptMode === 'parallel' ? 'active' : ''}" data-mode="parallel">繁·简·白三栏对照</button>
+                <button class="btn ${scriptMode === 'gloss' ? 'active' : ''}" data-mode="gloss" style="background:#1f4e5f; color:#fff;">文言批注学习</button>
               </div>
               <input id="unified-search" value="${esc(query)}" placeholder="全书 ${totalCount} 则实时检索（正文/刘注/白话）……"
                 class="px-3 py-1.5 border rounded text-sm" style="min-width:260px; border-color:var(--border-wood); background:var(--card-bg);">
@@ -253,6 +296,7 @@ const SHISHUO_APP = (() => {
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-liu" ${showLiuAnno ? 'checked' : ''}> 刘孝标注（南朝梁）</label>
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-annobh" ${showAnnoBaihua ? 'checked' : ''}> 批注白话导读</label>
               <label class="cursor-pointer flex items-center gap-1"><input type="checkbox" id="chk-app" ${showAppreciation ? 'checked' : ''}> 现代赏析与正史考辨</label>
+              <label class="cursor-pointer flex items-center gap-1" style="color:#1f4e5f; font-weight:600;"><input type="checkbox" id="chk-gloss" ${showGloss ? 'checked' : ''}> 文言文学习批注（逐词词性+虚词功能义项）</label>
               <a href="research.html" class="underline" style="color:var(--seal-red);">查看明代王世懋 149 条眉批全集 ↗</a>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -264,11 +308,22 @@ const SHISHUO_APP = (() => {
           ${listHtml}
         `;
 
-        body.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { scriptMode = b.dataset.mode; draw(); }; });
+        body.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => {
+          scriptMode = b.dataset.mode;
+          // 文言批注按钮同步勾选 chk-gloss
+          if (scriptMode === 'gloss') showGloss = true;
+          draw();
+        }; });
         body.querySelectorAll('[data-chidx]').forEach(b => { b.onclick = () => { query = ''; chIdx = Number(b.dataset.chidx); draw(); }; });
         document.getElementById('chk-liu').onchange = (e) => { showLiuAnno = e.target.checked; draw(); };
         document.getElementById('chk-annobh').onchange = (e) => { showAnnoBaihua = e.target.checked; draw(); };
         document.getElementById('chk-app').onchange = (e) => { showAppreciation = e.target.checked; draw(); };
+        document.getElementById('chk-gloss').onchange = (e) => {
+          showGloss = e.target.checked;
+          if (showGloss) { scriptMode = 'gloss'; }
+          else if (scriptMode === 'gloss') { scriptMode = 'simp'; }
+          draw();
+        };
         const inp = document.getElementById('unified-search');
         if (inp) inp.oninput = (e) => { query = e.target.value.trim(); draw(); document.getElementById('unified-search').focus(); };
       } else if (activeTab === 'chapters') {

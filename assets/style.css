@@ -127,6 +127,69 @@ html, body {
   margin: 10px 0;
 }
 
+/* ============ 文言学习批注：逐词词性标注 ============ */
+.gloss-body {
+  font-size: 17px; line-height: 2.5; padding: 14px 18px;
+  background: #fbf8f0; border-left: 4px solid var(--celadon);
+  margin: 12px 0;
+}
+.gloss-tok {
+  position: relative; display: inline-block; margin: 0 3px;
+  padding: 0 2px; border-bottom: 1px dotted var(--border-wood);
+  cursor: help; font-weight: 500;
+  transition: background-color .15s;
+}
+.gloss-tok:hover { background: var(--celadon-light); border-radius: 3px; }
+.gloss-tag {
+  display: block; font-size: 9px; line-height: 1;
+  text-align: center; margin-top: 1px;
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.3px; opacity: 0.85;
+}
+.gloss-func-badge {
+  display: inline-block; font-size: 9px; padding: 0 4px;
+  margin-left: 3px; border-radius: 3px; line-height: 1.3;
+  background: #4a3f35; color: #f5efe0; vertical-align: super;
+}
+.gloss-pattern-row {
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-wood);
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.gloss-pattern {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  background: #eef5f6; color: #2c4a52;
+  border: 1px solid var(--celadon);
+}
+
+/* 词性配色（动词朱砂红、名词墨绿、人名青瓷蓝、虚词灰） */
+.gloss-nr    { color: #1f4e5f; }  /* 人名：青瓷黛蓝 */
+.gloss-nr    .gloss-tag { color: #3d7a8a; }
+.gloss-n     { color: #1e6b3a; }  /* 名词：深绿 */
+.gloss-n     .gloss-tag { color: #3a955c; }
+.gloss-ns    { color: #3d7a8a; }  /* 地名：青蓝 */
+.gloss-ns    .gloss-tag { color: #5a9fb0; }
+.gloss-nt    { color: #6e5a44; }  /* 机构/朝代：木褐 */
+.gloss-v     { color: #8b261d; }  /* 动词：印章朱砂红 */
+.gloss-v     .gloss-tag { color: #b24a3f; }
+.gloss-vn    { color: #8b261d; }
+.gloss-a     { color: #8c6200; }  /* 形容词：赭黄 */
+.gloss-a     .gloss-tag { color: #b88230; }
+.gloss-m     { color: #7a6348; }  /* 数词：木灰黄 */
+.gloss-q     { color: #7a6348; }  /* 量词 */
+.gloss-p     { color: #4a4a52; }  /* 介词：深灰 */
+.gloss-c     { color: #4a4a52; }  /* 连词 */
+.gloss-d     { color: #6a6a72; }  /* 副词：中灰 */
+.gloss-r     { color: #5a4632; }  /* 代词：木褐 */
+.gloss-f     { color: #5c7a6b; }  /* 方位：灰绿 */
+.gloss-s     { color: #5c7a6b; }
+.gloss-t     { color: #5c7a6b; }  /* 时间 */
+.gloss-u     { color: #8a8a93; border-bottom-style: none !important; cursor: help; }  /* 助词：浅灰 */
+.gloss-u     .gloss-tag { color: #aaaab0; }
+.gloss-y     { color: #6b4a6b; border-bottom-style: none !important; cursor: help; }  /* 语气词：紫灰 */
+.gloss-i     { color: #8b261d; font-style: italic; }  /* 成语：朱砂斜体 */
+.gloss-x     { color: #999; border: none !important; cursor: default; margin: 0; padding: 0; }  /* 标点 */
+.gloss-other { color: #555b5e; }
+
 /* 按钮 */
 .btn {
   padding: 6px 14px; border-radius: 4px;

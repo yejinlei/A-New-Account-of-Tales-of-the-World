@@ -1,0 +1,141 @@
+{
+  "_meta": {
+    "title": "文言虚词功能义项知识库",
+    "desc": "《世说新语》文言学习批注用虚词功能义项词典。func=功能义项中文说明，en=英文标签，rules=判定提示（AI 精校参考）",
+    "source": "文言文虚词语法知识（王力《古代汉语》、中学文言虚词表）"
+  },
+  "之": {
+    "senses": [
+      { "id": "zhi1", "func": "结构助词·定语的标志（的）", "en": "possessive particle (of)", "rules": ["前接名词/代词，后接名词", "译为'的'"] },
+      { "id": "zhi2", "func": "结构助词·取消句子独立性", "en": "nominalizing particle", "rules": ["主谓短语之间", "不译"] },
+      { "id": "zhi3", "func": "代词·指代（人或事）", "en": "pronoun (it/them)", "rules": ["作宾语", "指代前文人或事物", "填 ref"] },
+      { "id": "zhi4", "func": "动词·往、到", "en": "verb (go to)", "rules": ["后接地点名词", "译为'往''到'"] }
+    ]
+  },
+  "其": {
+    "senses": [
+      { "id": "qi1", "func": "代词·他/她/它（的）", "en": "pronoun (his/her/its)", "rules": ["作定语或主语"] },
+      { "id": "qi2", "func": "代词·其中的", "en": "pronoun (one of)", "rules": ["后接数词", "译为'其中的'"] },
+      { "id": "qi3", "func": "副词·大概/难道（推测）", "en": "adverb (perhaps/surely)", "rules": ["句首表推测或反问"] },
+      { "id": "qi4", "func": "连词·如果（假设）", "en": "conjunction (if)", "rules": ["句首表假设", "译为'如果'"] }
+    ]
+  },
+  "而": {
+    "senses": [
+      { "id": "er1", "func": "连词·并列（并且、又）", "en": "conjunction (and)", "rules": ["连接并列成分"] },
+      { "id": "er2", "func": "连词·承接（然后、就）", "en": "conjunction (then)", "rules": ["动作先后相连"] },
+      { "id": "er3", "func": "连词·转折（但是、却）", "en": "conjunction (but)", "rules": ["前后语意相反", "译为'但是'"] },
+      { "id": "er4", "func": "连词·修饰（地、着）", "en": "conjunction (modifying)", "rules": ["连接状语与谓语"] },
+      { "id": "er5", "func": "代词·你（你的）", "en": "pronoun (you)", "rules": ["作主语或定语", "译为'你'"] }
+    ]
+  },
+  "以": {
+    "senses": [
+      { "id": "yi1", "func": "介词·用/凭/把（工具方式）", "en": "preposition (with/by)", "rules": ["后接工具或凭借", "译为'用''凭'"] },
+      { "id": "yi2", "func": "介词·因为（原因）", "en": "preposition (because of)", "rules": ["表原因", "译为'因为'"] },
+      { "id": "yi3", "func": "连词·来/以便（目的）", "en": "conjunction (in order to)", "rules": ["连接目的", "译为'来'"] },
+      { "id": "yi4", "func": "动词·认为、以为", "en": "verb (consider)", "rules": ["后接宾语", "译为'认为'"] }
+    ]
+  },
+  "于": {
+    "senses": [
+      { "id": "yu1", "func": "介词·在/到/从（处所时间）", "en": "preposition (in/to/from)", "rules": ["后接处所或时间"] },
+      { "id": "yu2", "func": "介词·向/对（对象）", "en": "preposition (to/toward)", "rules": ["后接对象", "译为'向''对'"] },
+      { "id": "yu3", "func": "介词·被（被动）", "en": "preposition (by, passive)", "rules": ["'见……于'或'于'表被动"] },
+      { "id": "yu4", "func": "介词·比（比较）", "en": "preposition (than)", "rules": ["形容词后", "译为'比'"] }
+    ]
+  },
+  "焉": {
+    "senses": [
+      { "id": "yan1", "func": "兼词·于此/于之", "en": "fusion (in it/from it)", "rules": ["相当于'于此''于之'"] },
+      { "id": "yan2", "func": "语气词·陈述", "en": "modal particle", "rules": ["句末", "不译"] },
+      { "id": "yan3", "func": "代词·哪里（疑问）", "en": "pronoun (where)", "rules": ["疑问句", "译为'哪里'"] }
+    ]
+  },
+  "乃": {
+    "senses": [
+      { "id": "nai1", "func": "副词·于是、才", "en": "adverb (then/only then)", "rules": ["表示承接", "译为'于是''才'"] },
+      { "id": "nai2", "func": "副词·竟然（出乎意料）", "en": "adverb (unexpectedly)", "rules": ["表出乎意料", "译为'竟然'"] },
+      { "id": "nai3", "func": "代词·你（你的）", "en": "pronoun (you)", "rules": ["作主语", "译为'你'"] },
+      { "id": "nai4", "func": "副词·就是（判断）", "en": "adverb (is indeed)", "rules": ["判断句", "译为'就是'"] }
+    ]
+  },
+  "者": {
+    "senses": [
+      { "id": "zhe1", "func": "代词·……的人/物/事", "en": "pronoun (one who)", "rules": ["动词/形容词后", "译为'……的人'"] },
+      { "id": "zhe2", "func": "助词·判断句标志", "en": "particle (topic marker)", "rules": ["'……者，……也'", "不译"] },
+      { "id": "zhe3", "func": "语气词·提顿（停顿）", "en": "modal particle (pause)", "rules": ["句中停顿", "不译"] }
+    ]
+  },
+  "也": {
+    "senses": [
+      { "id": "ye1", "func": "语气词·判断（……也）", "en": "modal particle (judgment)", "rules": ["句末表判断", "译为'是……'"] },
+      { "id": "ye2", "func": "语气词·句末陈述", "en": "modal particle (statement)", "rules": ["句末", "不译或'啊'"] },
+      { "id": "ye3", "func": "语气词·句中提顿", "en": "modal particle (pause)", "rules": ["句中停顿", "不译"] }
+    ]
+  },
+  "矣": {
+    "senses": [
+      { "id": "yi_a1", "func": "语气词·陈述（了）", "en": "modal particle (already)", "rules": ["句末", "译为'了'"] },
+      { "id": "yi_a2", "func": "语气词·感叹", "en": "modal particle (exclamation)", "rules": ["句末感叹", "译为'啊'"] }
+    ]
+  },
+  "乎": {
+    "senses": [
+      { "id": "hu1", "func": "介词·在/于（处所）", "en": "preposition (in/at)", "rules": ["后接处所", "同'于'"] },
+      { "id": "hu2", "func": "语气词·疑问/反问（吗、呢）", "en": "modal particle (question)", "rules": ["句末疑问", "译为'吗''呢'"] }
+    ]
+  },
+  "哉": {
+    "senses": [
+      { "id": "zai1", "func": "语气词·感叹（啊）", "en": "modal particle (exclamation)", "rules": ["句末感叹", "译为'啊'"] },
+      { "id": "zai2", "func": "语气词·反问（吗）", "en": "modal particle (rhetorical)", "rules": ["反问句", "译为'吗'"] }
+    ]
+  },
+  "为": {
+    "senses": [
+      { "id": "wei1", "func": "介词·被（被动）", "en": "preposition (by, passive)", "rules": ["'为……所'", "表被动"] },
+      { "id": "wei2", "func": "动词·做/是", "en": "verb (do/be)", "rules": ["作谓语", "译为'做''是'"] },
+      { "id": "wei3", "func": "动词·认为、以为", "en": "verb (consider)", "rules": ["后接宾语"] },
+      { "id": "wei4", "func": "介词·替/给（对象）", "en": "preposition (for)", "rules": ["后接对象", "译为'替''给'"] }
+    ]
+  },
+  "与": {
+    "senses": [
+      { "id": "yu_t1", "func": "介词·和/跟（对象）", "en": "preposition (with)", "rules": ["后接对象", "译为'和''跟'"] },
+      { "id": "yu_t2", "func": "连词·和/与", "en": "conjunction (and)", "rules": ["连接并列名词"] },
+      { "id": "yu_t3", "func": "语气词·疑问（吗、呢）", "en": "modal particle (question)", "rules": ["句末疑问", "通'欤'"] }
+    ]
+  },
+  "则": {
+    "senses": [
+      { "id": "ze1", "func": "连词·就/那么（承接）", "en": "conjunction (then)", "rules": ["承接", "译为'就''那么'"] },
+      { "id": "ze2", "func": "连词·却/但是（转折）", "en": "conjunction (but)", "rules": ["转折", "译为'却'"] },
+      { "id": "ze3", "func": "名词·准则、法则", "en": "noun (standard)", "rules": ["名词作宾语", "译为'准则'"] }
+    ]
+  },
+  "且": {
+    "senses": [
+      { "id": "qie1", "func": "连词·并且/而且（并列）", "en": "conjunction (and)", "rules": ["连接并列", "译为'并且'"] },
+      { "id": "qie2", "func": "副词·将要（时间）", "en": "adverb (about to)", "rules": ["动词前", "译为'将要'"] }
+    ]
+  },
+  "若": {
+    "senses": [
+      { "id": "ruo1", "func": "连词·如果（假设）", "en": "conjunction (if)", "rules": ["句首假设", "译为'如果'"] },
+      { "id": "ruo2", "func": "代词·你（你的）", "en": "pronoun (you)", "rules": ["作主语", "译为'你'"] },
+      { "id": "ruo3", "func": "动词·像、如同", "en": "verb (like)", "rules": ["作谓语", "译为'像'"] }
+    ]
+  },
+  "所": {
+    "senses": [
+      { "id": "suo1", "func": "助词·与动词组成名词性短语（所……）", "en": "nominalizer (that which)", "rules": ["后接动词", "译为'……的（事/物）'"] },
+      { "id": "suo2", "func": "助词·与'为'组成被动（为……所）", "en": "passive marker", "rules": ["'为……所'", "表被动"] }
+    ]
+  },
+  "与_语气": {
+    "senses": [
+      { "id": "yu_yu1", "func": "语气词·疑问（吗、呢）", "en": "modal particle (question)", "rules": ["句末疑问", "通'欤'"] }
+    ]
+  }
+}
