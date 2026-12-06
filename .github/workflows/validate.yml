@@ -1,0 +1,23 @@
+name: validate
+
+# 构建期校验：任何 push / PR 都先跑「有刘注则必有白话」一致性检查
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  anno-baihua:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate 刘孝标注 ↔ 刘注白话 一一对应
+        run: node tools/validate_anno_baihua.js
