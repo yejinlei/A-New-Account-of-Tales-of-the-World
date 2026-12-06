@@ -134,7 +134,13 @@ const SHISHUO_APP = (() => {
       `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
     }
     renderMeipiList('');
-    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+    if (meipiInput) {
+      let composing = false, timer = null;
+      const applyMeipi = () => renderMeipiList(meipiInput.value.trim());
+      meipiInput.addEventListener('compositionstart', () => { composing = true; });
+      meipiInput.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+      meipiInput.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+    }
   }
 
   // ========== 2. 版本阅读 (read.html) — 全本 36 门 1,128 则 繁/简/白 + 批注勾选 ==========
@@ -213,11 +219,34 @@ const SHISHUO_APP = (() => {
       }
       return out;
     }
+    const SENSE_MARKS = ['①', '②', '③', '④', '⑤', '⑥'];
+    // 多义词注条：把「本篇所用义项」提到最前并高亮，其余义项另列
+    function senseDefHtml(nt) {
+      const raw = nt.t || '';
+      if (!nt.sense) return esc(raw);
+      const head = (raw.match(/【[^】]*】/) || [''])[0];
+      const rest = raw.slice(head.length);
+      const parts = [];
+      let cur = null;
+      for (const ch of rest) {
+        const mi = SENSE_MARKS.indexOf(ch);
+        if (mi >= 0) { if (cur) parts.push(cur); cur = { no: mi + 1, text: '' }; }
+        else if (cur) cur.text += ch;
+      }
+      if (cur) parts.push(cur);
+      const idx = nt.sense.no - 1;
+      const main = parts.find(p => p.no === nt.sense.no);
+      const mainText = (main ? main.text : nt.sense.text).replace(/；/g, '');
+      const others = parts.filter(p => p.no !== nt.sense.no && p.text);
+      let html = esc(head) + '<span class="anno-sense"><b>本篇用' + SENSE_MARKS[idx] + '</b>：' + esc(mainText) + '</span>';
+      if (others.length) html += '；<span class="anno-other">另：' + others.map(p => esc(SENSE_MARKS[p.no - 1] + p.text)).join('') + '</span>';
+      return html;
+    }
     function renderAnnoBox(notes) {
       if (!notes || !notes.length) return '';
       const items = notes.map(nt => {
         const label = ANNO_CAT_LABEL[nt.cat] ? '<span class="anno-tag">' + ANNO_CAT_LABEL[nt.cat] + '</span>' : '';
-        return '<li><span class="anno-no">' + nt.n + '</span><b class="anno-term">' + esc(nt.w) + '</b>' + label + '<span class="anno-def">' + esc(nt.t) + '</span></li>';
+        return '<li><span class="anno-no">' + nt.n + '</span><b class="anno-term">' + esc(nt.w) + '</b>' + label + '<span class="anno-def">' + senseDefHtml(nt) + '</span></li>';
       }).join('');
       return '<div class="anno-box"><div class="anno-box-h">字词注解</div><ol class="anno-list">' + items + '</ol></div>';
     }
@@ -476,7 +505,7 @@ const SHISHUO_APP = (() => {
 
       const body = document.getElementById('read-body');
       if (activeTab === 'reader') {
-        let listHtml = '';
+        const renderList = () => {
         if (query) {
           const hits = [];
           chapters.forEach(ch => {
@@ -484,7 +513,7 @@ const SHISHUO_APP = (() => {
               if ((it.simp + it.trad + it.anno + it.baihua).includes(query)) hits.push({ chTitle: ch.title, item: it });
             });
           });
-          listHtml = `
+          return `
             <div class="ancient-box">
               <div class="text-sm text-gray-600 mb-3">全书检索“<strong>${esc(query)}</strong>”：共命中 <strong>${hits.length}</strong> 则（展示前 100 则）</div>
               <div class="space-y-4">${hits.slice(0, 100).map(h => renderItemCard(h.chTitle, h.item)).join('') || '<div class="text-gray-500">未找到匹配条目。</div>'}</div>
@@ -495,7 +524,7 @@ const SHISHUO_APP = (() => {
           const it = cur.items[itemIdx];
           const prevIt = itemIdx > 0 ? cur.items[itemIdx - 1] : null;
           const nextIt = itemIdx < cur.items.length - 1 ? cur.items[itemIdx + 1] : null;
-          listHtml = `
+          return `
             <div class="ancient-box">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 class="ink-title text-xl" style="margin-bottom:0;">《${esc(cur.title)}》（${esc(cur.tradTitle)}）· 共 ${cur.count} 则</h2>
@@ -509,6 +538,8 @@ const SHISHUO_APP = (() => {
             </div>
           `;
         }
+          return '';
+        };
 
         body.innerHTML = `
           <div class="ancient-box mb-4">
@@ -531,7 +562,7 @@ const SHISHUO_APP = (() => {
               `).join('')}
             </div>
           </div>
-          ${listHtml}
+          <div id="unified-results">${renderList()}</div>
         `;
 
         body.querySelectorAll('[data-layer]').forEach(b => { b.onclick = () => {
@@ -552,15 +583,27 @@ const SHISHUO_APP = (() => {
           if (!Number.isFinite(ci) || !Number.isFinite(ii)) return;
           query = ''; chIdx = ci; itemIdx = ii; draw();
         };
-        body.querySelectorAll('[data-nav]').forEach(b => { b.onclick = () => {
+        const bindNav = (scope) => { scope.querySelectorAll('[data-nav]').forEach(b => { b.onclick = () => {
           const cur = chapters[chIdx];
           if (!cur) return;
           if (b.dataset.nav === 'prev' && itemIdx > 0) itemIdx--;
           else if (b.dataset.nav === 'next' && itemIdx < cur.items.length - 1) itemIdx++;
           draw();
-        }; });
+        }; }); };
+        bindNav(body);
         const inp = document.getElementById('unified-search');
-        if (inp) inp.oninput = (e) => { query = e.target.value.trim(); draw(); document.getElementById('unified-search').focus(); };
+        if (inp) {
+          let composing = false, timer = null;
+          const applyQuery = () => {
+            query = inp.value.trim();
+            const box = document.getElementById('unified-results');
+            if (box) { box.innerHTML = renderList(); bindNav(box); }
+          };
+          const scheduleSearch = () => { clearTimeout(timer); timer = setTimeout(applyQuery, 180); };
+          inp.addEventListener('compositionstart', () => { composing = true; });
+          inp.addEventListener('compositionend', () => { composing = false; scheduleSearch(); });
+          inp.addEventListener('input', () => { if (composing) return; scheduleSearch(); });
+        }
       } else if (activeTab === 'chapters') {
         body.innerHTML = `
           <div class="ancient-box overflow-x-auto">
@@ -731,7 +774,18 @@ const SHISHUO_APP = (() => {
           </div>
         `;
         const inp = document.getElementById('search-person');
-        inp.oninput = (e) => { keyword = e.target.value.trim(); draw(); document.getElementById('search-person').focus(); };
+        if (inp) {
+          let composing = false, timer = null;
+          const applyPerson = () => {
+            keyword = inp.value.trim();
+            draw();
+            const el = document.getElementById('search-person');
+            if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+          };
+          inp.addEventListener('compositionstart', () => { composing = true; });
+          inp.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(applyPerson, 200); });
+          inp.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyPerson, 200); });
+        }
       } else if (tab === 'clans') {
         body.innerHTML = `
           <div class="card-grid">
@@ -924,7 +978,13 @@ const SHISHUO_APP = (() => {
         `).join('');
       }
       renderEntries('');
-      if (input) input.oninput = (e) => renderEntries(e.target.value);
+      if (input) {
+        let composing = false, timer = null;
+        const applyEntry = () => renderEntries(input.value);
+        input.addEventListener('compositionstart', () => { composing = true; });
+        input.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(applyEntry, 180); });
+        input.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyEntry, 180); });
+      }
     }
   }
 
@@ -1114,7 +1174,13 @@ const SHISHUO_APP = (() => {
       `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
     }
     renderMeipiList('');
-    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+    if (meipiInput) {
+      let composing = false, timer = null;
+      const applyMeipi = () => renderMeipiList(meipiInput.value.trim());
+      meipiInput.addEventListener('compositionstart', () => { composing = true; });
+      meipiInput.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+      meipiInput.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+    }
   }
 
   // ========== 6. 专题深研与真实主题分析 (topics.html) ==========
@@ -1262,7 +1328,13 @@ const SHISHUO_APP = (() => {
       `).join('') + (!q && allMeipi.length > 24 ? `<div class="col-span-full text-center text-xs text-gray-500 py-2">当前默认展示前 24 条，输入关键词可即时检索全部 ${allMeipi.length} 条眉批。</div>` : '');
     }
     renderMeipiList('');
-    if (meipiInput) meipiInput.oninput = (e) => renderMeipiList(e.target.value.trim());
+    if (meipiInput) {
+      let composing = false, timer = null;
+      const applyMeipi = () => renderMeipiList(meipiInput.value.trim());
+      meipiInput.addEventListener('compositionstart', () => { composing = true; });
+      meipiInput.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+      meipiInput.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyMeipi, 180); });
+    }
   }
 
   function appInit(page) {

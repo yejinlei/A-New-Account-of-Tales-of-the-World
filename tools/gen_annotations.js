@@ -24,6 +24,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/annot-dict.js'), 'utf8')
 const DICT = DICT_NOSB.window.SHISHUO_ANNOT_DICT;
 const UNIFIED = loadGlobal('data/shishuo-unified.js', 'SHISHUO_UNIFIED');
 const LEX = loadGlobal('data/gloss-lexicon.js', 'window.SHISHUO_LEXICON') || {};
+const SENSE = require('./lex-sense.js');
 const S2T_NOSB = { window: {} };
 vm.createContext(S2T_NOSB);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/s2t-char.js'), 'utf8'), S2T_NOSB);
@@ -127,10 +128,32 @@ const LEX_SINGLE = new Map(); // 字 -> {t,tag}
     if (k === '_meta' || !v || !v.def) continue;
     const t = (v.ref ? v.def : v.def) + (v.ext ? '（' + v.ext + '）' : '');
     const len = [...k].length;
-    if (len >= 2) LEX_MULTI.set(k, { t: `【${k}】${t}`, tag: v.tag || '' });
-    else LEX_SINGLE.set(k, { t: `【${k}】${t}`, tag: v.tag || '' });
+    const senses = parseSenses(v.def);
+    if (len >= 2) LEX_MULTI.set(k, { t: `【${k}】${t}`, tag: v.tag || '', senses });
+    else LEX_SINGLE.set(k, { t: `【${k}】${t}`, tag: v.tag || '', senses });
   }
 })();
+
+// 解析 def 中的义项（①②③…）为 [{no, text}]
+function parseSenses(def) {
+  if (!def) return [];
+  const out = [];
+  const re = /([①②③④⑤⑥])([^①②③④⑤⑥]*)/g;
+  let m;
+  while ((m = re.exec(def))) {
+    out.push({ no: '①②③④⑤⑥'.indexOf(m[1]) + 1, text: m[2].replace(/（「[^」]*」）/g, '').replace(/；$/, '').trim() });
+  }
+  return out;
+}
+
+// 取该词在 simp 里的所在子句（以标点为界）
+function clauseAt(simp, a, b) {
+  const stops = '，。！？：；、“”';
+  let L = a, R = b;
+  while (L > 0 && !stops.includes(simp[L - 1])) L--;
+  while (R < simp.length && !stops.includes(simp[R])) R++;
+  return simp.slice(L, R);
+}
 
 // 教学单字的教学价值权重：古今异义/通假/活用/一词多义 优先于普通虚词。
 function lexWeight(tag) {
@@ -184,7 +207,13 @@ function annotateOne(chName, seq, simp, trad) {
     const c = chars[k];
     if (lexUsed.has(c)) continue;
     const li = LEX_SINGLE.get(c);
-    if (li) { lexCand.push({ start: k, end: k + 1, name: c, info: { t: li.t, cat: 'lex' }, w: lexWeight(li.tag) }); lexUsed.add(c); }
+    if (li) {
+      const before = chars.slice(Math.max(0, k - 4), k).join('');
+      const after = chars.slice(k + 1, k + 5).join('');
+      if (SENSE.shouldSkip(c, before, after)) continue; // 落在专名/称谓内部，跳过
+      lexCand.push({ start: k, end: k + 1, name: c, info: { t: li.t, cat: 'lex', tag: li.tag, senses: li.senses }, w: lexWeight(li.tag) });
+      lexUsed.add(c);
+    }
   }
   lexCand.sort((a, b) => a.w - b.w || a.start - b.start);
   const lexPick = lexCand.slice(0, MAX_LEX_SINGLE);
@@ -207,10 +236,19 @@ function annotateOne(chName, seq, simp, trad) {
   const notes = [];
   chosen.forEach((h, idx) => {
     const ts = trad ? tradRange(a2b, h.start, h.end, normStr(h.name), trad) : null;
-    notes.push({
+    const note = {
       n: idx + 1, w: h.name, t: h.info.t, cat: h.info.cat,
       ss: [h.start, h.end], ts,
-    });
+    };
+    // 多义词「本篇义」判定（仅 lex 类；只在能判定时给出）
+    if (h.info.cat === 'lex' && h.info.senses && h.info.senses.length > 1) {
+      const before = chars.slice(Math.max(0, h.start - 4), h.start).join('');
+      const after = chars.slice(h.end, h.end + 4).join('');
+      const clause = clauseAt(simp, h.start, h.end);
+      const no = SENSE.decide(h.name, before, after, clause);
+      if (no) { const sn = h.info.senses.find(x => x.no === no); if (sn) note.sense = { no, text: sn.text }; }
+    }
+    notes.push(note);
   });
   return notes;
 }
@@ -240,6 +278,7 @@ for (const ch of UNIFIED) {
 const banner = '// 自动生成（tools/gen_annotations.js），勿手改。传统注本式注点：原文数字上标 + 文下注条。\n';
 const body = banner + 'window.SHISHUO_ANNOTATIONS = ' + JSON.stringify(OUT) + ';\n';
 fs.writeFileSync(path.join(ROOT, 'data/shishuo-annotations.js'), body);
+fs.writeFileSync(path.join(ROOT, 'data/shishuo-annotations.json'), JSON.stringify(OUT));
 
 console.log('总则数', OUT._meta.total, '有注则数', entryWithNotes,
   '覆盖率', (100 * entryWithNotes / OUT._meta.total).toFixed(1) + '%');

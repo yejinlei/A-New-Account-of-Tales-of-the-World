@@ -390,6 +390,9 @@ html, body {
   font-family: Georgia, serif;
 }
 .anno-def { color: #4a4038; }
+.anno-sense { color: var(--seal-red, #b24a3f); font-weight: 600; }
+.anno-sense b { color: var(--seal-red, #b24a3f); }
+.anno-other { color: #857a6e; font-size: 12.5px; }
 
 /* ===== 分层：学习层 / 研究层 ===== */
 .layer-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 0;border-bottom:1px dashed #e6ddc9;}
