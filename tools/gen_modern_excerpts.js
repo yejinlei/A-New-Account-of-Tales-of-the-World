@@ -44,12 +44,33 @@ for (let k = 0; k < bodyTitles.length; k++) {
   // 主人公名字（figure 剥括号取主名，如「陈蕃（陈仲举）」→陈蕃；「—」→无）
   const figureRaw = (essay && essay.figure) || '';
   const figure = figureRaw.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').replace(/—/g, '').trim();
-  const figureList = figure.split(/、|，|,|和|与|、/).map(s => s.trim()).filter(Boolean);
+  let figureList = figure.split(/、|，|,|和|与|、/).map(s => s.trim()).filter(Boolean);
+  // 异称映射：正文常以别称/名字简称行文，为特殊主人公补充匹配词（提高命中段数）
+  const ALIAS = {
+    '晋武帝司马炎': ['晋武帝', '司马炎'],
+    '陈蕃（陈仲举）': [], // 已由主名覆盖
+  };
+  const aliasKey = figureRaw.trim();
+  const aliases = (ALIAS[aliasKey] || []).filter(a => !figureList.includes(a));
+  figureList = figureList.concat(aliases);
   // 含任一主人公的段落（无主人公时取前3段）
   const hit = figureList.length
     ? paras.filter(p => figureList.some(f => p.includes(f)))
     : [];
-  const chosen = (hit.length ? hit : paras).slice(0, 4);
+  // 段落选择：命中段超过目标数时，均匀间隔采样以覆盖全文（避免只取开篇连续段）
+  const TARGET = 4;
+  let chosen;
+  if (!hit.length) {
+    chosen = paras.slice(0, 3);
+  } else if (hit.length <= TARGET) {
+    chosen = hit;
+  } else {
+    chosen = [];
+    for (let i = 0; i < TARGET; i++) {
+      const idx = Math.round(i * (hit.length - 1) / (TARGET - 1));
+      chosen.push(hit[idx]);
+    }
+  }
   if (!chosen.length) { noPara++; continue; }
   // 剥离每段开头的篇目标题（如「一、《世说》亮相第一人」），用已知 title 精确剥离
   const clean = chosen.map(p => {
