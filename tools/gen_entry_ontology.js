@@ -1,4 +1,4 @@
-// 为《世说新语》全部 1128 则故事建立本体论 ABox：
+// 为《世说新语》全部 1130 则故事建立本体论 ABox：
 // 生成 ss:Entry 实例（entryText + belongsToChapter + involvesPerson + locatedIn + spawnsIdiom + embodiesEthos）
 // 输出：data/shishuo-entry-ontology.js（供页面渲染）与 tools/_entry_ontology_tmp.js（供 gen_ttl.js 消费）
 // 用法: node tools/gen_entry_ontology.js
@@ -481,7 +481,7 @@ function extractPlaces(text) {
   return found;
 }
 
-// 主循环：为全部 1128 则生成 Entry
+// 主循环：为全部 1130 则生成 Entry
 const entries = [];
 let total = 0;
 let withPersons = 0, withPlaces = 0, withIdiom = 0, withTheme = 0;
@@ -535,7 +535,7 @@ const outData = {
 
 fs.writeFileSync(
   path.join(root, 'data', 'shishuo-entry-ontology.js'),
-  '// 世说新语 1128 则故事本体论（自动生成，勿手改）\nconst SHISHUO_ENTRY_ONTOLOGY = ' + JSON.stringify(outData, null, 2) + ';\n',
+  '// 世说新语 1130 则故事本体论（自动生成，勿手改）\nconst SHISHUO_ENTRY_ONTOLOGY = ' + JSON.stringify(outData, null, 2) + ';\n',
   'utf8'
 );
 

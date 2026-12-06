@@ -8405,11 +8405,8 @@ ss:Entry_术解_7 a ss:Entry, owl:NamedIndividual ;
     ss:chapterName "术解"@zh ;
     ss:entrySeq "7"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_20 ;
-    ss:involvesPerson ss:Person_p_wangdao ;
-    ss:involvesPerson ss:Person_ext_46 ;
-    ss:embodiesEthos ss:Theme_ClanPolitics ;
     ss:embodiesEthos ss:Theme_MilieuArtifacts ;
-    ss:entryText "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。景纯曰：“将当为陆。”今沙涨，去墓数十里皆为桑田。其诗曰：“北阜烈烈，巨海混混；垒垒三坟，唯母与昆。”8王丞相令郭璞试作一卦，卦成，郭意色甚恶，云：“公有震厄！”王问：“有可消伏理不？”郭曰：“命驾西出数里，得一柏树，截断如公长，置床上常寝处，灾可消矣。”王从其语。数日中，果震柏粉碎，子弟皆称庆。大将军云：“君乃复委罪于树木。”"@zh .
+    ss:entryText "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。景纯曰：“将当为陆。”今沙涨，去墓数十里皆为桑田。其诗曰：“北阜烈烈，巨海混混；垒垒三坟，唯母与昆。”"@zh .
 ss:Entry_术解_8 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·术解》第8则"@zh ;
     ss:chapterName "术解"@zh ;
@@ -9133,8 +9130,7 @@ ss:Entry_简傲_6 a ss:Entry, owl:NamedIndividual ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_ext_44 ;
     ss:locatedIn ss:Place_pl_jingzhou ;
-    ss:embodiesEthos ss:Theme_MingjiaoZiran ;
-    ss:entryText "王平子出为荆州，王太尉及时贤送者倾路。时庭中有大树，上有鹊巢。平子脱衣巾，径上树取鹊子。凉衣拘阂树枝，便复脱去。得鹊子还，下弄，神色自若，傍若无人。　高坐道人于丞相坐，恒偃卧其侧。见卞令，肃然改容云：“彼是礼法人。”"@zh .
+    ss:entryText "王平子出为荆州，王太尉及时贤送者倾路。时庭中有大树，上有鹊巢。平子脱衣巾，径上树取鹊子。凉衣拘阂树枝，便复脱去。得鹊子还，下弄，神色自若，傍若无人。"@zh .
 ss:Entry_简傲_7 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·简傲》第7则"@zh ;
     ss:chapterName "简傲"@zh ;

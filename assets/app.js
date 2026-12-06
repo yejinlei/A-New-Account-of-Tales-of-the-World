@@ -789,7 +789,7 @@ const SHISHUO_APP = (() => {
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="ink-title text-lg">四、故事条目本体 ABox（ss:Entry · 全本 ${SHISHUO_ENTRY_ONTOLOGY.totalEntries} 则）</h2>
-            <p class="text-xs text-gray-600 mt-1">全部 1128 则故事均已实例化为 <code>ss:Entry</code>，通过 <code>belongsToChapter / involvesPerson / locatedIn / spawnsIdiom / embodiesEthos</code> 关联章节、人物、地点、成语与主题。</p>
+            <p class="text-xs text-gray-600 mt-1">全部 1130 则故事均已实例化为 <code>ss:Entry</code>，通过 <code>belongsToChapter / involvesPerson / locatedIn / spawnsIdiom / embodiesEthos</code> 关联章节、人物、地点、成语与主题。</p>
           </div>
           <div class="text-sm">
             <span class="badge badge-celadon">人物关联 ${SHISHUO_ENTRY_ONTOLOGY.entries.filter(e=>e.persons.length).length} 则</span>
@@ -797,7 +797,7 @@ const SHISHUO_APP = (() => {
             <span class="badge badge-seal">成语 ${SHISHUO_ENTRY_ONTOLOGY.idioms.filter(i=>i.source).length} 条</span>
           </div>
         </div>
-        <input id="entry-search" placeholder="🔍 检索 1128 则故事（门类 / 人物 / 成语 / 主题 / 原文关键字）……"
+        <input id="entry-search" placeholder="🔍 检索 1130 则故事（门类 / 人物 / 成语 / 主题 / 原文关键字）……"
           class="px-3 py-2 border rounded w-full mb-4" style="border-color:var(--border-wood); background:var(--card-bg); font-size:14px;">
         <div id="entry-count" class="text-xs text-gray-500 mb-2">共 ${SHISHUO_ENTRY_ONTOLOGY.totalEntries} 则</div>
         <div id="entry-grid" class="card-grid"></div>

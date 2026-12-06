@@ -1,4 +1,4 @@
-// 构建《世说新语》全本 36 门 1,128 则统一阅读数据包（繁 / 简 / 白 + 刘孝标注 + 精校赏析）
+// 构建《世说新语》全本 36 门 1,130 则统一阅读数据包（繁 / 简 / 白 + 刘孝标注 + 精校赏析）
 // 输出：data/shishuo-unified.js
 const fs = require('fs');
 const path = require('path');
