@@ -363,12 +363,6 @@ html, body {
 .modern-v{color:#2f4b6e;font-weight:600;}
 .modern-gist{font-size:12.5px;line-height:1.9;color:#33465e;margin-top:4px;padding:6px 9px;background:#fff;border-left:3px solid #9fb6d4;border-radius:3px;}
 .modern-tip{font-size:11px;color:#8a97a8;margin-top:6px;}
-.grm-par-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;}
-.grm-par{font-size:12px;color:#333;background:#fff;border:1px solid #dbe6e8;border-radius:4px;padding:2px 7px;line-height:1.8;}
-.grm-par b{color:#20505c;font-size:13px;}
-.grm-cnt{font-size:10px;color:#8a9aa0;margin:0 2px;}
-.grm-fn{color:#5a4632;margin-left:4px;}
-.grm-bh{color:#8b261d;margin-left:4px;}
 
 /* ===== 字词注解（传统注疏式：原文数字上标 + 逐条清单）===== */
 .anno-text { line-height: 2.05; }
@@ -424,3 +418,39 @@ html, body {
 .jy-who-own{background:#8b261d;}
 .jy-txt{color:#463c33;}
 .jy-note{margin-top:8px;font-size:11px;line-height:1.8;color:#8a8177;border-top:1px dashed #e2d8c4;padding-top:6px;}
+
+/* ===== 文言语法（传统注疏式：原文数字上标 + 文下逐条释义）===== */
+/* 与「字词注解」的朱砂红上标区分开：语法上标用青瓷蓝，可两层同时开启 */
+.grm-n {
+  display: inline-block; min-width: 12px; padding: 0 3px;
+  margin: 0 0 0 1px; font-size: 9.5px; line-height: 1.4;
+  font-family: "KaiTi","STKaiti","楷体",serif;
+  color: #fff; background: #2f6f86; border-radius: 3px;
+  vertical-align: super; cursor: default;
+}
+.grm-list { margin: 2px 0 0; padding-left: 0; list-style: none; }
+.grm-list li { margin-bottom: 8px; line-height: 1.9; font-size: 13px; color: #4a4038; }
+.grm-no {
+  display: inline-block; min-width: 14px; height: 14px; line-height: 14px;
+  margin-right: 5px; text-align: center; font-size: 10px;
+  color: #fff; background: #2f6f86; border-radius: 3px;
+}
+.grm-kind {
+  display: inline-block; margin-right: 5px; padding: 0 5px;
+  font-size: 11px; line-height: 16px; color: #20505c;
+  background: #dcecef; border: 1px solid #bcd8dd; border-radius: 3px;
+}
+.grm-term { color: #1f4e5f; font-family: "KaiTi","STKaiti","楷体",serif; font-size: 14px; }
+.grm-tip { color: #3d4a50; margin-top: 2px; }
+.grm-orig { color: #7a6a58; font-size: 12px; margin-top: 2px; }
+.grm-par-h { font-size: 12px; font-weight: 700; color: #20505c; margin: 9px 0 4px; letter-spacing: .04em; }
+.grm-par-row { display: block; }
+.grm-par {
+  display: block; margin-bottom: 4px; padding: 3px 8px;
+  font-size: 12.5px; line-height: 1.9; color: #33484e;
+  background: #fff; border: 1px solid #dbe6e8; border-radius: 4px;
+}
+.grm-par b { color: #20505c; font-size: 13px; margin-right: 4px; }
+.grm-py { color: #8a6d3b; margin-right: 4px; }
+.grm-pos { color: #2f6f86; margin-right: 4px; }
+.grm-fn { color: #4a4038; }

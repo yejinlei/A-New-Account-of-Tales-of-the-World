@@ -179,28 +179,36 @@ const SHISHUO_APP = (() => {
       person: '人物', place: '地名', office: '职官', thing: '名物',
       idiom: '典故', word: '字词', lex: '字词',
     };
-    // 按注点区间在「某一形态原文」里插入数字上标。form: 'simp' 用 ss，'trad' 用 ts。
-    // 繁体锚点缺失（ts=null）的注点不显示上标，但其释义仍列入清单（标注仅简体有上标）。
-    function annotateText(text, notes, form) {
-      if (!text) return '';
-      const key0 = form === 'trad' ? 'ts' : 'ss';
-      const marks = []; // {pos,n,w}
-      notes.forEach(nt => {
-        const r = nt[key0];
-        if (r && r.length === 2) marks.push({ pos: r[1], n: nt.n, w: nt.w }); // 上标落在词尾之后
+    // 上标分两类：字词注解（anno-n · 朱砂红）／文言语法（grm-n · 青瓷蓝），可同时开启而互不覆盖。
+    function glossSup(nt) {
+      const hasCard = (typeof SHISHUO_GLOSS_ENTRIES !== 'undefined' && SHISHUO_GLOSS_ENTRIES[nt.w]);
+      return hasCard
+        ? '<sup class="anno-n has-card" data-note="' + esc(nt.w) + '" title="点击查看「' + esc(nt.w) + '」完整讲解">' + nt.n + '</sup>'
+        : '<sup class="anno-n">' + nt.n + '</sup>';
+    }
+    // 收集某一形态原文上的全部上标标记（字词注解 + 文言语法）。form: 'simp' 用 ss，'trad' 用 ts。
+    // 繁体锚点缺失（ts=null）者不显示上标，其释义仍列入清单（标注仅简体有上标）。
+    function buildMarks(notes, grmPoints, form) {
+      const key = form === 'trad' ? 'ts' : 'ss';
+      const marks = [];
+      (notes || []).forEach(nt => {
+        const r = nt[key];
+        if (r && r.length === 2) marks.push({ pos: r[1], seq: 0, html: glossSup(nt) }); // 上标落在词尾之后
       });
-      marks.sort((a, b) => a.pos - b.pos || a.n - b.n);
+      (grmPoints || []).forEach(p => {
+        const r = p[key];
+        if (r && r.length === 2) marks.push({ pos: r[1], seq: 1, html: '<sup class="grm-n" title="' + esc(p.label) + '">' + p.n + '</sup>' });
+      });
+      return marks;
+    }
+    // 按标记位置在原文里插入数字上标（同一位置的多条按类型次序并排）
+    function annotateText(text, marks) {
+      if (!text) return '';
+      marks.sort((a, b) => a.pos - b.pos || a.seq - b.seq);
       const chars = [...text];
       let out = '', mi = 0;
       for (let i = 0; i <= chars.length; i++) {
-        while (mi < marks.length && marks[mi].pos === i) {
-          const m = marks[mi];
-          const hasCard = (typeof SHISHUO_GLOSS_ENTRIES !== 'undefined' && SHISHUO_GLOSS_ENTRIES[m.w]);
-          out += hasCard
-            ? '<sup class="anno-n has-card" data-note="' + esc(m.w) + '" title="点击查看「' + esc(m.w) + '」完整讲解">' + m.n + '</sup>'
-            : '<sup class="anno-n">' + m.n + '</sup>';
-          mi++;
-        }
+        while (mi < marks.length && marks[mi].pos === i) { out += marks[mi].html; mi++; }
         if (i < chars.length) out += esc(chars[i]);
       }
       return out;
@@ -226,31 +234,41 @@ const SHISHUO_APP = (() => {
       return `<div class="bh-particle-hint">${parts.join('')}</div>`;
     }
 
-    function renderPatterns(patterns) {
-      if (!patterns || !patterns.length) return '';
-      const items = patterns.slice(0, 3).map(p => `<span class="gloss-pattern">${esc(p.type)}：${esc(p.note)}</span>`).join(' ');
-      return `<div class="gloss-pattern-row">${items}</div>`;
+    // ===== 文言语法层（人工精编规则：特殊句式 + 词类活用 + 虚词功能归纳）=====
+    // 数据 data/shishuo-grammar.js：window.SHISHUO_GRAMMAR[`门_则`]
+    //   { points:[{ n, kind, label, tip, mark, s(原句), ss:[简起,简止], ts:[繁起,繁止]|null }],
+    //     particles:[{ w, py, pos, def }] }
+    function getGrammar(chTitle, seq) {
+      return (window.SHISHUO_GRAMMAR || {})[`${chTitle}_${seq}`] || null;
     }
-
-    // ===== 文言语法层 =====
     function renderGrammarBlock(chTitle, seq) {
-      const GM = (window.SHISHUO_GRAMMAR || {})[`${chTitle}_${seq}`];
-      const head = `<div class="layer-h">文言语法 · 虚词功能与特殊句式</div>`;
+      const GM = getGrammar(chTitle, seq);
+      const head = `<div class="layer-h">文言语法 · 特殊句式与词类活用</div>`;
       if (!GM) {
-        return `<div class="layer-block layer-grammar">${head}<div class="layer-empty">本则无虚词功能义与特殊句式标注。</div></div>`;
+        return `<div class="layer-block layer-grammar">${head}<div class="layer-empty">本则语法数据未收录。</div></div>`;
       }
-      const pars = GM.particles.map(x => {
-        const fn = x.funcs.length ? x.funcs.map(esc).join('；') : esc(x.zh);
-        const bh = x.baihua.length ? x.baihua.map(esc).join('、') : '（无实义）';
-        return `<span class="grm-par"><b>${esc(x.w)}</b><sup class="grm-cnt">×${x.count}</sup><span class="grm-fn">${fn}</span><span class="grm-bh">→ ${bh}</span></span>`;
-      }).join('');
-      const pf = GM.patterns.map(x => `<span class="gloss-pattern">${esc(x.type)}：${esc(x.note)}</span>`).join(' ');
-      const hy = (GM.huoyong && GM.huoyong.length) ? `<div class="gloss-pattern-row">活用：${GM.huoyong.map(x => `<span class="gloss-pattern">${esc(x.w)}：${esc(x.note)}</span>`).join(' ')}</div>` : '';
-      return `<div class="layer-block layer-grammar">${head}
-        <div class="grm-par-row">${pars || '<span class="layer-empty-inline">本则无虚词注记。</span>'}</div>
-        ${pf ? `<div class="gloss-pattern-row">句式：${pf}</div>` : ''}
-        ${hy}
-      </div>`;
+      const pts = GM.points || [];
+      const pars = GM.particles || [];
+      let html = `<div class="layer-block layer-grammar">${head}`;
+      if (pts.length) {
+        html += '<ol class="grm-list">' + pts.map(p =>
+          `<li><span class="grm-no">${p.n}</span><span class="grm-kind">${esc(p.kind)}</span><b class="grm-term">${esc(p.label)}</b>` +
+          `<div class="grm-tip">${esc(p.tip)}</div>` +
+          `<div class="grm-orig">原句：${esc(p.s)}</div></li>`
+        ).join('') + '</ol>';
+      } else {
+        html += '<div class="layer-empty-inline">本则未检出特殊句式或词类活用——文言文中并非每句都有特殊语法，属正常现象。</div>';
+      }
+      if (pars.length) {
+        html += '<div class="grm-par-h">本则虚词功能速查</div><div class="grm-par-row">' +
+          pars.map(x => `<span class="grm-par"><b>${esc(x.w)}</b><span class="grm-py">${esc(x.py)}</span><span class="grm-pos">${esc(x.pos)}</span><span class="grm-fn">${esc(x.def)}</span></span>`).join('') +
+          '</div>';
+      }
+      if (layers.baihua) {
+        html += '<div class="layer-empty">当前正文为「白话」，原文数字上标仅在「简体／繁体／简白对照」下显示。</div>';
+      }
+      html += '</div>';
+      return html;
     }
 
     // ===== 王世懋眉批层（原书为页码级天头批语，未逐则标注）=====
@@ -330,13 +348,16 @@ const SHISHUO_APP = (() => {
     function bodyBlocks(chTitle, item) {
       const notes = layers.gloss ? getAnnotations(chTitle, item.seq) : [];
       const useAnno = layers.gloss && notes.length > 0; // 「字词注解」开关 且 本则确有注点
+      const gm = getGrammar(chTitle, item.seq);
+      const grmPts = (layers.grammar && gm) ? (gm.points || []) : []; // 「文言语法」开关 且 本则有语法点
       const annoBox = useAnno ? renderAnnoBox(notes) : '';
 
-      // 三种原文形态：返回带（或不带）数字上标的原文 HTML
+      // 三种原文形态：返回带（或不带）数字上标的原文 HTML（字词注解与文言语法各自成一套上标）
       const simpText = item.simp || '';
       const tradText = item.trad || (window.SHISHUO_TO_TRAD ? SHISHUO_TO_TRAD(item.simp) : item.simp) || '';
-      const simpHtml = '<div class="anno-text">' + (useAnno ? annotateText(simpText, notes, 'simp') : esc(simpText)) + '</div>';
-      const tradHtml = '<div class="anno-text">' + (useAnno ? annotateText(tradText, notes, 'trad') : esc(tradText)) + '</div>';
+      const useMarks = useAnno || grmPts.length > 0;
+      const simpHtml = '<div class="anno-text">' + (useMarks ? annotateText(simpText, buildMarks(notes, grmPts, 'simp')) : esc(simpText)) + '</div>';
+      const tradHtml = '<div class="anno-text">' + (useMarks ? annotateText(tradText, buildMarks(notes, grmPts, 'trad')) : esc(tradText)) + '</div>';
 
       if (layers.parallel) {
         const simpCol = '<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">' +

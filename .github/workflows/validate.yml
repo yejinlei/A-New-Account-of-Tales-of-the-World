@@ -3,6 +3,7 @@ name: validate
 # 构建期一致性校验：任何 push / PR 都先跑数据一致性检查
 #   1) 有刘孝标注 => 必须有刘注白话（且无孤儿键/多余数据）
 #   2) 正文繁体 ↔ 简体 对齐（新增异常即失败；已知异常由 tools/trad-simp-baseline.json 登记）
+#   3) 文言语法层：覆盖完整、上标锚点零错位、释义无正则残留
 on:
   push:
     branches: [main, master]
