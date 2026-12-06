@@ -3972,7 +3972,7 @@ ss:Entry_方正_46 a ss:Entry, owl:NamedIndividual ;
     ss:belongsToChapter ss:Chapter_05 ;
     ss:involvesPerson ss:Person_ext_73 ;
     ss:involvesPerson ss:Person_ext_11 ;
-    ss:entryText "王中郎年少时，江虨为仆射领选，欲拟之为尚书郎。有语王者。王曰：“自过江来，尚书郎正用第二人，何得拟我？”江闻而止。曰：‘选曹举汝为尚书郎，幸可作诸王佐邪？’”此知郎官，寒素之品也。"@zh .
+    ss:entryText "王中郎年少时，江虨为仆射领选，欲拟之为尚书郎。有语王者。王曰：“自过江来，尚书郎正用第二人，何得拟我？”江闻而止。"@zh .
 ss:Entry_方正_47 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·方正》第47则"@zh ;
     ss:chapterName "方正"@zh ;
@@ -7450,7 +7450,7 @@ ss:Entry_容止_10 a ss:Entry, owl:NamedIndividual ;
     ss:involvesPerson ss:Person_ext_44 ;
     ss:involvesPerson ss:Person_ext_10 ;
     ss:embodiesEthos ss:Theme_AppraisalAesthetics ;
-    ss:entryText "裴令公有俊容姿，一旦有疾至困，惠帝使王夷甫往看，裴方向壁卧，闻王使至，强回视之。王出语人曰：“双目闪闪，若岩下电，精神挺动，名士传曰：“楷病困，诏遣黄门郎王夷甫省之，楷回眸属夷甫云：‘竟未相识。’夷甫还，亦叹其神俊。”"@zh .
+    ss:entryText "裴令公有俊容姿，一旦有疾至困，惠帝使王夷甫往看，裴方向壁卧，闻王使至，强回视之。王出语人曰：“双目闪闪，若岩下电，精神挺动，体中故小恶。”"@zh .
 ss:Entry_容止_11 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·容止》第11则"@zh ;
     ss:chapterName "容止"@zh ;

@@ -73,6 +73,21 @@ const curatedBaihua = {
 function splitTradAndAnno(raw) {
   if (!raw) return { trad: '', anno: '' };
   let s = String(raw).replace(/^#+\s*/, '');
+
+  // 1) 先整体抽取块注释 {{*s}} ... {{*e}}（维基《世说》底本里的整段考辨，
+  //    内部常含 {{ProperNoun|...}} 与引号，必须在剥离专名模板之前按标记整段取出）
+  const blockAnnos = [];
+  s = s.replace(/\{\{\*s\}\}([\s\S]*?)\{\{\*e\}\}/g, (_, body) => {
+    blockAnnos.push(body);
+    return '';
+  });
+
+  // 2) 容错残缺短注 {{*|X}（单花括号收尾，内容到该 } 即结束），如文学门第51则
+  //    底本「…相王許。{{*|簡文}{{ProperNoun|相王}}謂二人……」——该注仅「簡文」二字
+  //    （注相王即简文帝），其后「相王謂二人……」仍是正文，绝不能并入注释。
+  const malAnnos = [];
+  s = s.replace(/\{\{\*\|([^{}]*?)\}(?!\})/g, (_, c) => { malAnnos.push(c); return ''; });
+
   // 循环剥离内层 -{...}- 与 {{ProperNoun|...}} 等保护/专名模板
   for (let pass = 0; pass < 5; pass++) {
     s = s
@@ -102,6 +117,32 @@ function splitTradAndAnno(raw) {
       i++;
     }
   }
+
+  // 残缺短注（如「簡文」）在剥离专名模板后并入注释序列
+  malAnnos.forEach(c => {
+    let x = c;
+    for (let pass = 0; pass < 5; pass++) {
+      x = x
+        .replace(/-\{([^{}]+)\}-/g, '$1')
+        .replace(/\{\{ProperNoun\|([^{}]+)\}\}/g, '$1')
+        .replace(/\{\{lang\|[^|{}]+\|([^{}]+)\}\}/gi, '$1');
+    }
+    x = x.replace(/\{\{[^}]*\}\}/g, '').replace(/[{}]/g, '').replace(/\s+/g, '').trim();
+    if (x) annos.unshift(x);
+  });
+
+  // 块注释在剥离专名模板后并入注释序列
+  blockAnnos.forEach(b => {
+    let c = b;
+    for (let pass = 0; pass < 5; pass++) {
+      c = c
+        .replace(/-\{([^{}]+)\}-/g, '$1')
+        .replace(/\{\{ProperNoun\|([^{}]+)\}\}/g, '$1')
+        .replace(/\{\{lang\|[^|{}]+\|([^{}]+)\}\}/gi, '$1');
+    }
+    c = c.replace(/\{\{[^}]*\}\}/g, '').replace(/[{}]/g, '').replace(/\s+/g, '').trim();
+    if (c) annos.push(c);
+  });
 
   out = out.replace(/【注：([^】]+)】/g, (_, a) => {
     annos.push(a.trim());

@@ -151,11 +151,21 @@ const SHISHUO_APP = (() => {
       gloss: false, grammar: false,
       liu: false, liuBaihua: false, wang: false, yu: false,
     };
+    const BODY_MODES = ['simp', 'trad', 'baihua', 'parallel'];
+    // 正文四种模式互斥（单选），始终保持恰好一个为开；默认简体
+    const normalizeBodyMode = (obj) => {
+      const onModes = BODY_MODES.filter(m => obj[m] === true);
+      BODY_MODES.forEach(m => { obj[m] = false; });
+      // 历史存档若开了多个，取优先级 simp > trad > baihua > parallel；一个都没开也回落简体
+      const pick = (onModes.length ? BODY_MODES.find(m => onModes.includes(m)) : null) || 'simp';
+      obj[pick] = true;
+    };
     let layers = Object.assign({}, DEFAULT_LAYERS);
     try {
       const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
       Object.keys(DEFAULT_LAYERS).forEach(k => { if (typeof saved[k] === 'boolean') layers[k] = saved[k]; });
     } catch (e) {}
+    normalizeBodyMode(layers);
     const saveLayers = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(layers)); } catch (e) {} };
 
     // ===== 文言学习批注辅助函数 =====
@@ -272,17 +282,10 @@ const SHISHUO_APP = (() => {
           ${(hasGlossAnnot && g) ? renderBaihuaHint(g.tokens) : ''}
           ${(hasGlossAnnot && g.patterns && g.patterns.length) ? `<div class="mt-2 text-xs text-gray-500 border-t pt-2">📌 句式：${g.patterns.map(p=>`<b style="color:var(--seal-red);">${esc(p.type)}</b>`).join(' · ')}</div>` : ''}
         </div>`;
-        let tradCol = '';
-        if (layers.trad) {
-          tradCol = `<div class="p-3 rounded text-sm leading-7 mt-3" style="background:#f5f1e6; border-left:3px solid var(--border-wood);">
-            <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
-          </div>`;
-        }
         return `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
             ${simpCol}${baihuaCol}
           </div>
-          ${tradCol}
         `;
       }
 
@@ -369,7 +372,7 @@ const SHISHUO_APP = (() => {
         </div>`;
       return `
         <div class="layer-bar">
-          ${group('正文', [['simp', '简体'], ['trad', '繁体'], ['baihua', '白话'], ['parallel', '简白对照']])}
+          ${group('正文（单选）', [['simp', '简体'], ['trad', '繁体'], ['baihua', '白话'], ['parallel', '简白对照']])}
           ${group('注解', [['gloss', '字词注解'], ['grammar', '文言语法']])}
           ${group('注释', [['liu', '刘孝标注'], ['liuBaihua', '刘注白话'], ['wang', '王世懋眉批'], ['yu', '余嘉锡笺疏']])}
           ${group('其他', [['appreciation', '赏析考辨']])}
@@ -455,8 +458,12 @@ const SHISHUO_APP = (() => {
 
         body.querySelectorAll('[data-layer]').forEach(b => { b.onclick = () => {
           const k = b.dataset.layer;
-          layers[k] = !layers[k];
-          // 简白对照与单栏正文互斥观感：开启对照时自动收起单纯正文重叠，但保留繁体可叠加
+          if (BODY_MODES.includes(k)) {
+            // 正文四模式互斥单选：点谁开谁，其余关闭；点当前已选项保持选中（不允许全部关闭）
+            BODY_MODES.forEach(m => { layers[m] = (m === k); });
+          } else {
+            layers[k] = !layers[k];
+          }
           saveLayers();
           draw();
         }; });
