@@ -363,6 +363,15 @@ html, body {
 .modern-v{color:#2f4b6e;font-weight:600;}
 .modern-gist{font-size:12.5px;line-height:1.9;color:#33465e;margin-top:4px;padding:6px 9px;background:#fff;border-left:3px solid #9fb6d4;border-radius:3px;}
 .modern-tip{font-size:11px;color:#8a97a8;margin-top:6px;}
+.modern-fig{margin-top:10px;border:1px dashed #cfdbea;border-radius:6px;background:#fbfcfe;}
+.modern-fig-summary{font-size:12px;font-weight:700;color:#2f4b6e;padding:8px 10px;cursor:pointer;user-select:none;}
+.modern-fig-summary:hover{color:#1f3a5c;}
+.modern-fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 10px 10px;}
+@media (max-width:900px){.modern-fig-grid{grid-template-columns:1fr;}}
+.modern-fig-item{background:#fff;border:1px solid #e2e9f2;border-radius:5px;padding:8px;}
+.modern-fig-h{font-size:11.5px;font-weight:700;color:#2f4b6e;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #eef2f7;}
+.modern-fig-chart{width:100%;min-height:340px;}
+.modern-fig-tl{width:100%;min-height:300px;}
 
 /* ===== 字词注解（传统注疏式：原文数字上标 + 逐条清单）===== */
 .anno-text { line-height: 2.05; }

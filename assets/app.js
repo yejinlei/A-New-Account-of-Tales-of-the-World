@@ -374,19 +374,54 @@ const SHISHUO_APP = (() => {
       const hit = M.byEntry && M.byEntry[`${chTitle}_${seq}`];
       const essay = hit ? M.essays.find(e => e.id === hit.eid) : null;
       if (essay) {
+        // 中心人物拆解：剥括号取主名（陈蕃（陈仲举）→陈蕃），按「、」分隔
+        const focus = (essay.figure || '')
+          .replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '')
+          .split(/、|，|,|和|与|、/).map(s => s.trim()).filter(Boolean);
+        const figBox = `<div class="modern-fig mt-3">
+          <details class="modern-fig-details">
+            <summary class="modern-fig-summary">📊 篇目相关人物图谱 · 生卒双轨时间轴（聚焦：${focus.map(esc).join('、')}）</summary>
+            <div class="modern-fig-grid">
+              <div class="modern-fig-item"><div class="modern-fig-h">人物关系图谱（同则共现）</div><div class="modern-fig-chart" data-focus="${esc(focus.join('|'))}"></div></div>
+              <div class="modern-fig-item"><div class="modern-fig-h">生卒时间轴 · 相关史事</div><div class="modern-fig-tl" data-focus="${esc(focus.join('|'))}"></div></div>
+            </div>
+          </details>
+        </div>`;
         return `<div class="layer-block layer-modern">${head}
           <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title.replace(/^《|》$/g, ''))}》</div>
           <div class="modern-row"><span class="modern-k">中心人物</span><span class="modern-v">${esc(essay.figure)}</span></div>
           <div class="modern-row"><span class="modern-k">所属单元</span><span class="modern-v">${esc(essay.part)}</span></div>
           <div class="modern-gist">${esc(essay.gist)}</div>
-          <div class="modern-tip">本则见于该篇讨论；概括为本站据其论点撰述，非原书引录，供研究参考。</div>
+          <div class="modern-tip">本则见于该篇讨论；概括为本站据其论点撰述，非原书引录，供研究参考。展开下方可查看本篇相关人物图谱与生卒时间轴。</div>
           <a class="layer-link" href="research.html#modern">→ 打开「现代学者研究」总览 ↗</a>
+          ${figBox}
         </div>`;
       }
       return `<div class="layer-block layer-modern">${head}
         <div class="layer-empty">本则暂未见于此书的逐条讨论。该书为现代学者的《世说》散论，共 35 篇（序＋34 篇人物论），约对应 ${M.meta.coveredEntries} 则条目，未覆盖全书。全部篇目与所引现代学者见「学术研究」页。</div>
         <a class="layer-link" href="research.html#modern">→ 打开「现代学者研究」总览 ↗</a>
       </div>`;
+    }
+
+    // ===== 刘勃批注层图谱/时间轴初始化（read 每次注入后调用；折叠 details 展开后再调用）=====
+    function initModernFigures() {
+      document.querySelectorAll('.modern-fig-chart').forEach(box => {
+        const f = (box.dataset.focus || '').split('|').filter(Boolean);
+        // 容器位于折叠 details 内且未展开时跳过（宽为 0，等 toggle 后再 init）
+        const d = box.closest('details');
+        if (d && !d.open) return;
+        if (!window.SHISHUO_PERSONS || !window.echarts) return;
+        const inst = echarts.getInstanceByDom(box);
+        if (inst) inst.dispose();
+        renderPersonGraph(box, window.SHISHUO_PERSONS, { focus: f });
+      });
+      document.querySelectorAll('.modern-fig-tl').forEach(box => {
+        const f = (box.dataset.focus || '').split('|').filter(Boolean);
+        const d = box.closest('details');
+        if (d && !d.open) return;
+        if (!window.SHISHUO_DATES) return;
+        renderPersonTimeline(box, window.SHISHUO_DATES, { focus: f });
+      });
     }
 
     // ===== 正文区（四种模式互斥单选；字词注解在 简体/繁体/简白对照 的原文上生效，白话不标）=====
@@ -662,6 +697,11 @@ const SHISHUO_APP = (() => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }; }); };
         bindSearchGo(body);
+        // 刘勃批注层图谱/时间轴：展开 details 时初始化（折叠时容器宽为 0，需展开后再 render）
+        initModernFigures();
+        body.querySelectorAll('details.modern-fig-details').forEach(d => {
+          d.addEventListener('toggle', () => { if (d.open) initModernFigures(); });
+        });
       } else if (activeTab === 'chapters') {
         body.innerHTML = `
           <div class="ancient-box overflow-x-auto">
@@ -1598,90 +1638,139 @@ const SHISHUO_APP = (() => {
       root.querySelectorAll('[data-clan]').forEach(b => { b.onclick = () => { clanFilter = b.dataset.clan; draw(); }; });
 
       const extra = root.querySelector('#fig-extra');
-      if (tab === 'graph') drawGraph(extra);
-      else if (tab === 'timeline') drawTimeline(extra);
-    }
-
-    function drawGraph(box) {
-      box.innerHTML = `
-        <div class="ancient-box p-4">
-          <p class="text-xs text-gray-600 mb-3">节点为出场 5 则以上的名士，颜色区分门阀；连线粗细为同则共现次数。支持拖拽与缩放。</p>
-          <div id="fig-graph" style="width:100%; height:600px;"></div>
-        </div>`;
-      if (!window.echarts) return;
-      const chart = echarts.init(document.getElementById('fig-graph'));
-      const main = (P.persons || []).filter(p => p.entryCount >= 5).slice(0, 90);
-      const idSet = new Set(main.map(p => p.id));
-      const clans = [...new Set(main.map(p => p.clan || '门阀未详'))];
-      const nodes = main.map(p => ({
-        name: p.name,
-        category: Math.max(0, clans.indexOf(p.clan || '门阀未详')),
-        symbolSize: 14 + Math.min(26, p.entryCount * 0.8),
-        value: `${p.clan || '门阀未详'} · 出场 ${p.entryCount} 则 · 字 ${p.courtesy || '未详'}`
-      }));
-      const links = (P.edges || []).filter(e => idSet.has(e.s) && idSet.has(e.t))
-        .map(e => ({ source: e.s, target: e.t, label: { show: true, formatter: e.w, fontSize: 9, color: '#8a7a5c' } }));
-      chart.setOption({
-        tooltip: { formatter: p => p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.value}` : `${p.data.source} — ${p.data.target}` },
-        legend: [{ data: clans, top: 0, textStyle: { fontSize: 10 } }],
-        series: [{
-          type: 'graph', layout: 'force', roam: true, draggable: true,
-          label: { show: true, position: 'right', fontSize: 10 },
-          categories: clans.map(g => ({ name: g })),
-          data: nodes, links,
-          force: { repulsion: 320, edgeLength: [60, 140] },
-          lineStyle: { curveness: 0.1, opacity: 0.5 },
-          color: ['#1f4e5f', '#8b261d', '#5c7a6b', '#8c6200', '#4a5568', '#7b4b94', '#a0522d', '#2f6f6a', '#7d5a3c', '#556b2f']
-        }]
-      });
-      window.addEventListener('resize', () => chart.resize());
-    }
-
-    function drawTimeline(box) {
-      const events = D.events || [];
-      const dtp = D.persons || [];
-      const years = [...new Set([...events.map(e => e.year), ...dtp.flatMap(p => [p.birth, p.death].filter(Boolean))])].sort((a, b) => a - b);
-      const [y0, y1] = [Math.min(...years), Math.max(...years)];
-      const pos = y => Math.round(((y - y0) / (y1 - y0)) * 100);
-      box.innerHTML = `
-        <div class="ancient-box p-5 overflow-x-auto">
-          <h2 class="ink-title text-lg mb-3">上轨 · 魏晋历史大事（${events.length} 件）</h2>
-          <div class="space-y-2">
-            ${events.map(e => `
-              <div class="flex gap-3 items-baseline text-sm">
-                <span class="w-14 shrink-0 font-mono text-seal text-right">${e.year}</span>
-                <span class="w-28 shrink-0 text-xs" style="color:var(--ink-muted);">${esc(e.era || '')}</span>
-                <div>
-                  <b>${esc(e.name)}</b>
-                  ${e.place ? `<span class="text-xs" style="color:var(--ink-muted);">· ${esc(e.place)}</span>` : ''}
-                  <div class="text-xs" style="color:var(--ink-muted);">${esc(e.desc || '')}</div>
-                </div>
-              </div>`).join('')}
-          </div>
-          <h2 class="ink-title text-lg mt-6 mb-3">下轨 · 名士生卒年段（${dtp.length} 人）</h2>
-          <div class="relative" style="min-width:900px; height:${40 + dtp.length * 26}px;">
-            ${years.filter((_, i) => i % 2 === 0 || i === 0).slice(0, 0).map(() => '')}
-            ${dtp.map((p, i) => `
-              <div class="flex items-center gap-2" style="height:26px;">
-                <span class="w-20 shrink-0 text-xs">${esc(p.name)}${p.courtesy ? `<span style="color:var(--ink-muted);"> 字${esc(p.courtesy)}</span>` : ''}</span>
-                <div class="relative flex-1" style="height:12px;">
-                  <div class="absolute top-0" style="left:${pos(p.birth)}%; width:${Math.max(2, pos(p.death || p.birth) - pos(p.birth))}%; height:12px; background:var(--celadon); border-radius:6px; opacity:.75;"
-                    title="${esc(p.name)} ${p.birth}—${p.death || '?'}"></div>
-                </div>
-                <span class="w-24 shrink-0 text-xs" style="color:var(--ink-muted);">${p.birth}—${p.death || '?'}</span>
-              </div>`).join('')}
-            <div class="flex items-center gap-2 mt-2" style="height:18px;">
-              <span class="w-20 shrink-0"></span>
-              <div class="flex-1 flex justify-between text-xs" style="color:var(--ink-muted);">
-                <span>${y0}</span><span>${Math.round((y0 + y1) / 2)}</span><span>${y1}</span>
-              </div>
-              <span class="w-24 shrink-0"></span>
-            </div>
-          </div>
-        </div>`;
+      if (tab === 'graph') renderPersonGraph(extra, P);
+      else if (tab === 'timeline') renderPersonTimeline(extra, D);
     }
 
     draw();
+  }
+
+  // ===== 人物关系图谱（模块级，figures 与 read 批注层复用）=====
+  let __figGraphSeq = 0;
+  function renderPersonGraph(box, P, opts) {
+    const focusNames = (opts && opts.focus) || [];
+    const gid = 'fig-graph-' + (++__figGraphSeq);
+    box.innerHTML = `
+      <div class="ancient-box p-4">
+        <p class="text-xs text-gray-600 mb-3">${focusNames.length
+          ? `聚焦刘勃篇目中心人物：<b style="color:var(--seal-red);">${focusNames.map(esc).join('、')}</b>（高亮放大）；其余为同篇共现名士。`
+          : '节点为出场 5 则以上的名士，颜色区分门阀；连线粗细为同则共现次数。支持拖拽与缩放。'}</p>
+        <div id="${gid}" style="width:100%; height:${focusNames.length ? 380 : 600}px;"></div>
+      </div>`;
+    if (!window.echarts) return;
+    const chart = echarts.init(document.getElementById(gid));
+    let main = (P.persons || []).filter(p => p.entryCount >= 5).slice(0, 90);
+    let activeFocus = focusNames;
+    if (focusNames.length) {
+      const fset = new Set(focusNames);
+      main = main.filter(p => fset.has(p.name) || (P.edges || []).some(e => (e.s === p.name && fset.has(e.t)) || (e.t === p.name && fset.has(e.s))));
+      if (!main.length) { main = (P.persons || []).filter(p => fset.has(p.name)); }
+      if (!main.length) { main = (P.persons || []).filter(p => p.entryCount >= 5).slice(0, 90); activeFocus = []; }
+    }
+    const idSet = new Set(main.map(p => p.id));
+    const clans = [...new Set(main.map(p => p.clan || '门阀未详'))];
+    const focus = new Set(activeFocus);
+    const nodes = main.map(p => ({
+      name: p.name,
+      category: Math.max(0, clans.indexOf(p.clan || '门阀未详')),
+      symbolSize: focus.has(p.name) ? 30 + Math.min(30, p.entryCount) : 14 + Math.min(26, p.entryCount * 0.8),
+      itemStyle: focus.has(p.name) ? { borderColor: '#8b261d', borderWidth: 3 } : {},
+      value: `${p.clan || '门阀未详'} · 出场 ${p.entryCount} 则 · 字 ${p.courtesy || '未详'}`
+    }));
+    const links = (P.edges || []).filter(e => idSet.has(e.s) && idSet.has(e.t))
+      .map(e => ({ source: e.s, target: e.t, label: { show: true, formatter: e.w, fontSize: 9, color: '#8a7a5c' } }));
+    chart.setOption({
+      tooltip: { formatter: p => p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.value}` : `${p.data.source} — ${p.data.target}` },
+      legend: [{ data: clans, top: 0, textStyle: { fontSize: 10 } }],
+      series: [{
+        type: 'graph', layout: 'force', roam: true, draggable: true,
+        label: { show: true, position: 'right', fontSize: 10 },
+        categories: clans.map(g => ({ name: g })),
+        data: nodes, links,
+        force: { repulsion: focusNames.length ? 260 : 320, edgeLength: [60, 140] },
+        lineStyle: { curveness: 0.1, opacity: 0.5 },
+        color: ['#1f4e5f', '#8b261d', '#5c7a6b', '#8c6200', '#4a5568', '#7b4b94', '#a0522d', '#2f6f6a', '#7d5a3c', '#556b2f']
+      }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+  }
+
+  // ===== 人物生卒双轨时间轴（模块级，figures 与 read 批注层复用）=====
+  function renderPersonTimeline(box, D, opts) {
+    const events = D.events || [];
+    const dtp = (D.persons || []).slice();
+    const focusNames = (opts && opts.focus) || [];
+    if (focusNames.length) {
+      const fset = new Set(focusNames);
+      // 篇目聚焦：历史大事取其涉及人物与聚焦者相交者；名士生卒仅保留聚焦者与其共事者
+      const evF = events.filter(e => (e.persons || []).some(p => fset.has(p)));
+      // 聚焦者不在时间轴事件/名士数据中：回退全量时间轴
+      if (!evF.length) {
+        return renderMiniTimeline(box, { events, persons: dtp, note: `「${focusNames.join('、')}」未见于时间轴数据集，展示全量史事与名士生卒。` });
+      }
+      const keep = new Set(focusNames);
+      (evF.flatMap(e => e.persons || [])).forEach(p => keep.add(p));
+      // 仅保留有生卒数据且与聚焦同世（或即聚焦）者
+      const rel = dtp.filter(p => keep.has(p.name) || (evF.some(e => (e.persons || []).includes(p.name))));
+      const y0f = Math.min(...evF.map(e => e.year));
+      const y1f = Math.max(...evF.map(e => e.year));
+      const rel2 = rel.filter(p => p.birth && p.death && (p.birth < y1f + 30) && (p.death > y0f - 30));
+      // 无生卒数据的聚焦者以大事年代近似段呈现
+      const noBirth = focusNames.filter(n => !rel2.some(p => p.name === n));
+      const rel3 = rel2.slice();
+      for (const n of noBirth) {
+        if (!rel3.some(p => p.name === n)) {
+          rel3.push({ name: n, courtesy: '', birth: y0f, death: y1f, era: '（据相关史事年代近似）', note: '', chapters: [] });
+        }
+      }
+      return renderMiniTimeline(box, { events: evF, persons: rel3, note: `聚焦「${focusNames.join('、')}」相关史事与人物；无生卒者以相关史事年代近似` });
+    }
+    return renderMiniTimeline(box, { events, persons: dtp, note: '' });
+  }
+
+  // ===== 时间轴通用渲染体（供 renderPersonTimeline 聚焦/全量两用）=====
+  function renderMiniTimeline(box, data) {
+    const events = data.events || [];
+    const dtp = data.persons || [];
+    const years = [...new Set([...events.map(e => e.year), ...dtp.flatMap(p => [p.birth, p.death].filter(Boolean))])].sort((a, b) => a - b);
+    const [y0, y1] = [Math.min(...years), Math.max(...years)];
+    const pos = y => Math.round(((y - y0) / (y1 - y0)) * 100);
+    box.innerHTML = `
+      <div class="ancient-box p-5 overflow-x-auto">
+        ${data.note ? `<p class="text-xs mb-3" style="color:var(--seal-red);">${esc(data.note)}</p>` : ''}
+        <h2 class="ink-title text-lg mb-3">上轨 · 魏晋历史大事（${events.length} 件）</h2>
+        <div class="space-y-2">
+          ${events.map(e => `
+            <div class="flex gap-3 items-baseline text-sm">
+              <span class="w-14 shrink-0 font-mono text-seal text-right">${e.year}</span>
+              <span class="w-28 shrink-0 text-xs" style="color:var(--ink-muted);">${esc(e.era || '')}</span>
+              <div>
+                <b>${esc(e.name)}</b>
+                ${e.place ? `<span class="text-xs" style="color:var(--ink-muted);">· ${esc(e.place)}</span>` : ''}
+                <div class="text-xs" style="color:var(--ink-muted);">${esc(e.desc || '')}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <h2 class="ink-title text-lg mt-6 mb-3">下轨 · 名士生卒年段（${dtp.length} 人）</h2>
+        <div class="relative" style="min-width:900px; height:${40 + dtp.length * 26}px;">
+          ${dtp.map((p, i) => `
+            <div class="flex items-center gap-2" style="height:26px;">
+              <span class="w-20 shrink-0 text-xs">${esc(p.name)}${p.courtesy ? `<span style="color:var(--ink-muted);"> 字${esc(p.courtesy)}</span>` : ''}</span>
+              <div class="relative flex-1" style="height:12px;">
+                <div class="absolute top-0" style="left:${pos(p.birth)}%; width:${Math.max(2, pos(p.death || p.birth) - pos(p.birth))}%; height:12px; background:var(--celadon); border-radius:6px; opacity:.75;"
+                  title="${esc(p.name)} ${p.birth}—${p.death || '?'}"></div>
+              </div>
+              <span class="w-24 shrink-0 text-xs" style="color:var(--ink-muted);">${p.birth}—${p.death || '?'}</span>
+            </div>`).join('')}
+          <div class="flex items-center gap-2 mt-2" style="height:18px;">
+            <span class="w-20 shrink-0"></span>
+            <div class="flex-1 flex justify-between text-xs" style="color:var(--ink-muted);">
+              <span>${y0}</span><span>${Math.round((y0 + y1) / 2)}</span><span>${y1}</span>
+            </div>
+            <span class="w-24 shrink-0"></span>
+          </div>
+        </div>
+      </div>`;
   }
 
   function appInit(page) {
