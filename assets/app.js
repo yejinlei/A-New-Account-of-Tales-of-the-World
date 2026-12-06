@@ -15,7 +15,7 @@ const SHISHUO_APP = (() => {
       <section class="ancient-box mb-6" style="background: linear-gradient(135deg, #fffdf7 0%, #edf4f5 100%);">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div style="max-width: 780px;">
-            <span class="badge badge-seal">OWL 2 DL · 四轴七层正交本体</span>
+            <span class="badge badge-seal">OWL 2 DL · 五轴七层正交本体</span>
             <span class="badge badge-celadon">南朝宋·刘义庆撰 · 梁·刘孝标注</span>
             <h1 class="text-3xl font-bold mt-3 mb-3" style="color: var(--celadon);">《世说新语》深度本体论</h1>
             <p class="text-sm leading-7" style="color: var(--ink-muted);">
@@ -51,7 +51,7 @@ const SHISHUO_APP = (() => {
       </section>
 
       <section class="mb-6">
-        <h2 class="ink-title text-xl">一、四轴正交本体总览</h2>
+        <h2 class="ink-title text-xl">一、五轴正交本体总览</h2>
         <div class="card-grid">
           ${SHISHUO_ONTOLOGY.axes.map(a => `
             <div class="card">
@@ -1395,6 +1395,295 @@ const SHISHUO_APP = (() => {
     }
   }
 
+  // ========== 专题深研 · 分层考辨卡（L1 文本 / L2 刘孝标注 / L3 余嘉锡笺疏 / L4 刘勃解读） ==========
+  function renderEntryCriticalCard(root) {
+    const unified = typeof SHISHUO_UNIFIED !== 'undefined' ? SHISHUO_UNIFIED : null;
+    const yjs = typeof SHISHUO_YUJIASHU !== 'undefined' ? SHISHUO_YUJIASHU : null;
+    const modern = typeof SHISHUO_MODERN !== 'undefined' ? SHISHUO_MODERN : null;
+    if (!unified) return;
+
+    const chapterNames = unified.map(c => c.title);
+    const seqOptions = unified.map(c =>
+      c.items.map(it => `<option value="${c.title}_${it.seq}">${c.title} · 第${it.seq}则</option>`).join('')
+    ).join('');
+
+    function badge(verdict) {
+      if (!verdict) return '';
+      const map = {
+        '史实·信': { t: '信史实录', c: 'badge-fact' },
+        '史实·润色': { t: '史实·略润色', c: 'badge-celadon' },
+        '虚构·传说': { t: '虚构·传说', c: 'badge-seal' },
+        '传说·润色': { t: '传说·润色', c: 'badge-seal' }
+      };
+      const m = map[verdict] || { t: verdict, c: 'badge-default' };
+      return `<span class="badge ${m.c}">${esc(m.t)}</span>`;
+    }
+
+    function jsSummary(key) {
+      const y = yjs && yjs.data[key];
+      if (!y || (!y.js && !y.xw)) return [];
+      const out = [];
+      if (y.xw && y.xw.length) out.push({ who: '余嘉锡', label: '小字考辨', head: '小字', text: y.xw[0].text || y.xw[0] });
+      for (const j of (y.js || []).slice(0, 3)) {
+        for (const p of (j.parts || [])) out.push({ who: p.who || '余嘉锡', label: p.who || '笺疏', head: p.head || '', text: p.text || '' });
+      }
+      return out.slice(0, 5);
+    }
+
+    function modernCard(key) {
+      if (!modern || !modern.byEntry) return '';
+      const hit = modern.byEntry[key];
+      if (!hit) return '';
+      const e = modern.essays[hit.eid];
+      if (!e) return '';
+      return `<div class="p-3 rounded text-sm leading-7" style="background:#e8eff0; border-left:3px solid #8b261d;">
+        <div class="text-xs mb-1" style="color:var(--seal-red);">L4 · 今人解读 · 刘勃《世说俗谈》</div>
+        <div class="font-bold" style="color:var(--seal-red);">${esc(e.title)} <span class="text-xs" style="color:var(--ink-muted);">（${esc(e.part)}）</span></div>
+        ${e.figure && e.figure !== '—' ? `<div class="text-xs mt-1">中心人物：${esc(e.figure)}</div>` : ''}
+        <div class="mt-1" style="color:var(--ink-dark);">${esc(e.gist || '')}</div>
+      </div>`;
+    }
+
+    function render() {
+      const sel = document.getElementById('entry-critical-select');
+      if (!sel || !sel.value) return;
+      const [chName, seqStr] = sel.value.split('_');
+      const ch = unified.find(c => c.title === chName);
+      const item = ch && ch.items.find(it => it.seq === Number(seqStr));
+      const box = document.getElementById('entry-critical-card');
+      if (!box || !item) return;
+
+      const key = `${chName}_${item.seq}`;
+      const layers = [];
+      if (item.simp) layers.push({ no: 'L1', t: '通行文本', who: '原文', head: '', text: item.simp, style: 'background:#fff; border-left:3px solid var(--celadon);' });
+      if (item.anno) layers.push({ no: 'L2', t: '刘孝标注', who: '刘孝标', head: '注', text: item.anno, style: 'background:#fbf8f0; border-left:3px solid #5a4632;' });
+      for (const j of jsSummary(key)) {
+        layers.push({ no: 'L3', t: '余嘉锡《笺疏》', who: j.who, head: j.head, text: j.text, style: 'background:#f5efe0; border-left:3px solid var(--seal-red);' });
+      }
+
+      box.innerHTML = `
+        <section class="ancient-box">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold m-0" style="color: var(--celadon);">《${esc(chName)}》第 ${item.seq} 则 · 分层考辨</h3>
+              <div class="text-xs mt-1" style="color:var(--ink-muted);">四层文本 · 历代注家据点比对</div>
+            </div>
+            <div>${badge(item.verdict)}</div>
+          </div>
+          <div class="space-y-3">
+            ${layers.map(L => `
+              <div class="p-3 rounded text-sm leading-7" style="${L.style}">
+                <div class="text-xs mb-1" style="color:var(--seal-red);">${L.no} · ${esc(L.t)}${L.head ? ' <span style="color:var(--ink-muted);">— ' + esc(L.head) + '</span>' : ''}</div>
+                <div style="color:var(--ink-dark);">${esc(L.text)}</div>
+              </div>`).join('')}
+            ${modernCard(key)}
+            ${item.baihua ? `<div class="p-3 rounded text-sm leading-7" style="background:#f0f5f5; border-left:3px solid #6b8f7f;">
+              <div class="text-xs mb-1" style="color:#3f6f5f;">白话导读</div>
+              <div>${esc(item.baihua)}</div>
+            </div>` : ''}
+          </div>
+          <details class="mt-3">
+            <summary class="cursor-pointer text-sm font-semibold" style="color: var(--celadon);">🔎 该则全部笺疏条目（点击展开）</summary>
+            <div class="space-y-2 mt-3" id="entry-critical-all"></div>
+          </details>
+        </section>
+      `;
+      const allBox = document.getElementById('entry-critical-all');
+      if (allBox) {
+        const y = yjs && yjs.data[key];
+        const all = [];
+        if (y) {
+          for (const j of (y.js || [])) for (const p of (j.parts || [])) all.push(`<div class="text-xs p-2 rounded" style="background:#f5efe0;"><b>${esc(p.who || '余嘉锡')}</b>：${esc(p.text || '')}</div>`);
+          for (const x of (y.xw || [])) all.push(`<div class="text-xs p-2 rounded" style="background:#fbf8f0;"><b>小字</b>：${esc(typeof x === 'string' ? x : x.text || '')}</div>`);
+        }
+        allBox.innerHTML = all.join('') || '<div class="text-xs text-gray-500">该则笺疏暂无条目。</div>';
+      }
+    }
+
+    root.insertAdjacentHTML('beforeend', `
+      <section class="mt-10 mb-6">
+        <h2 class="ink-title text-xl">五、分层考辨卡 · 逐则四层文本比对</h2>
+        <p class="text-sm leading-7" style="color: var(--ink-muted);">
+          以单则为单元，自上而下分层呈现 <strong>L1 通行文本 → L2 刘孝标注 → L3 余嘉锡《世说新语笺疏》 → L4 刘勃《世说俗谈》</strong>，
+          供学术研究比对历代注家异同与虚实判定。
+        </p>
+        <div class="ancient-box p-4 mb-3">
+          <label class="block text-xs font-bold mb-1" style="color:var(--celadon);" for="entry-critical-select">选择条目（36 门 1,130 则）</label>
+          <select id="entry-critical-select" onchange="SHISHUO_APP.renderEntryCriticalCard(this.closest('#main-content') || document.getElementById('main-content'))" class="block w-full max-w-xl p-2 rounded border" style="border-color: var(--border-wood); background:#fffdf7; font-size:14px;">
+            ${seqOptions}
+          </select>
+        </div>
+        <div id="entry-critical-card"></div>
+      </section>
+    `);
+    render();
+  }
+
+  // ========== 人物志 (figures.html) ==========
+  function renderFigures(root) {
+    const P = (typeof SHISHUO_PERSONS !== 'undefined' && SHISHUO_PERSONS) || { meta: {}, persons: [], edges: [] };
+    const gte5 = (P.persons || []).filter(p => p.entryCount >= 5).length;
+    const D = (typeof SHISHUO_DATES !== 'undefined' && SHISHUO_DATES) || { events: [], persons: [] };
+    let tab = 'wall';
+    let keyword = '';
+    let clanFilter = '';
+
+    function personCard(p) {
+      const first = p.firstRef ? `<a href="read.html#entry-${p.firstRef.chapter}-${p.firstRef.seq}" class="text-xs underline" style="color:var(--celadon);">首见 · ${esc(p.firstRef.chapter)}第${p.firstRef.seq}则</a>` : '';
+      return `
+        <div class="card">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="ink-title text-lg">${esc(p.name)}${p.courtesy ? ` <span class="text-sm font-normal" style="color:var(--ink-muted);">字 ${esc(p.courtesy)}</span>` : ''}</h3>
+            <span class="badge ${p.clan ? 'badge-celadon' : 'badge-gray'}">${esc(p.clan || '门阀未详')}</span>
+          </div>
+          <div class="text-xs text-gray-600 mb-2 space-x-2">
+            <span>出现 <b class="text-seal">${p.entryCount}</b> 则</span>
+            ${p.native ? `<span>籍贯 ${esc(p.native)}</span>` : ''}
+            ${p.sobriquet ? `<span>小字 ${esc(p.sobriquet)}</span>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-1 mb-2">
+            ${(p.chapters || []).slice(0, 8).map(c => `<span class="badge badge-ink">${esc(c)}</span>`).join('')}
+            ${p.chapters && p.chapters.length > 8 ? `<span class="text-xs text-gray-400">等 ${p.chapters.length} 门</span>` : ''}
+          </div>
+          <div class="text-xs">${first}</div>
+        </div>`;
+    }
+
+    function draw() {
+      const persons = P.persons || [];
+      const clans = Object.keys(P.meta.clanCount || {}).sort((a, b) => P.meta.clanCount[b] - P.meta.clanCount[a]);
+      let list = persons;
+      if (clanFilter) list = list.filter(p => p.clan === clanFilter);
+      if (keyword) list = list.filter(p => (p.name + (p.courtesy || '') + (p.clan || '') + (p.native || '')).includes(keyword));
+
+      root.innerHTML = `
+        <div class="hero mb-6">
+          <h1 class="ink-title text-3xl">人物志</h1>
+          <p class="text-sm leading-7" style="color: var(--ink-muted);">
+            以《世说新语》36 门 1,130 则正文与刘孝标注为语料，回搜考订名士其人、其字、其门阀、其出场门类；
+            人物关系由同则共现自动建边，时间轴采「历史大事」与「名士生卒」双轨并行。
+          </p>
+          <div class="flex flex-wrap gap-3 mt-3 text-sm">
+            <span class="badge badge-seal">收录 ${P.meta.total} 人</span>
+            <span class="badge badge-celadon">有表字 ${P.meta.withCourtesy} 人</span>
+            <span class="badge badge-celadon">标门阀 ${P.meta.withClan} 人</span>
+            <span class="badge badge-ink">五则以上 ${gte5} 人</span>
+            <span class="badge badge-ink">关系边 ${P.meta.edgeCount}</span>
+            <span class="badge badge-ink">历史大事 ${(D.events || []).length}</span>
+          </div>
+        </div>
+        <div class="subtabs">
+          <button class="subtab ${tab === 'wall' ? 'active' : ''}" data-tab="wall">👤 名士卡片墙</button>
+          <button class="subtab ${tab === 'graph' ? 'active' : ''}" data-tab="graph">🕸️ 人物关系图谱</button>
+          <button class="subtab ${tab === 'timeline' ? 'active' : ''}" data-tab="timeline">🕰️ 双轨时间轴</button>
+        </div>
+        ${tab === 'wall' ? `
+          <div class="mb-4 flex flex-wrap items-center gap-3">
+            <input id="fig-search" value="${esc(keyword)}" placeholder="检索姓名、表字、门阀、籍贯……"
+              class="px-3 py-2 border rounded" style="min-width:260px; border-color: var(--border-wood); background: var(--card-bg);">
+            <div class="flex flex-wrap gap-1">
+              <button class="badge ${!clanFilter ? 'badge-seal' : 'badge-gray'}" data-clan="">全部门阀</button>
+              ${clans.map(c => `<button class="badge ${clanFilter === c ? 'badge-seal' : 'badge-gray'}" data-clan="${esc(c)}">${esc(c)} ${P.meta.clanCount[c]}</button>`).join('')}
+            </div>
+          </div>
+          <div class="card-grid">${list.slice(0, 200).map(personCard).join('')}</div>
+          ${list.length > 200 ? `<p class="text-xs text-gray-500 mt-3">已显示前 200 人，共 ${list.length} 人；请用检索或门阀筛选缩小范围。</p>` : ''}
+        ` : ''}
+        <div id="fig-extra"></div>
+      `;
+
+      root.querySelectorAll('.subtab').forEach(b => { b.onclick = () => { tab = b.dataset.tab; draw(); }; });
+      const si = root.querySelector('#fig-search');
+      if (si) si.oninput = () => { keyword = si.value; draw(); const ni = root.querySelector('#fig-search'); if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); } };
+      root.querySelectorAll('[data-clan]').forEach(b => { b.onclick = () => { clanFilter = b.dataset.clan; draw(); }; });
+
+      const extra = root.querySelector('#fig-extra');
+      if (tab === 'graph') drawGraph(extra);
+      else if (tab === 'timeline') drawTimeline(extra);
+    }
+
+    function drawGraph(box) {
+      box.innerHTML = `
+        <div class="ancient-box p-4">
+          <p class="text-xs text-gray-600 mb-3">节点为出场 5 则以上的名士，颜色区分门阀；连线粗细为同则共现次数。支持拖拽与缩放。</p>
+          <div id="fig-graph" style="width:100%; height:600px;"></div>
+        </div>`;
+      if (!window.echarts) return;
+      const chart = echarts.init(document.getElementById('fig-graph'));
+      const main = (P.persons || []).filter(p => p.entryCount >= 5).slice(0, 90);
+      const idSet = new Set(main.map(p => p.id));
+      const clans = [...new Set(main.map(p => p.clan || '门阀未详'))];
+      const nodes = main.map(p => ({
+        name: p.name,
+        category: Math.max(0, clans.indexOf(p.clan || '门阀未详')),
+        symbolSize: 14 + Math.min(26, p.entryCount * 0.8),
+        value: `${p.clan || '门阀未详'} · 出场 ${p.entryCount} 则 · 字 ${p.courtesy || '未详'}`
+      }));
+      const links = (P.edges || []).filter(e => idSet.has(e.s) && idSet.has(e.t))
+        .map(e => ({ source: e.s, target: e.t, label: { show: true, formatter: e.w, fontSize: 9, color: '#8a7a5c' } }));
+      chart.setOption({
+        tooltip: { formatter: p => p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.value}` : `${p.data.source} — ${p.data.target}` },
+        legend: [{ data: clans, top: 0, textStyle: { fontSize: 10 } }],
+        series: [{
+          type: 'graph', layout: 'force', roam: true, draggable: true,
+          label: { show: true, position: 'right', fontSize: 10 },
+          categories: clans.map(g => ({ name: g })),
+          data: nodes, links,
+          force: { repulsion: 320, edgeLength: [60, 140] },
+          lineStyle: { curveness: 0.1, opacity: 0.5 },
+          color: ['#1f4e5f', '#8b261d', '#5c7a6b', '#8c6200', '#4a5568', '#7b4b94', '#a0522d', '#2f6f6a', '#7d5a3c', '#556b2f']
+        }]
+      });
+      window.addEventListener('resize', () => chart.resize());
+    }
+
+    function drawTimeline(box) {
+      const events = D.events || [];
+      const dtp = D.persons || [];
+      const years = [...new Set([...events.map(e => e.year), ...dtp.flatMap(p => [p.birth, p.death].filter(Boolean))])].sort((a, b) => a - b);
+      const [y0, y1] = [Math.min(...years), Math.max(...years)];
+      const pos = y => Math.round(((y - y0) / (y1 - y0)) * 100);
+      box.innerHTML = `
+        <div class="ancient-box p-5 overflow-x-auto">
+          <h2 class="ink-title text-lg mb-3">上轨 · 魏晋历史大事（${events.length} 件）</h2>
+          <div class="space-y-2">
+            ${events.map(e => `
+              <div class="flex gap-3 items-baseline text-sm">
+                <span class="w-14 shrink-0 font-mono text-seal text-right">${e.year}</span>
+                <span class="w-28 shrink-0 text-xs" style="color:var(--ink-muted);">${esc(e.era || '')}</span>
+                <div>
+                  <b>${esc(e.name)}</b>
+                  ${e.place ? `<span class="text-xs" style="color:var(--ink-muted);">· ${esc(e.place)}</span>` : ''}
+                  <div class="text-xs" style="color:var(--ink-muted);">${esc(e.desc || '')}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+          <h2 class="ink-title text-lg mt-6 mb-3">下轨 · 名士生卒年段（${dtp.length} 人）</h2>
+          <div class="relative" style="min-width:900px; height:${40 + dtp.length * 26}px;">
+            ${years.filter((_, i) => i % 2 === 0 || i === 0).slice(0, 0).map(() => '')}
+            ${dtp.map((p, i) => `
+              <div class="flex items-center gap-2" style="height:26px;">
+                <span class="w-20 shrink-0 text-xs">${esc(p.name)}${p.courtesy ? `<span style="color:var(--ink-muted);"> 字${esc(p.courtesy)}</span>` : ''}</span>
+                <div class="relative flex-1" style="height:12px;">
+                  <div class="absolute top-0" style="left:${pos(p.birth)}%; width:${Math.max(2, pos(p.death || p.birth) - pos(p.birth))}%; height:12px; background:var(--celadon); border-radius:6px; opacity:.75;"
+                    title="${esc(p.name)} ${p.birth}—${p.death || '?'}"></div>
+                </div>
+                <span class="w-24 shrink-0 text-xs" style="color:var(--ink-muted);">${p.birth}—${p.death || '?'}</span>
+              </div>`).join('')}
+            <div class="flex items-center gap-2 mt-2" style="height:18px;">
+              <span class="w-20 shrink-0"></span>
+              <div class="flex-1 flex justify-between text-xs" style="color:var(--ink-muted);">
+                <span>${y0}</span><span>${Math.round((y0 + y1) / 2)}</span><span>${y1}</span>
+              </div>
+              <span class="w-24 shrink-0"></span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    draw();
+  }
+
   function appInit(page) {
     const root = document.getElementById('main-content');
     if (!root) return;
@@ -1403,10 +1692,11 @@ const SHISHUO_APP = (() => {
     else if (page === 'graph') renderGraph(root);
     else if (page === 'ontology') renderOntology(root);
     else if (page === 'research') renderResearch(root);
-    else if (page === 'topics') renderTopics(root);
+    else if (page === 'topics') { renderTopics(root); renderEntryCriticalCard(root); }
+  else if (page === 'figures') renderFigures(root);
   }
 
-  return { appInit };
+  return { appInit, renderEntryCriticalCard };
 })();
 
 // ============================================================

@@ -7,9 +7,9 @@ const SHISHUO_ONTOLOGY = {
     prefix: "ss",
     title: "《世说新语》深度本体论",
     enTitle: "A New Account of Tales of the World Ontology",
-    version: "1.0.0",
-    dateModified: "2026-12-05",
-    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。"
+    version: "2.0.0",
+    dateModified: "2026-12-06",
+    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。"
   },
 
   axes: [
@@ -40,6 +40,13 @@ const SHISHUO_ONTOLOGY = {
       name: "时代风物轴",
       en: "Era & Milieu Axis",
       desc: "回答“何时、何地、何雅集、何名物”：东汉末至东晋南渡的政局嬗变 → 洛阳/建康/会稽/荆州地理空间 → 兰亭、竹林、新亭等雅集 → 麈尾、五石散、古琴、书法等魏晋名物。"
+    },
+    {
+      id: "A5",
+      iri: "ss:Axis_A5",
+      name: "阐释考辨轴",
+      en: "Interpretation & Criticism Axis",
+      desc: "回答“历代如何解读、此则虚实如何”：以单则（Entry）为锚点，自下而上分四层堆叠——L1 通行文本（刘宋原本、余嘉锡校订）、L2 刘孝标注（旁征汉魏六朝佚书）、L3 余嘉锡《世说新语笺疏》（笺、疏、校记分栏）、L4 现代学者解读（刘勃《世说俗谈》）。四层以 hasLayer 关联、以 belowLayer 表达叠压次序，供学术研究逐层比对。"
     }
   ],
 
@@ -81,7 +88,15 @@ const SHISHUO_ONTOLOGY = {
     { id: "Gathering", label: "雅集/历史事件", axis: "A4", layer: "L5", estCount: 45, desc: "兰亭修禊、竹林之游、新亭之会、淝水之战、衣冠南渡、王敦之乱等关键事件与雅集。" },
     { id: "Place", label: "地理空间", axis: "A4", layer: "L5", estCount: 80, desc: "洛阳、建康、会稽、山阴、荆州、武昌、金谷园、乌衣巷、新亭等历史地标。" },
     { id: "Artifact", label: "魏晋名物/器用", axis: "A4", layer: "L5", estCount: 35, desc: "麈尾、五石散（寒食散）、广陵散/古琴、屐（谢公屐）、清酒、屏风、书法名帖等物质文化符号。" },
-    { id: "OfficialHistory", label: "正史典籍", axis: "A4", layer: "L6", estCount: 8, desc: "《三国志》《晋书》《后汉书》《宋书》《资治通鉴》等互证正史。" }
+    { id: "OfficialHistory", label: "正史典籍", axis: "A4", layer: "L6", estCount: 8, desc: "《三国志》《晋书》《后汉书》《宋书》《资治通鉴》等互证正史。" },
+
+    // A5 阐释考辨轴（v2.0 新增：单则四层考辨模型）
+    { id: "TextLayer", label: "L1 通行文本层", axis: "A5", layer: "L4", estCount: 1130, desc: "考辨堆叠的最底层：《世说新语》通行本正文（繁体/简体/白话三态），为历代注家的共同底本。" },
+    { id: "AnnotationLayer", label: "L2 刘孝标注层", axis: "A5", layer: "L4", estCount: 1000, desc: "考辨堆叠第二层：刘孝标注文及其所引汉魏六朝典籍，承担补义与辨伪。" },
+    { id: "JianshuLayer", label: "L3 余嘉锡笺疏层", axis: "A5", layer: "L4", estCount: 280, desc: "考辨堆叠第三层：余嘉锡《世说新语笺疏》的笺、疏与校分、小字按语，按条目索引与 L2 层叠。" },
+    { id: "ModernLayer", label: "L4 现代学者解读层", axis: "A5", layer: "L6", estCount: 266, desc: "考辨堆叠顶层：现代学者（如刘勃《世说俗谈》）对条目史事、人物与风气的整篇解读，覆盖约 266 则。" },
+    { id: "PersonInstance", label: "人物志实例", axis: "A3", layer: "L5", estCount: 368, desc: "由正文与刘注回搜考订的人物实例：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。" },
+    { id: "TimelineTrack", label: "双轨时间轴", axis: "A4", layer: "L6", estCount: 64, desc: "人物志时间轴的两种轨道：上轨魏晋历史大事（31 件，166—420 年），下轨核心名士生卒年段（33 人）。" }
   ],
 
   objectProperties: [
@@ -99,7 +114,13 @@ const SHISHUO_ONTOLOGY = {
     { id: "embodiesEthos", label: "体现精神/玄理", domain: "Entry", range: "EthosConcept", desc: "条目所折射的魏晋精神或玄学命题。" },
     { id: "spawnsIdiom", label: "衍生典故成语", domain: "Entry", range: "Idiom", desc: "由该条目凝练流传的成语典故。" },
     { id: "usesArtifact", label: "涉及名物器用", domain: "Entry", range: "Artifact", desc: "条目中出现的魏晋标志性器物（如麈尾、五石散）。" },
-    { id: "corroboratedBy", label: "正史互证", domain: "Entry", range: "OfficialHistory", desc: "与《晋书》《三国志》等正史的对应与考辨关系。" }
+    { id: "corroboratedBy", label: "正史互证", domain: "Entry", range: "OfficialHistory", desc: "与《晋书》《三国志》等正史的对应与考辨关系。" },
+    { id: "hasLayer", label: "拥有考辨层", domain: "Entry", range: "TextLayer", desc: "v2.0：单则条目挂载其四层考辨堆叠（文本→刘注→笺疏→现代解读）。" },
+    { id: "belowLayer", label: "叠压于下层", domain: "TextLayer", range: "TextLayer", desc: "v2.0：考辨层之间的叠压次序，L1 在下、L4 在上。" },
+    { id: "annotatedByScholar", label: "笺疏家批注", domain: "JianshuLayer", range: "Commentator", desc: "v2.0：笺疏层由哪位现代笺疏家（余嘉锡）所作。" },
+    { id: "interpretedBy", label: "现代解读", domain: "ModernLayer", range: "Commentator", desc: "v2.0：现代学者解读层由哪位现代学者（刘勃）所作。" },
+    { id: "coOccursWith", label: "同则共现", domain: "PersonInstance", range: "PersonInstance", desc: "v2.0：两人物在同一则条目中共现，带共现次数权重，构成人物关系图谱的边。" },
+    { id: "appearedInEntry", label: "出场于条目", domain: "PersonInstance", range: "Entry", desc: "v2.0：人物实例在条目正文、刘注或白话导读中出现，可回溯首见门类与则号。" }
   ],
 
   datatypeProperties: [
@@ -110,6 +131,13 @@ const SHISHUO_ONTOLOGY = {
     { id: "entryText", label: "正文原文", domain: "Entry", range: "xsd:string" },
     { id: "annotationText", label: "刘注原文", domain: "Annotation", range: "xsd:string" },
     { id: "reliabilityLevel", label: "史实可信度", domain: "HistoricalVerdict", range: "xsd:string" },
-    { id: "editionYear", label: "刊刻/成书年份", domain: "Edition", range: "xsd:integer" }
+    { id: "editionYear", label: "刊刻/成书年份", domain: "Edition", range: "xsd:integer" },
+    { id: "entryCount", label: "出场条目数", domain: "PersonInstance", range: "xsd:integer", desc: "v2.0：人物在全书条目中出现的则数。" },
+    { id: "firstRef", label: "首见条目", domain: "PersonInstance", range: "xsd:string", desc: "v2.0：人物首次登场的门类与则号（如「德行_1」）。" },
+    { id: "chapterDistribution", label: "门类分布", domain: "PersonInstance", range: "xsd:string", desc: "v2.0：人物涉及的门类列表（德行/言语/文学等，36 门为域）。" },
+    { id: "coOccurrenceWeight", label: "共现权重", domain: "TextLayer", range: "xsd:integer", desc: "v2.0：同则共现关系边的权重。" },
+    { id: "layerOrder", label: "层序", domain: "TextLayer", range: "xsd:integer", desc: "v2.0：考辨堆叠的层序，1=文本、2=刘注、3=笺疏、4=现代解读。" },
+    { id: "birthYear", label: "生年", domain: "Person", range: "xsd:integer", desc: "v2.0：人物生年（公元），供时间轴下轨绘制年段。" },
+    { id: "deathYear", label: "卒年", domain: "Person", range: "xsd:integer", desc: "v2.0：人物卒年（公元），存疑者以约数标示。" }
   ]
 };

@@ -7,24 +7,25 @@
 @prefix schema: <http://schema.org/> .
 
 ################################################################
-# 《世说新语》深度本体论 · Schema v1.0.0 (TBox + ABox)
+# 《世说新语》深度本体论 · Schema v2.0.0 (TBox + ABox)
 # 4 轴 × 7 层 正交本体 + 真实公版语料实例
 # 本文件由 tools/gen_ttl.js 自动生成
-# 生成日期：2026-12-05
+# 生成日期：2026-12-06
 ################################################################
 
 <https://example.org/shishuo>
     a owl:Ontology ;
-    schema:dateModified "2026-12-05" ;
-    owl:versionInfo "1.0.0" ;
+    schema:dateModified "2026-12-06" ;
+    owl:versionInfo "2.0.0" ;
     rdfs:label "《世说新语》深度本体论"@zh , "A New Account of Tales of the World Ontology"@en ;
-    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。"@zh .
+    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。"@zh .
 
 # === 〇、四轴（Axes） ===
 ss:Axis_A1 a owl:Class, skos:Concept ; rdfs:label "版本注疏轴"@zh ; rdfs:comment "回答“哪一卷、哪一版、谁作注”：刘义庆原著 → 刘孝标注（引魏晋佚书 400 余种）→ 宋元明清刊本（宋淳熙本、明袁褧嘉趣堂本、王世懋批点本）→ 现代校笺本（余嘉锡《笺疏》、徐震堮《校笺》）。"@zh ; ss:axisId "A1" ; ss:axisEn "Edition & Commentary Axis" .
 ss:Axis_A2 a owl:Class, skos:Concept ; rdfs:label "门类玄理轴"@zh ; rdfs:comment "回答“归何门、谈何理、如何品评”：36 门分类体系（德行至仇隙）→ 魏晋玄学命题（名教与自然、言意之辨、才性四本）→ 人物品藻目题 → 典故成语与叙事修辞。"@zh ; ss:axisId "A2" ; ss:axisEn "Category & Metaphysics Axis" .
 ss:Axis_A3 a owl:Class, skos:Concept ; rdfs:label "士族人物轴"@zh ; rdfs:comment "回答“谁、属何门阀、与谁交游”：汉末清流 → 正始名士 → 竹林七贤 → 中朝名士 → 过江名士（琅邪王氏、陈郡谢氏、颍川庾氏、谯国桓氏等）→ 闺秀与方外高僧。"@zh ; ss:axisId "A3" ; ss:axisEn "Clan & Figure Axis" .
 ss:Axis_A4 a owl:Class, skos:Concept ; rdfs:label "时代风物轴"@zh ; rdfs:comment "回答“何时、何地、何雅集、何名物”：东汉末至东晋南渡的政局嬗变 → 洛阳/建康/会稽/荆州地理空间 → 兰亭、竹林、新亭等雅集 → 麈尾、五石散、古琴、书法等魏晋名物。"@zh ; ss:axisId "A4" ; ss:axisEn "Era & Milieu Axis" .
+ss:Axis_A5 a owl:Class, skos:Concept ; rdfs:label "阐释考辨轴"@zh ; rdfs:comment "回答“历代如何解读、此则虚实如何”：以单则（Entry）为锚点，自下而上分四层堆叠——L1 通行文本（刘宋原本、余嘉锡校订）、L2 刘孝标注（旁征汉魏六朝佚书）、L3 余嘉锡《世说新语笺疏》（笺、疏、校记分栏）、L4 现代学者解读（刘勃《世说俗谈》）。四层以 hasLayer 关联、以 belowLayer 表达叠压次序，供学术研究逐层比对。"@zh ; ss:axisId "A5" ; ss:axisEn "Interpretation & Criticism Axis" .
 
 # === 一、七层（Layers） ===
 ss:Layer_L0 a owl:Class, skos:Concept ; rdfs:label "元模型层"@zh ; rdfs:comment "本体的轴、层、粒度与约束规则自身的定义。"@zh ; ss:layerId "L0" ; ss:layerOrder "0"^^xsd:integer .
@@ -35,7 +36,7 @@ ss:Layer_L4 a owl:Class, skos:Concept ; rdfs:label "文献注疏层"@zh ; rdfs:c
 ss:Layer_L5 a owl:Class, skos:Concept ; rdfs:label "叙事风物层"@zh ; rdfs:comment "人物、雅集事件、地理空间、名物器用、典故成语——回答“谁、何时、何地、言行何如”。"@zh ; ss:layerId "L5" ; ss:layerOrder "5"^^xsd:integer .
 ss:Layer_L6 a owl:Class, skos:Concept ; rdfs:label "史传外延层"@zh ; rdfs:comment "《晋书》《三国志》《后汉书》正史互证、世说体后世仿作与现当代学术研究。"@zh ; ss:layerId "L6" ; ss:layerOrder "6"^^xsd:integer .
 
-# === 二、核心类（Classes，21） ===
+# === 二、核心类（Classes，27） ===
 ss:Edition a owl:Class ; rdfs:label "版本/刊本"@zh ; rdfs:comment "独立刊刻或校笺的《世说新语》文献实体（如宋淳熙本、明嘉趣堂本、余嘉锡笺疏本）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Volume a owl:Class ; rdfs:label "卷次（上/中/下）"@zh ; rdfs:comment "《世说新语》三卷形制：上卷（德行—文学）、中卷（方正—豪爽）、下卷（容止—仇隙）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Chapter a owl:Class ; rdfs:label "门类（三十六门）"@zh ; rdfs:comment "按德行、言语、政事、文学等三十六目分门别类的核心编纂单元。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
@@ -57,8 +58,14 @@ ss:Gathering a owl:Class ; rdfs:label "雅集/历史事件"@zh ; rdfs:comment "�
 ss:Place a owl:Class ; rdfs:label "地理空间"@zh ; rdfs:comment "洛阳、建康、会稽、山阴、荆州、武昌、金谷园、乌衣巷、新亭等历史地标。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L5 .
 ss:Artifact a owl:Class ; rdfs:label "魏晋名物/器用"@zh ; rdfs:comment "麈尾、五石散（寒食散）、广陵散/古琴、屐（谢公屐）、清酒、屏风、书法名帖等物质文化符号。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L5 .
 ss:OfficialHistory a owl:Class ; rdfs:label "正史典籍"@zh ; rdfs:comment "《三国志》《晋书》《后汉书》《宋书》《资治通鉴》等互证正史。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L6 .
+ss:TextLayer a owl:Class ; rdfs:label "L1 通行文本层"@zh ; rdfs:comment "考辨堆叠的最底层：《世说新语》通行本正文（繁体/简体/白话三态），为历代注家的共同底本。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L4 .
+ss:AnnotationLayer a owl:Class ; rdfs:label "L2 刘孝标注层"@zh ; rdfs:comment "考辨堆叠第二层：刘孝标注文及其所引汉魏六朝典籍，承担补义与辨伪。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L4 .
+ss:JianshuLayer a owl:Class ; rdfs:label "L3 余嘉锡笺疏层"@zh ; rdfs:comment "考辨堆叠第三层：余嘉锡《世说新语笺疏》的笺、疏与校分、小字按语，按条目索引与 L2 层叠。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L4 .
+ss:ModernLayer a owl:Class ; rdfs:label "L4 现代学者解读层"@zh ; rdfs:comment "考辨堆叠顶层：现代学者（如刘勃《世说俗谈》）对条目史事、人物与风气的整篇解读，覆盖约 266 则。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L6 .
+ss:PersonInstance a owl:Class ; rdfs:label "人物志实例"@zh ; rdfs:comment "由正文与刘注回搜考订的人物实例：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L5 .
+ss:TimelineTrack a owl:Class ; rdfs:label "双轨时间轴"@zh ; rdfs:comment "人物志时间轴的两种轨道：上轨魏晋历史大事（31 件，166—420 年），下轨核心名士生卒年段（33 人）。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L6 .
 
-# === 三、对象属性（Object Properties，15） ===
+# === 三、对象属性（Object Properties，21） ===
 ss:belongsToChapter a owl:ObjectProperty ; rdfs:label "隶属门类"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Chapter .
 ss:belongsToVolume a owl:ObjectProperty ; rdfs:label "隶属卷次"@zh ; rdfs:domain ss:Chapter ; rdfs:range ss:Volume .
 ss:hasAnnotation a owl:ObjectProperty ; rdfs:label "附刘孝标注"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Annotation .
@@ -74,8 +81,14 @@ ss:embodiesEthos a owl:ObjectProperty ; rdfs:label "体现精神/玄理"@zh ; rd
 ss:spawnsIdiom a owl:ObjectProperty ; rdfs:label "衍生典故成语"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Idiom .
 ss:usesArtifact a owl:ObjectProperty ; rdfs:label "涉及名物器用"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Artifact .
 ss:corroboratedBy a owl:ObjectProperty ; rdfs:label "正史互证"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:OfficialHistory .
+ss:hasLayer a owl:ObjectProperty ; rdfs:label "拥有考辨层"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:TextLayer .
+ss:belowLayer a owl:ObjectProperty ; rdfs:label "叠压于下层"@zh ; rdfs:domain ss:TextLayer ; rdfs:range ss:TextLayer .
+ss:annotatedByScholar a owl:ObjectProperty ; rdfs:label "笺疏家批注"@zh ; rdfs:domain ss:JianshuLayer ; rdfs:range ss:Commentator .
+ss:interpretedBy a owl:ObjectProperty ; rdfs:label "现代解读"@zh ; rdfs:domain ss:ModernLayer ; rdfs:range ss:Commentator .
+ss:coOccursWith a owl:ObjectProperty ; rdfs:label "同则共现"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range ss:PersonInstance .
+ss:appearedInEntry a owl:ObjectProperty ; rdfs:label "出场于条目"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range ss:Entry .
 
-# === 四、数据属性（Datatype Properties，8） ===
+# === 四、数据属性（Datatype Properties，15） ===
 ss:courtesyName a owl:DatatypeProperty ; rdfs:label "字"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:sobriquet a owl:DatatypeProperty ; rdfs:label "小字/号"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:lifespan a owl:DatatypeProperty ; rdfs:label "生卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
@@ -84,6 +97,13 @@ ss:entryText a owl:DatatypeProperty ; rdfs:label "正文原文"@zh ; rdfs:domain
 ss:annotationText a owl:DatatypeProperty ; rdfs:label "刘注原文"@zh ; rdfs:domain ss:Annotation ; rdfs:range xsd:string .
 ss:reliabilityLevel a owl:DatatypeProperty ; rdfs:label "史实可信度"@zh ; rdfs:domain ss:HistoricalVerdict ; rdfs:range xsd:string .
 ss:editionYear a owl:DatatypeProperty ; rdfs:label "刊刻/成书年份"@zh ; rdfs:domain ss:Edition ; rdfs:range xsd:integer .
+ss:entryCount a owl:DatatypeProperty ; rdfs:label "出场条目数"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range xsd:integer .
+ss:firstRef a owl:DatatypeProperty ; rdfs:label "首见条目"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range xsd:string .
+ss:chapterDistribution a owl:DatatypeProperty ; rdfs:label "门类分布"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range xsd:string .
+ss:coOccurrenceWeight a owl:DatatypeProperty ; rdfs:label "共现权重"@zh ; rdfs:domain ss:TextLayer ; rdfs:range xsd:integer .
+ss:layerOrder a owl:DatatypeProperty ; rdfs:label "层序"@zh ; rdfs:domain ss:TextLayer ; rdfs:range xsd:integer .
+ss:birthYear a owl:DatatypeProperty ; rdfs:label "生年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:integer .
+ss:deathYear a owl:DatatypeProperty ; rdfs:label "卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:integer .
 
 ################################################################
 # 五、本体实例（ABox Individuals）
@@ -1113,7 +1133,7 @@ ss:Place_ext_53 a ss:Place, owl:NamedIndividual ;
     rdfs:label "富春江"@zh ;
     rdfs:comment "《世说新语》故事本体论自动抽取地点。"@zh .
 
-# 5.9 故事条目本体（1130 则 Entry 实例）
+# 5.9 故事条目本体（1128 则 Entry 实例）
 # 每条：entryText + belongsToChapter + involvesPerson + locatedIn + spawnsIdiom + embodiesEthos
 ss:Entry_德行_1 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·德行》第1则"@zh ;
@@ -3972,7 +3992,7 @@ ss:Entry_方正_46 a ss:Entry, owl:NamedIndividual ;
     ss:belongsToChapter ss:Chapter_05 ;
     ss:involvesPerson ss:Person_ext_73 ;
     ss:involvesPerson ss:Person_ext_11 ;
-    ss:entryText "王中郎年少时，江虨为仆射领选，欲拟之为尚书郎。有语王者。王曰：“自过江来，尚书郎正用第二人，何得拟我？”江闻而止。"@zh .
+    ss:entryText "王中郎年少时，江虨为仆射领选，欲拟之为尚书郎。有语王者。王曰：“自过江来，尚书郎正用第二人，何得拟我？”江闻而止。曰：‘选曹举汝为尚书郎，幸可作诸王佐邪？’”此知郎官，寒素之品也。"@zh .
 ss:Entry_方正_47 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·方正》第47则"@zh ;
     ss:chapterName "方正"@zh ;
@@ -7450,7 +7470,7 @@ ss:Entry_容止_10 a ss:Entry, owl:NamedIndividual ;
     ss:involvesPerson ss:Person_ext_44 ;
     ss:involvesPerson ss:Person_ext_10 ;
     ss:embodiesEthos ss:Theme_AppraisalAesthetics ;
-    ss:entryText "裴令公有俊容姿，一旦有疾至困，惠帝使王夷甫往看，裴方向壁卧，闻王使至，强回视之。王出语人曰：“双目闪闪，若岩下电，精神挺动，体中故小恶。”"@zh .
+    ss:entryText "裴令公有俊容姿，一旦有疾至困，惠帝使王夷甫往看，裴方向壁卧，闻王使至，强回视之。王出语人曰：“双目闪闪，若岩下电，精神挺动，名士传曰：“楷病困，诏遣黄门郎王夷甫省之，楷回眸属夷甫云：‘竟未相识。’夷甫还，亦叹其神俊。”"@zh .
 ss:Entry_容止_11 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·容止》第11则"@zh ;
     ss:chapterName "容止"@zh ;
@@ -8405,156 +8425,142 @@ ss:Entry_术解_7 a ss:Entry, owl:NamedIndividual ;
     ss:chapterName "术解"@zh ;
     ss:entrySeq "7"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_20 ;
+    ss:involvesPerson ss:Person_p_wangdao ;
+    ss:involvesPerson ss:Person_ext_46 ;
+    ss:embodiesEthos ss:Theme_ClanPolitics ;
     ss:embodiesEthos ss:Theme_MilieuArtifacts ;
-    ss:entryText "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。景纯曰：“将当为陆。”今沙涨，去墓数十里皆为桑田。其诗曰：“北阜烈烈，巨海混混；垒垒三坟，唯母与昆。”"@zh .
+    ss:entryText "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。景纯曰：“将当为陆。”今沙涨，去墓数十里皆为桑田。其诗曰：“北阜烈烈，巨海混混；垒垒三坟，唯母与昆。”8王丞相令郭璞试作一卦，卦成，郭意色甚恶，云：“公有震厄！”王问：“有可消伏理不？”郭曰：“命驾西出数里，得一柏树，截断如公长，置床上常寝处，灾可消矣。”王从其语。数日中，果震柏粉碎，子弟皆称庆。大将军云：“君乃复委罪于树木。”"@zh .
 ss:Entry_术解_8 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·术解》第8则"@zh ;
     ss:chapterName "术解"@zh ;
     ss:entrySeq "8"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_20 ;
-    ss:involvesPerson ss:Person_p_wangdao ;
-    ss:involvesPerson ss:Person_ext_46 ;
-    ss:entryText "王丞相令郭璞试作一卦，卦成，郭意色甚恶，云：“公有震厄！”王问：“有可消伏理不？”郭曰：“命驾西出数里，得一柏树，截断如公长，置床上常寝处，灾可消矣。”王从其语。数日中，果震柏粉碎，子弟皆称庆。大将军云：“君乃复委罪于树木。”"@zh .
+    ss:involvesPerson ss:Person_p_huanwen ;
+    ss:locatedIn ss:Place_ext_44 ;
+    ss:entryText "桓公有主簿善别酒，有酒辄令先尝。好者谓“青州从事”，恶者谓“平原督邮”。青州有齐郡，平原有鬲县。“从事”言“到脐”，“督邮”言在“鬲上住”。"@zh .
 ss:Entry_术解_9 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·术解》第9则"@zh ;
     ss:chapterName "术解"@zh ;
     ss:entrySeq "9"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_20 ;
-    ss:involvesPerson ss:Person_p_huanwen ;
-    ss:locatedIn ss:Place_ext_44 ;
-    ss:entryText "桓公有主簿善别酒，有酒辄令先尝。好者谓“青州从事”，恶者谓“平原督邮”。青州有齐郡，平原有鬲县。“从事”言“到脐”，“督邮”言在“鬲上住”。"@zh .
+    ss:involvesPerson ss:Person_ext_13 ;
+    ss:involvesPerson ss:Person_ext_14 ;
+    ss:entryText "郗愔信道甚精勤，常患腹内恶，诸医不可疗。闻于法开有名，往迎之。既来，便脉云：“君侯所患，正是精进太过所致耳。”合一剂汤与之。一服，即大下，去数段许纸如拳大；剖看，乃先所服符也。"@zh .
 ss:Entry_术解_10 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·术解》第10则"@zh ;
     ss:chapterName "术解"@zh ;
     ss:entrySeq "10"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_20 ;
-    ss:involvesPerson ss:Person_ext_13 ;
-    ss:involvesPerson ss:Person_ext_14 ;
-    ss:entryText "郗愔信道甚精勤，常患腹内恶，诸医不可疗。闻于法开有名，往迎之。既来，便脉云：“君侯所患，正是精进太过所致耳。”合一剂汤与之。一服，即大下，去数段许纸如拳大；剖看，乃先所服符也。"@zh .
-ss:Entry_术解_11 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·术解》第11则"@zh ;
-    ss:chapterName "术解"@zh ;
-    ss:entrySeq "11"^^xsd:integer ;
-    ss:belongsToChapter ss:Chapter_20 ;
     ss:involvesPerson ss:Person_ext_77 ;
     ss:entryText "殷中军妙解经脉，中年都废。有常所给使，忽叩头流血。浩问其故？云：“有死事，终不可说。”诘问良久，乃云：“小人母年垂百岁，抱疾来久，若蒙官一脉，便有活理。讫就屠戮无恨。”浩感其至性，遂令舁来，为诊脉处方。始服一剂汤，便愈。于是悉焚经方。"@zh .
-ss:Entry_巧艺_1 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第1则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_1 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第1则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "1"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_37 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "弹棋始自魏宫内，用妆奁戏。文帝于此戏特妙，用手巾角拂之，无不中。有客自云能，帝使为之。客箸葛巾角，低头拂棋，妙踰于帝。"@zh .
-ss:Entry_巧艺_2 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第2则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_2 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第2则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "2"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_41 ;
     ss:entryText "陵云台楼观精巧，先称平众木轻重，然后造构，乃无锱铢相负揭。台虽高峻，常随风摇动，而终无倾倒之理。魏明帝登台，惧其势危，别以大材扶持之，楼即颓坏。论者谓轻重力偏故也。"@zh .
-ss:Entry_巧艺_3 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第3则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_3 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第3则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "3"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_41 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "韦仲将能书。魏明帝起殿，欲安榜，使仲将登梯题之。既下，头鬓皓然，因敕儿孙：“勿复学书。”"@zh .
-ss:Entry_巧艺_4 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第4则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_4 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第4则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "4"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_39 ;
     ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "钟会是荀济北从舅，二人情好不协。荀有宝剑，可直百万，常在母钟夫人许。会善书，学荀手迹，作书与母取剑，仍窃去不还。荀勖知是钟而无由得也，思所以报之。后钟兄弟以千万起一宅，始成，甚精丽，未得移住。荀极善画，乃潜往画钟门堂，作太傅形象，衣冠状貌如平生。二钟入门，便大感恸，宅遂空废。"@zh .
-ss:Entry_巧艺_5 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第5则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_5 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第5则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "5"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "羊长和博学工书，能骑射，善围棋。诸羊后多知书，而射、奕余蓺莫逮。"@zh .
-ss:Entry_巧艺_6 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第6则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_6 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第6则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "6"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_119 ;
     ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "戴安道就范宣学，视范所为：范读书亦读书，范钞书亦钞书。唯独好画，范以为无用，不宜劳思于此。戴乃画南都赋图；范看毕咨嗟，甚以为有益，始重画。"@zh .
-ss:Entry_巧艺_7 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第7则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_7 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第7则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "7"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_xiean ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "谢太傅云：“顾长康画，有苍生来所无。”"@zh .
-ss:Entry_巧艺_8 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第8则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_8 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第8则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "8"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_ext_119 ;
     ss:involvesPerson ss:Person_ext_76 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "戴安道中年画行像甚精妙。庾道季看之，语戴云：“神明太俗，由卿世情未尽。”戴云：“唯务光当免卿此语耳。”"@zh .
-ss:Entry_巧艺_9 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第9则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_9 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第9则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "9"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
     ss:involvesPerson ss:Person_ext_10 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "顾长康画裴叔则，颊上益三毛。人问其故？顾曰：“裴楷俊朗有识具，正此是其识具。”看画者寻之，定觉益三毛如有神明，殊胜未安时。"@zh .
-ss:Entry_巧艺_10 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第10则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_10 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第10则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "10"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_zhidun ;
     ss:involvesPerson ss:Person_ext_73 ;
     ss:involvesPerson ss:Person_ext_11 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "王中郎以围棋是坐隐，支公以围棋为手谈。"@zh .
-ss:Entry_巧艺_11 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第11则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_11 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第11则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "11"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
     ss:involvesPerson ss:Person_ext_26 ;
     ss:locatedIn ss:Place_pl_jingzhou ;
     ss:entryText "顾长康好写起人形。欲图殷荆州，殷曰：“我形恶，不烦耳。”顾曰：“明府正为眼尔。但明点童子，飞白拂其上，使如轻云之蔽日。”"@zh .
-ss:Entry_巧艺_12 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第12则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_12 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第12则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "12"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
     ss:involvesPerson ss:Person_ext_60 ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "顾长康画谢幼舆在岩石妙。人问其所以？顾曰：“谢云：‘一丘一壑，自谓过之。’此子宜置丘壑中。”"@zh .
-ss:Entry_巧艺_13 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第13则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_13 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第13则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "13"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "顾长康画人，或数年不点目精。人问其故？顾曰：“四体妍蚩，本无关于妙处；传神写照，正在阿堵中。”"@zh .
-ss:Entry_巧艺_14 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·巧艺》第14则"@zh ;
-    ss:chapterName "巧艺"@zh ;
+ss:Entry_巧蓺_14 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·巧蓺》第14则"@zh ;
+    ss:chapterName "巧蓺"@zh ;
     ss:entrySeq "14"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_21 ;
     ss:involvesPerson ss:Person_p_guankaizhi ;
     ss:embodiesEthos ss:Theme_XuanxueQingtan ;
-    ss:embodiesEthos ss:Theme_MilieuArtifacts ;
     ss:entryText "顾长康道画：“手挥五弦易，目送归鸿难。”"@zh .
 ss:Entry_宠礼_1 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·宠礼》第1则"@zh ;
@@ -9130,18 +9136,12 @@ ss:Entry_简傲_6 a ss:Entry, owl:NamedIndividual ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_ext_44 ;
     ss:locatedIn ss:Place_pl_jingzhou ;
-    ss:entryText "王平子出为荆州，王太尉及时贤送者倾路。时庭中有大树，上有鹊巢。平子脱衣巾，径上树取鹊子。凉衣拘阂树枝，便复脱去。得鹊子还，下弄，神色自若，傍若无人。"@zh .
+    ss:embodiesEthos ss:Theme_MingjiaoZiran ;
+    ss:entryText "王平子出为荆州，王太尉及时贤送者倾路。时庭中有大树，上有鹊巢。平子脱衣巾，径上树取鹊子。凉衣拘阂树枝，便复脱去。得鹊子还，下弄，神色自若，傍若无人。　高坐道人于丞相坐，恒偃卧其侧。见卞令，肃然改容云：“彼是礼法人。”"@zh .
 ss:Entry_简傲_7 a ss:Entry, owl:NamedIndividual ;
     rdfs:label "《世说新语·简傲》第7则"@zh ;
     ss:chapterName "简傲"@zh ;
     ss:entrySeq "7"^^xsd:integer ;
-    ss:belongsToChapter ss:Chapter_24 ;
-    ss:embodiesEthos ss:Theme_MingjiaoZiran ;
-    ss:entryText "高坐道人于丞相坐，恒偃卧其侧。见卞令，肃然改容云：“彼是礼法人。”"@zh .
-ss:Entry_简傲_8 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第8则"@zh ;
-    ss:chapterName "简傲"@zh ;
-    ss:entrySeq "8"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_huanwen ;
     ss:involvesPerson ss:Person_ext_19 ;
@@ -9151,19 +9151,19 @@ ss:Entry_简傲_8 a ss:Entry, owl:NamedIndividual ;
     ss:locatedIn ss:Place_ext_32 ;
     ss:embodiesEthos ss:Theme_MingjiaoZiran ;
     ss:entryText "桓宣武作徐州，时谢奕为晋陵。先粗经虚怀，而乃无异常。及桓还荆州，将西之间，意气甚笃，奕弗之疑。唯谢虎子妇王悟其旨。每曰：“桓荆州用意殊异，必与晋陵俱西矣！”俄而引奕为司马。奕既上，犹推布衣交。在温坐，岸帻啸咏，无异常日。宣武每曰：“我方外司马。”遂因酒，转无朝夕礼。桓舍入内，奕辄复随去。后至奕醉，温往主许避之。主曰：“君无狂司马，我何由得相见？”"@zh .
-ss:Entry_简傲_9 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第9则"@zh ;
+ss:Entry_简傲_8 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第8则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "9"^^xsd:integer ;
+    ss:entrySeq "8"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_ext_59 ;
     ss:involvesPerson ss:Person_ext_78 ;
     ss:involvesPerson ss:Person_ext_79 ;
     ss:entryText "谢万在兄前，欲起索便器。于时阮思旷在坐曰：“新出门户，笃而无礼。”"@zh .
-ss:Entry_简傲_10 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第10则"@zh ;
+ss:Entry_简傲_9 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第9则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "10"^^xsd:integer ;
+    ss:entrySeq "9"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_xiean ;
     ss:involvesPerson ss:Person_ext_73 ;
@@ -9171,18 +9171,18 @@ ss:Entry_简傲_10 a ss:Entry, owl:NamedIndividual ;
     ss:involvesPerson ss:Person_ext_59 ;
     ss:locatedIn ss:Place_ext_17 ;
     ss:entryText "谢中郎是王蓝田女婿，尝箸白纶巾，肩舆径至扬州听事见王，直言曰：“人言君侯痴，君侯信自痴。”蓝田曰：“非无此论，但晚令耳。”"@zh .
-ss:Entry_简傲_11 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第11则"@zh ;
+ss:Entry_简傲_10 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第10则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "11"^^xsd:integer ;
+    ss:entrySeq "10"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_wanghuizhi ;
     ss:involvesPerson ss:Person_ext_137 ;
     ss:entryText "王子猷作桓车骑骑兵参军，桓问曰：“卿何署？”答曰：“不知何署，时见牵马来，似是马曹。”桓又问：“官有几马？”答曰：“不问马，何由知其数？”又问：“马比死多少？”答曰：“未知生，焉知死？”"@zh .
-ss:Entry_简傲_12 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第12则"@zh ;
+ss:Entry_简傲_11 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第11则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "12"^^xsd:integer ;
+    ss:entrySeq "11"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_xiean ;
     ss:involvesPerson ss:Person_ext_59 ;
@@ -9190,18 +9190,18 @@ ss:Entry_简傲_12 a ss:Entry, owl:NamedIndividual ;
     ss:involvesPerson ss:Person_ext_79 ;
     ss:locatedIn ss:Place_ext_10 ;
     ss:entryText "谢公尝与谢万共出西，过吴郡。阿万欲相与共萃王恬许，太傅云：“恐伊不必酬汝，意不足尔！”万犹苦要，太傅坚不回，万乃独往。坐少时，王便入门内，谢殊有欣色，以为厚待已。良久，乃沐头散发而出，亦不坐，仍据胡床，在中庭晒头，神气傲迈，了无相酬对意。谢于是乃还。未至船，逆呼太傅。安曰：“阿螭不作尔！”"@zh .
-ss:Entry_简傲_13 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第13则"@zh ;
+ss:Entry_简傲_12 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第12则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "13"^^xsd:integer ;
+    ss:entrySeq "12"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_wanghuizhi ;
     ss:involvesPerson ss:Person_ext_137 ;
     ss:entryText "王子猷作桓车骑参军。桓谓王曰：“卿在府久，比当相料理。”初不答，直高视，以手版拄颊云：“西山朝来，致有爽气。”"@zh .
-ss:Entry_简傲_14 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第14则"@zh ;
+ss:Entry_简傲_13 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第13则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "14"^^xsd:integer ;
+    ss:entrySeq "13"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_xiean ;
     ss:involvesPerson ss:Person_ext_59 ;
@@ -9210,29 +9210,29 @@ ss:Entry_简傲_14 a ss:Entry, owl:NamedIndividual ;
     ss:embodiesEthos ss:Theme_MingjiaoZiran ;
     ss:embodiesEthos ss:Theme_YaliangFangzheng ;
     ss:entryText "谢万北征，常以啸咏自高，未尝抚慰众士。谢公甚器爱万，而审其必败，乃俱行。从容谓万曰：“汝为元帅，宜数唤诸将宴会，以说众心。”万从之。因召集诸将，都无所说，直以如意指四坐云：“诸君皆是劲卒。”诸将甚忿恨之。谢公欲深箸恩信，自队主将帅以下，无不身造，厚相逊谢。及万事败，军中因欲除之。复云：“当为隐士。”故幸而得免。"@zh .
-ss:Entry_简傲_15 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第15则"@zh ;
+ss:Entry_简傲_14 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第14则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "15"^^xsd:integer ;
+    ss:entrySeq "14"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_ext_67 ;
     ss:involvesPerson ss:Person_ext_13 ;
     ss:involvesPerson ss:Person_ext_25 ;
     ss:involvesPerson ss:Person_ext_15 ;
     ss:entryText "王子敬兄弟见郗公，蹑履问讯，甚修外生礼。及嘉宾死，皆箸高屐，仪容轻慢。命坐，皆云“有事，不暇坐。”既去，郗公慨然曰：“使嘉宾不死，鼠辈敢尔！”"@zh .
-ss:Entry_简傲_16 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第16则"@zh ;
+ss:Entry_简傲_15 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第15则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "16"^^xsd:integer ;
+    ss:entrySeq "15"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_p_wanghuizhi ;
     ss:locatedIn ss:Place_ext_10 ;
     ss:embodiesEthos ss:Theme_MingjiaoZiran ;
     ss:entryText "王子猷尝行过吴中，见一士大夫家，极有好竹。主已知子猷当往，乃洒埽施设，在听事坐相待。王肩舆径造竹下，讽啸良久。主已失望，犹冀还当通，遂直欲出门。主人大不堪，便令左右闭门不听出。王更以此赏主人，乃留坐，尽欢而去。"@zh .
-ss:Entry_简傲_17 a ss:Entry, owl:NamedIndividual ;
-    rdfs:label "《世说新语·简傲》第17则"@zh ;
+ss:Entry_简傲_16 a ss:Entry, owl:NamedIndividual ;
+    rdfs:label "《世说新语·简傲》第16则"@zh ;
     ss:chapterName "简傲"@zh ;
-    ss:entrySeq "17"^^xsd:integer ;
+    ss:entrySeq "16"^^xsd:integer ;
     ss:belongsToChapter ss:Chapter_24 ;
     ss:involvesPerson ss:Person_ext_25 ;
     ss:locatedIn ss:Place_ext_05 ;
