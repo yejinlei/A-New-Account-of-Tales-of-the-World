@@ -26,3 +26,6 @@ jobs:
 
       - name: 校验 正文 繁体 ↔ 简体 对齐
         run: node tools/validate_trad_simp.js
+
+      - name: 校验 字词注解词典 ↔ 正文一致（无死词条）
+        run: node tools/validate_lexicon.js

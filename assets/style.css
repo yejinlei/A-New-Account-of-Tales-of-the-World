@@ -356,9 +356,34 @@ html, body {
 .layer-liubh{background:#eef5f6;border-color:#cfe3e6;} .layer-liubh .layer-h{color:#1f4e5f;}
 .layer-wang{background:#f6f0e4;border-color:#e6dcc4;} .layer-wang .layer-h{color:#6e5a44;}
 .layer-yu{background:#faf1ee;border-color:#e8d3cc;} .layer-yu .layer-h{color:#7a4a3a;}
+.layer-modern{background:#eef2f7;border-color:#cfdbea;} .layer-modern .layer-h{color:#2f4b6e;}
+.modern-ref{font-size:12px;font-weight:700;color:#2f4b6e;margin:2px 0 6px;}
+.modern-row{display:flex;gap:8px;font-size:12px;line-height:1.9;color:#33465e;}
+.modern-k{flex:0 0 60px;color:#7b8aa0;}
+.modern-v{color:#2f4b6e;font-weight:600;}
+.modern-gist{font-size:12.5px;line-height:1.9;color:#33465e;margin-top:4px;padding:6px 9px;background:#fff;border-left:3px solid #9fb6d4;border-radius:3px;}
+.modern-tip{font-size:11px;color:#8a97a8;margin-top:6px;}
 .grm-par-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;}
 .grm-par{font-size:12px;color:#333;background:#fff;border:1px solid #dbe6e8;border-radius:4px;padding:2px 7px;line-height:1.8;}
 .grm-par b{color:#20505c;font-size:13px;}
 .grm-cnt{font-size:10px;color:#8a9aa0;margin:0 2px;}
 .grm-fn{color:#5a4632;margin-left:4px;}
 .grm-bh{color:#8b261d;margin-left:4px;}
+
+/* ===== 字词注解（传统注疏式：原文数字上标 + 逐条清单）===== */
+.anno-text { line-height: 2.05; }
+.anno-n {
+  font-size: 0.62em; color: var(--seal-red, #b24a3f); font-weight: 700;
+  vertical-align: super; margin-left: 1px; cursor: default; font-family: Georgia, serif;
+}
+.anno-n.has-card { cursor: pointer; border-bottom: 1px dotted var(--seal-red, #b24a3f); }
+.anno-n.has-card:hover { color: #fff; background: var(--seal-red, #b24a3f); border-radius: 3px; }
+.anno-box { margin-top: 10px; padding: 10px 12px; background: #fffdf8; border: 1px dashed #e0d6c2; border-radius: 6px; }
+.anno-box-h { font-size: 12px; font-weight: 700; color: #6e5a44; margin-bottom: 6px; letter-spacing: .06em; }
+.anno-list { margin: 0; padding-left: 1.9em; font-size: 13px; line-height: 1.9; color: #4a4038; }
+.anno-list li { margin-bottom: 2px; }
+.anno-term { color: var(--seal-red, #b24a3f); font-family: "KaiTi","STKaiti","楷体",serif; font-size: 14.5px; }
+.anno-py { color: #8a6d3b; }
+.anno-tag { display: inline-block; margin: 0 4px; padding: 0 5px; font-size: 11px; line-height: 16px; color: #fff; background: #7fa88a; border-radius: 3px; vertical-align: 1px; }
+.anno-ref { color: #3d7a8a; }
+.anno-ext { color: #7a6a58; }

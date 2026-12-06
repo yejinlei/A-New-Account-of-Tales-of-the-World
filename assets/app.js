@@ -149,7 +149,7 @@ const SHISHUO_APP = (() => {
     const DEFAULT_LAYERS = {
       simp: true, trad: false, baihua: false, parallel: false,
       gloss: false, grammar: false,
-      liu: false, liuBaihua: false, wang: false, yu: false,
+      liu: false, liuBaihua: false, wang: false, yu: false, modern: false,
     };
     const BODY_MODES = ['simp', 'trad', 'baihua', 'parallel'];
     // 正文四种模式互斥（单选），始终保持恰好一个为开；默认简体
@@ -177,32 +177,43 @@ const SHISHUO_APP = (() => {
       return key ? SHISHUO_GLOSS[key] : null;
     }
 
-    function renderGlossTokens(tokens, opts = {}) {
-      const { form = 'simp' } = opts;
-      return tokens.map(t => {
-        const isPunct = t.pos === 'x' || t.pos === 'eng';
+    // ===== 字词注解：传统注疏式（原文数字上标 + 正文下方逐条释义）=====
+    function lookupLex(w) {
+      return (typeof SHISHUO_LEXICON !== 'undefined' && SHISHUO_LEXICON[w]) ? SHISHUO_LEXICON[w] : null;
+    }
+    // tokens -> { html: 带数字上标的原文, notes: [{n,w,py,pos,def,tag,ext,ref}] }
+    function annotateTokens(tokens, form) {
+      form = form || 'simp';
+      const notes = [];
+      let n = 0;
+      const html = tokens.map(t => {
         const raw = t.w || '';
+        const isPunct = t.pos === 'x' || t.pos === 'eng' || /^[\s\p{P}]+$/u.test(raw);
         let display = raw;
-        if (form === 'trad') display = window.SHISHUO_TO_TRAD ? SHISHUO_TO_TRAD(raw) : raw;
+        if (form === 'trad' && window.SHISHUO_TO_TRAD) display = SHISHUO_TO_TRAD(raw);
         if (isPunct) return esc(display);
-        const parts = [];
-        let tip = `${esc(display)} ｜ ${esc(t.zh)} (${esc(t.en)})`;
-        if (t.func) { tip += `\n功能：${esc(t.func)}`; parts.push(`<span class="gloss-func-badge">${esc(t.func.split('·')[0])}</span>`); }
-        if (t.def)  { tip += `\n释义：${esc(t.def)}`; }
-        if (t.ref)  { tip += `\n指代：${esc(t.ref)}`; }
-
-        const w = raw;
-        const hasNote = (typeof SHISHUO_NOTE_WORDS !== 'undefined' && SHISHUO_NOTE_WORDS.has(w));
-        const hasCard = (typeof SHISHUO_NOTE_ENTRIES !== 'undefined' && SHISHUO_NOTE_ENTRIES.has(w));
-        let iconHtml = '';
-        if (hasCard) {
-          iconHtml = `<button class="note-icon" data-note="${esc(w)}" title="点击查看完整讲解">ⓘ</button>`;
-        } else if (hasNote) {
-          iconHtml = `<span class="note-icon-dim" title="文言虚词·悬停看功能义项">ⓘ</span>`;
-        }
-
-        return `<span class="gloss-tok gloss-${esc(t.pos)}${hasCard?' has-gloss':''}" title="${tip}">${esc(display)}${parts.join('')}${iconHtml}<span class="gloss-tag">${esc(t.en)}</span></span>`;
+        const L = lookupLex(raw);
+        if (!L) return esc(display);
+        n += 1;
+        const hasCard = (typeof SHISHUO_NOTE_ENTRIES !== 'undefined' && SHISHUO_NOTE_ENTRIES.has(raw));
+        const sup = hasCard
+          ? '<sup class="anno-n has-card" data-note="' + esc(raw) + '" title="点击查看「' + esc(raw) + '」完整讲解">' + n + '</sup>'
+          : '<sup class="anno-n">' + n + '</sup>';
+        notes.push({ n: n, w: display, py: L.py, pos: L.pos, def: L.def, tag: L.tag, ext: L.ext, ref: L.ref });
+        return '<span class="anno-w">' + esc(display) + sup + '</span>';
       }).join('');
+      return { html: html, notes: notes };
+    }
+    function renderAnnoList(notes) {
+      if (!notes || !notes.length) return '';
+      const items = notes.map(x => {
+        const meta = x.py ? '（<span class="anno-py">' + esc(x.py) + '</span>' + (x.pos ? '·' + esc(x.pos) : '') + '）' : '';
+        const tag = x.tag ? '<span class="anno-tag">' + esc(x.tag) + '</span>' : '';
+        const ref = x.ref ? '<span class="anno-ref">指' + esc(x.ref) + '</span>' : '';
+        const ext = x.ext ? '<span class="anno-ext">' + esc(x.ext) + '</span>' : '';
+        return '<li><b class="anno-term">' + esc(x.w) + '</b>' + meta + tag + ref + esc(x.def || '') + ext + '</li>';
+      }).join('');
+      return '<div class="anno-box"><div class="anno-box-h">字词注解</div><ol class="anno-list">' + items + '</ol></div>';
     }
 
     function renderBaihuaHint(tokens) {
@@ -261,72 +272,96 @@ const SHISHUO_APP = (() => {
       </div>`;
     }
 
+    // ===== 现代学者研究层（刘勃《世说俗谈》篇目观点索引）=====
+    function renderModernBlock(chTitle, seq) {
+      const M = window.SHISHUO_MODERN;
+      const head = `<div class="layer-h">现代学者研究 · 刘勃《世说俗谈》</div>`;
+      if (!M) {
+        return `<div class="layer-block layer-modern">${head}<div class="layer-empty">现代学者研究数据未加载。</div></div>`;
+      }
+      const hit = M.byEntry && M.byEntry[`${chTitle}_${seq}`];
+      const essay = hit ? M.essays.find(e => e.id === hit.eid) : null;
+      if (essay) {
+        return `<div class="layer-block layer-modern">${head}
+          <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title)}》</div>
+          <div class="modern-row"><span class="modern-k">中心人物</span><span class="modern-v">${esc(essay.figure)}</span></div>
+          <div class="modern-row"><span class="modern-k">所属单元</span><span class="modern-v">${esc(essay.part)}</span></div>
+          <div class="modern-gist">${esc(essay.gist)}</div>
+          <div class="modern-tip">本则见于该篇讨论；概括为本站据其论点撰述，非原书引录，供研究参考。</div>
+          <a class="layer-link" href="research.html#modern">→ 打开「现代学者研究」总览 ↗</a>
+        </div>`;
+      }
+      return `<div class="layer-block layer-modern">${head}
+        <div class="layer-empty">本则暂未见于此书的逐条讨论。该书为现代学者的《世说》散论，共 35 篇（序＋34 篇人物论），约对应 ${M.meta.coveredEntries} 则条目，未覆盖全书。全部篇目与所引现代学者见「学术研究」页。</div>
+        <a class="layer-link" href="research.html#modern">→ 打开「现代学者研究」总览 ↗</a>
+      </div>`;
+    }
+
     // ===== 正文区（按开关叠加）=====
     function bodyBlocks(chTitle, item) {
+      const glossData = layers.gloss ? lookupGloss(chTitle, item.seq) : null;
+      const hasGlossData = !!(glossData && glossData.tokens && glossData.tokens.length);
+
       if (layers.parallel) {
-        const g = lookupGloss(chTitle, item.seq);
-        const hasGlossAnnot = layers.gloss && g && g.tokens && g.tokens.length;
-        let simpCol;
-        if (hasGlossAnnot) {
-          simpCol = `<div class="p-3 rounded text-sm leading-7 gloss-body" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
-            <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文（文言批注）</div>${renderGlossTokens(g.tokens, { form: 'simp' })}
-          </div>`;
+        let left, annoHtml = '';
+        if (hasGlossData) {
+          const r = annotateTokens(glossData.tokens, 'simp');
+          left = '<div class="anno-text">' + r.html + '</div>';
+          annoHtml = renderAnnoList(r.notes);
         } else {
-          simpCol = `<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
-            <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
-          </div>`;
+          left = '<div class="anno-text">' + esc(item.simp) + '</div>';
         }
-        const baihuaCol = `<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">
-          <div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话${hasGlossAnnot?' · 虚词译义提示':''}</div>
-          ${item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>'}
-          ${(hasGlossAnnot && g) ? renderBaihuaHint(g.tokens) : ''}
-          ${(hasGlossAnnot && g.patterns && g.patterns.length) ? `<div class="mt-2 text-xs text-gray-500 border-t pt-2">📌 句式：${g.patterns.map(p=>`<b style="color:var(--seal-red);">${esc(p.type)}</b>`).join(' · ')}</div>` : ''}
-        </div>`;
-        return `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
-            ${simpCol}${baihuaCol}
-          </div>
-        `;
+        const simpCol = '<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">' +
+          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文' + (hasGlossData ? '（字词注解）' : '') + '</div>' + left + annoHtml + '</div>';
+        const baihuaCol = '<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">' +
+          '<div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话</div>' +
+          (item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>') + '</div>';
+        return '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">' + simpCol + baihuaCol + '</div>';
       }
 
       const blocks = [];
       if (layers.simp) {
-        blocks.push(`<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">
-          <div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>${esc(item.simp)}
-        </div>`);
+        let content, annoHtml = '';
+        if (hasGlossData) {
+          const r = annotateTokens(glossData.tokens, 'simp');
+          content = '<div class="anno-text">' + r.html + '</div>';
+          annoHtml = renderAnnoList(r.notes);
+        } else {
+          content = '<div class="anno-text">' + esc(item.simp) + '</div>';
+        }
+        blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">' +
+          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>' + content + annoHtml + '</div>');
       }
       if (layers.trad) {
-        blocks.push(`<div class="p-3 rounded text-sm leading-7" style="background:#f5f1e6; border-left:3px solid var(--border-wood);">
-          <div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>${esc(item.trad)}
-        </div>`);
+        let content, annoHtml = '';
+        if (hasGlossData) {
+          const r = annotateTokens(glossData.tokens, 'trad');
+          content = '<div class="anno-text">' + r.html + '</div>';
+          annoHtml = renderAnnoList(r.notes);
+        } else {
+          content = '<div class="anno-text">' + (item.trad ? esc(item.trad) : (window.SHISHUO_TO_TRAD ? esc(SHISHUO_TO_TRAD(item.simp)) : esc(item.simp))) + '</div>';
+        }
+        blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#f5f1e6; border-left:3px solid var(--border-wood);">' +
+          '<div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>' + content + annoHtml + '</div>');
       }
       if (layers.baihua) {
-        blocks.push(`<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">
-          <div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话译文</div>${item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>'}
-        </div>`);
+        blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">' +
+          '<div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话译文</div>' +
+          (item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>') + '</div>');
       }
       if (!blocks.length) {
-        blocks.push(`<div class="text-xs text-gray-500 py-2">请至少在「正文」组开启「简体 / 繁体 / 白话 / 简白对照」中的一项。</div>`);
+        blocks.push('<div class="text-xs text-gray-500 py-2">请至少在「正文」组开启「简体 / 繁体 / 白话 / 简白对照」中的一项。</div>');
       }
-      return `<div class="space-y-3 my-2">${blocks.join('')}</div>`;
+      return '<div class="space-y-3 my-2">' + blocks.join('') + '</div>';
     }
 
     function renderItemCard(chTitle, item) {
       let bodyHtml = bodyBlocks(chTitle, item);
 
-      // 注解层
-      if (!layers.parallel && layers.gloss) {
-        const g = lookupGloss(chTitle, item.seq);
-        if (g && g.tokens && g.tokens.length) {
-          bodyHtml += `
-            <div class="layer-block layer-gloss">
-              <div class="layer-h">字词注解（逐词词性 · 功能义 · 白话）</div>
-              <div class="gloss-body">${renderGlossTokens(g.tokens)}</div>
-              ${renderPatterns(g.patterns)}
-            </div>`;
-        } else {
-          bodyHtml += `<div class="layer-block layer-gloss"><div class="layer-h">字词注解</div><div class="layer-empty">本则字词注记暂缺。</div></div>`;
-        }
+      // 字词注解已并入正文（原文数字上标 + 下方逐条清单）；
+      // 仅当正文为「白话」（无原文）时给出提示。
+      if (layers.gloss && layers.baihua && !layers.simp && !layers.trad && !layers.parallel) {
+        bodyHtml += `<div class="layer-block layer-gloss"><div class="layer-h">字词注解</div><div class="layer-empty">字词注解依附原文呈现，当前正文为「白话」；切换到「简体 / 繁体 / 简白对照」即可查看原文数字上标与逐条释义。</div></div>`;
       }
       if (layers.grammar) {
         bodyHtml += renderGrammarBlock(chTitle, item.seq);
@@ -342,6 +377,7 @@ const SHISHUO_APP = (() => {
         : `<div class="layer-block layer-liubh"><div class="layer-h">刘孝标注 · 白话版</div><div class="layer-empty">本则刘注白话导读暂未补全。</div></div>`) : '';
       const wangHtml = layers.wang ? renderWangBlock(chTitle, item.seq) : '';
       const yuHtml = layers.yu ? renderYuBlock(chTitle, item.seq) : '';
+      const modernHtml = layers.modern ? renderModernBlock(chTitle, item.seq) : '';
       const appHtml = (layers.appreciation && item.appreciation) ? `<div class="text-xs leading-6 mt-2 text-gray-600"><strong>【赏析与史实考辨】</strong>${esc(item.appreciation)} ${item.verdictNote ? `（${esc(item.verdictNote)}）` : ''}</div>` : '';
 
       return `
@@ -358,6 +394,7 @@ const SHISHUO_APP = (() => {
           ${annoBhHtml}
           ${wangHtml}
           ${yuHtml}
+          ${modernHtml}
           ${appHtml}
         </article>
       `;
@@ -920,6 +957,52 @@ const SHISHUO_APP = (() => {
           </tbody>
         </table>
       </section>
+
+      ${(typeof window !== 'undefined' && window.SHISHUO_MODERN) ? (() => {
+        const M = window.SHISHUO_MODERN;
+        return `
+      <section class="ancient-box mb-6" id="modern">
+        <h2 class="ink-title text-xl">五、现代学者研究 · 刘勃《世说俗谈》篇目观点索引</h2>
+        <p class="text-sm text-gray-600 mb-3">
+          来源：<strong>${esc(M.meta.source)}</strong>。该书为现代学者对《世说新语》的散论，共 <strong>${M.essays.length}</strong> 篇（序＋34 篇人物论），分属五个单元；
+          本站已据其论点建立与《世说》<strong>${M.meta.coveredEntries}</strong> 则条目的对应，阅读器中可逐则开关「现代学者研究」层查看。
+          <em class="text-gray-500">（以下概括为本站撰述，非原书引录。）</em>
+        </p>
+        <div class="space-y-4">
+          ${M.parts.map(pt => `
+            <div>
+              <div class="text-sm font-bold mb-2" style="color:var(--celadon);">单元：${esc(pt.name)}</div>
+              <div class="card-grid">
+                ${pt.essays.map(id => { const e = M.essays.find(x => x.id === id); if (!e) return '';
+                  return `<div class="card">
+                    <span class="badge badge-celadon">${e.id === 0 ? '序' : '第 ' + e.id + ' 篇'}</span>
+                    <h3 class="mt-2">${esc(e.title)}</h3>
+                    <div class="text-xs font-semibold mb-2" style="color:var(--seal-red);">中心人物：${esc(e.figure)}</div>
+                    <p>${esc(e.gist)}</p>
+                    <div class="text-xs text-gray-600 mt-2">对应条目：${e.count} 则${e.chambers.length ? '（' + e.chambers.map(esc).join('、') + '）' : ''}</div>
+                  </div>`; }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="ancient-box mb-6">
+        <h2 class="ink-title text-xl">六、本书所引现代学者与著作</h2>
+        <div class="card-grid">
+          ${M.scholars.map(sc => `
+            <div class="card">
+              <h3>${esc(sc.name)}</h3>
+              <div class="text-xs font-semibold mb-2" style="color:var(--seal-red);">${esc(sc.works)}</div>
+              <p>${esc(sc.note)}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="text-xs text-gray-600 mt-3 leading-6">
+          <strong>主要参考文献：</strong>${M.bibliography.map(esc).join('　')}
+        </div>
+      </section>`;
+      })() : ''}
     `;
 
     if (cs && window.echarts && document.getElementById('cited-books-chart')) {
@@ -1130,7 +1213,7 @@ const SHISHUO_APP = (() => {
 document.addEventListener('click', (e) => {
   const modal = document.getElementById('gloss-modal');
   if (!modal) return;
-  if (e.target.classList && e.target.classList.contains('note-icon')) {
+  if (e.target.classList && (e.target.classList.contains('note-icon') || e.target.classList.contains('anno-n'))) {
     e.stopPropagation();
     const key = e.target.dataset.note;
     const entry = (typeof SHISHUO_GLOSS_ENTRIES !== 'undefined' && SHISHUO_GLOSS_ENTRIES[key]) || null;
