@@ -239,7 +239,7 @@ const SHISHUO_APP = (() => {
       const mainText = (main ? main.text : nt.sense.text).replace(/；/g, '');
       const others = parts.filter(p => p.no !== nt.sense.no && p.text);
       let html = esc(head) + '<span class="anno-sense"><b>本篇用' + SENSE_MARKS[idx] + '</b>：' + esc(mainText) + '</span>';
-      if (others.length) html += '；<span class="anno-other">另：' + others.map(p => esc(SENSE_MARKS[p.no - 1] + p.text)).join('') + '</span>';
+      if (others.length) html += '；<span class="anno-other">另：' + others.map(p => esc(SENSE_MARKS[p.no - 1] + p.text)).join('；') + '</span>';
       return html;
     }
     function renderAnnoBox(notes) {
