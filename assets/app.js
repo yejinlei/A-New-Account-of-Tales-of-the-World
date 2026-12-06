@@ -234,6 +234,7 @@ const SHISHUO_APP = (() => {
         else if (cur) cur.text += ch;
       }
       if (cur) parts.push(cur);
+      for (const p of parts) p.text = p.text.replace(/^[；;]+|[；;]+$/g, '').trim();
       const idx = nt.sense.no - 1;
       const main = parts.find(p => p.no === nt.sense.no);
       const mainText = (main ? main.text : nt.sense.text).replace(/；/g, '');
