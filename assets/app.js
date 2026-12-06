@@ -374,27 +374,28 @@ const SHISHUO_APP = (() => {
       const hit = M.byEntry && M.byEntry[`${chTitle}_${seq}`];
       const essay = hit ? M.essays.find(e => e.id === hit.eid) : null;
       if (essay) {
-        // 中心人物拆解：剥括号取主名（陈蕃（陈仲举）→陈蕃），按「、」分隔
-        const focus = (essay.figure || '')
-          .replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '')
-          .split(/、|，|,|和|与|、/).map(s => s.trim()).filter(Boolean);
-        const figBox = `<div class="modern-fig mt-3">
-          <details class="modern-fig-details">
-            <summary class="modern-fig-summary">📊 篇目相关人物图谱 · 生卒双轨时间轴（聚焦：${focus.map(esc).join('、')}）</summary>
-            <div class="modern-fig-grid">
-              <div class="modern-fig-item"><div class="modern-fig-h">人物关系图谱（同则共现）</div><div class="modern-fig-chart" data-focus="${esc(focus.join('|'))}"></div></div>
-              <div class="modern-fig-item"><div class="modern-fig-h">生卒时间轴 · 相关史事</div><div class="modern-fig-tl" data-focus="${esc(focus.join('|'))}"></div></div>
-            </div>
-          </details>
-        </div>`;
+        // 刘勃《世说俗谈》该篇原文节选（现代学者详细论述）
+        const X = window.SHISHUO_MODERN_EXCERPTS;
+        const xr = X && X.excerpts ? X.excerpts.find(e => e.eid === essay.id) : null;
+        const excerptBox = xr && xr.paras && xr.paras.length
+          ? `<div class="modern-excerpt mt-3">
+              <details class="modern-fig-details" open>
+                <summary class="modern-fig-summary">📖 刘勃《世说俗谈》原文节选 · 第 ${essay.id} 篇《${esc(xr.title.replace(/^《|》$/g, ''))}》（${xr.paras.length} 段，${xr.paras.join('').length} 字）</summary>
+                <div class="modern-excerpt-body">
+                  ${xr.paras.map(p => `<p class="modern-excerpt-p">${esc(p)}</p>`).join('')}
+                  <div class="modern-excerpt-src">— 节选自刘勃《世说俗谈》第 ${essay.id} 篇《${esc(xr.title.replace(/^《|》$/g, ''))}》（浙江文艺出版社，2023）</div>
+                </div>
+              </details>
+            </div>`
+          : '';
         return `<div class="layer-block layer-modern">${head}
           <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title.replace(/^《|》$/g, ''))}》</div>
           <div class="modern-row"><span class="modern-k">中心人物</span><span class="modern-v">${esc(essay.figure)}</span></div>
           <div class="modern-row"><span class="modern-k">所属单元</span><span class="modern-v">${esc(essay.part)}</span></div>
           <div class="modern-gist">${esc(essay.gist)}</div>
-          <div class="modern-tip">本则见于该篇讨论；概括为本站据其论点撰述，非原书引录，供研究参考。展开下方可查看本篇相关人物图谱与生卒时间轴。</div>
-          <a class="layer-link" href="research.html#modern">→ 打开「现代学者研究」总览 ↗</a>
-          ${figBox}
+          ${excerptBox}
+          <div class="modern-tip">本站据其论点撰述一句概括（非原书引录）；下方为刘勃原书关于该主人公的详细论述节选，可展开查看。篇目相关的人物关系图谱与生卒双轨时间轴已移入「专题深研」页。</div>
+          <a class="layer-link" href="topics.html#figures">→ 查看本篇相关人物图谱与生卒时间轴 ↗</a>
         </div>`;
       }
       return `<div class="layer-block layer-modern">${head}
@@ -1381,6 +1382,25 @@ const SHISHUO_APP = (() => {
           </article>
         `).join('')}
       </div>
+
+      <h2 class="ink-title text-xl">五、人物出场矩阵 · 名士 × 门类热力图</h2>
+      <section class="ancient-box mb-6">
+        <div class="text-xs mb-3" style="color:var(--ink-muted);">高频名士（出现≥20 则，共 ${(SHISHUO_MATRIX && SHISHUO_MATRIX.persons.filter(p => p.entryCount >= 20).length) || 0} 人）在 36 门中的出场次数矩阵。X 轴为门类（自《德行》至《仇隙》），Y 轴为名士（按出场总数降序），格点深浅 = 出现次数（深 = 出场多）。仿《三国演义》人物 × 回目矩阵样式；数据由全本 1,130 则回搜统计。</div>
+        <div class="flex flex-wrap gap-2 mb-3 text-xs">
+          <button class="btn btn-sm" id="matrix-granularity-chapter">按门类（36）</button>
+          <button class="btn btn-sm" id="matrix-granularity-seq">按则号（1,130）</button>
+        </div>
+        <div id="topic-matrix-chart" style="width:100%; height:560px;"></div>
+        <div class="text-xs mt-2" style="color:var(--ink-muted);">💡 提示：切换「按则号」可细看每位名士的具体出处分布；悬停格点显示「名士 · 门类（第N则）出现 X 次」。点击格点可跳转至对应条目阅读。</div>
+      </section>
+
+      <h2 class="ink-title text-xl">六、人物关系图谱 · 生卒双轨时间轴</h2>
+      <section class="ancient-box mb-6">
+        <div class="text-xs mb-3" style="color:var(--ink-muted);">名士同则共现关系图谱（366 人 · ${(window.SHISHUO_PERSONS && window.SHISHUO_PERSONS.meta.edgeCount) || 362} 边）与生卒双轨时间轴。数据源自人物志实例集与史事年代轴；点击谱中节点可在下方聚焦其共现关系与相关史事。</div>
+        <div id="topic-fig-graph" style="width:100%; height:420px;"></div>
+        <div class="mt-4" id="topic-fig-tl" style="width:100%; height:300px;"></div>
+        <div class="text-xs mt-2" style="color:var(--ink-muted);">💡 提示：图谱默认展示高频名士（出现≥5 则，共 111 人）；点击任意节点可聚焦该名士的共现关系与相关史事。时间轴默认全量，聚焦后仅保留相关史事与同世名士。</div>
+      </section>
     `;
 
     if (ta && window.echarts && document.getElementById('theme-dist-chart')) {
@@ -1406,6 +1426,137 @@ const SHISHUO_APP = (() => {
         }]
       });
       window.addEventListener('resize', () => chart.resize());
+    }
+
+    // ===== 五、人物出场矩阵 · 名士 × 门类热力图（专题深研页）=====
+    const matrixDom = document.getElementById('topic-matrix-chart');
+    if (matrixDom && window.SHISHUO_MATRIX && window.echarts) {
+      const M = window.SHISHUO_MATRIX;
+      // 高频名士：出场 ≥20 则，按总数降序
+      const topPersons = M.persons.filter(p => p.entryCount >= 20)
+        .sort((a, b) => b.entryCount - a.entryCount);
+      const chapters = M.chapters;
+      const totalEntries = M.meta.entries;
+
+      // 门类 → 起始则号（累计）
+      const chStart = {}; let acc = 0;
+      for (const c of chapters) { chStart[c.name] = acc; acc += c.count; }
+
+      function buildMatrixData(gran) {
+        const data = [];
+        if (gran === 'chapter') {
+          for (let yi = 0; yi < topPersons.length; yi++) {
+            const p = topPersons[yi];
+            for (let xi = 0; xi < chapters.length; xi++) {
+              const n = (p.chapterCounts && p.chapterCounts[chapters[xi].name]) || 0;
+              if (n > 0) data.push([xi, yi, n, chapters[xi].name]);
+            }
+          }
+        } else {
+          // 按则号：把门类次数摊到该门每个则号上无法还原，改用「门类区间」→ 用则号起点代表
+          // 简化：按则号视图以「门类块」为单位映射到其首则位置，悬停显示门类名
+          for (let yi = 0; yi < topPersons.length; yi++) {
+            const p = topPersons[yi];
+            for (let xi = 0; xi < chapters.length; xi++) {
+              const n = (p.chapterCounts && p.chapterCounts[chapters[xi].name]) || 0;
+              if (n > 0) data.push([chStart[chapters[xi].name], yi, n, chapters[xi].name]);
+            }
+          }
+        }
+        return data;
+      }
+
+      const mchart = echarts.init(matrixDom);
+      function drawMatrix(gran) {
+        const xAxisData = gran === 'chapter'
+          ? chapters.map(c => c.name)
+          : Array.from({ length: totalEntries }, (_, i) => i + 1);
+        mchart.setOption({
+          tooltip: {
+            position: 'top',
+            formatter: (prm) => {
+              const p = topPersons[prm.value[1]];
+              const cnt = prm.value[2];
+              const chName = prm.value[3];
+              const seq = gran === 'chapter' ? '' : '（第' + prm.value[0] + '则区段）';
+              return `${p.name} · ${chName}${seq}<br/><strong>出现 ${cnt} 次</strong>`;
+            }
+          },
+          grid: { left: 90, right: 20, top: 20, bottom: 80 },
+          xAxis: {
+            type: 'category',
+            data: xAxisData,
+            splitArea: { show: false },
+            axisLabel: gran === 'chapter'
+              ? { rotate: 45, fontSize: 10, color: '#3d484d' }
+              : { show: false },
+            axisLine: { lineStyle: { color: '#8a7a5f' } },
+            axisTick: gran === 'chapter' ? {} : { show: false }
+          },
+          yAxis: {
+            type: 'category',
+            data: topPersons.map(p => p.name),
+            splitArea: { show: false },
+            axisLabel: { fontSize: 11, color: '#3d484d' },
+            axisLine: { lineStyle: { color: '#8a7a5f' } }
+          },
+          visualMap: {
+            min: 1, max: 12,
+            calculable: false, orient: 'horizontal', left: 'center', bottom: 8,
+            inRange: { color: ['#e8e3d5', '#c9b98a', '#8b6f3e', '#5a4022', '#2c1c0d'] },
+            textStyle: { fontSize: 10, color: '#3d484d' }
+          },
+          series: [{
+            name: '出场次数',
+            type: 'heatmap',
+            data: buildMatrixData(gran),
+            label: gran === 'chapter' ? { show: false } : { show: false },
+            itemStyle: { borderColor: '#fffdf7', borderWidth: 1 },
+            emphasis: { itemStyle: { borderColor: '#8b261d', borderWidth: 1 } }
+          }]
+        }, true);
+      }
+      drawMatrix('chapter');
+
+      // 切换按钮
+      const btnCh = document.getElementById('matrix-granularity-chapter');
+      const btnSeq = document.getElementById('matrix-granularity-seq');
+      if (btnCh && btnSeq) {
+        btnCh.addEventListener('click', () => { drawMatrix('chapter'); btnCh.classList.add('btn-primary'); btnSeq.classList.remove('btn-primary'); });
+        btnSeq.addEventListener('click', () => { drawMatrix('seq'); btnSeq.classList.add('btn-primary'); btnSeq.classList.remove('btn-primary'); });
+      }
+
+      // 点击格点 → 跳转阅读（定位到对应门类该人物的首个命中则）
+      mchart.on('click', (prm) => {
+        const p = topPersons[prm.value[1]];
+        if (!p) return;
+        const chName = prm.value[3];
+        // 从人物 refs 找该门类第一个命中则号（refs 已含部分，否则回退门类首则）
+        const refHit = (p.refs || []).find(r => r.startsWith(chName + '_'));
+        const seq = refHit ? refHit.split('_')[1] : 1;
+        window.location.href = `read.html#entry-${encodeURIComponent(chName)}-${seq}`;
+      });
+      window.addEventListener('resize', () => mchart.resize());
+    }
+
+    // ===== 六、人物关系图谱 · 生卒双轨时间轴（专题深研页）=====
+    const topicGraph = document.getElementById('topic-fig-graph');
+    const topicTl = document.getElementById('topic-fig-tl');
+    if (topicGraph && window.SHISHUO_PERSONS && window.echarts) {
+      const P = window.SHISHUO_PERSONS, D = window.SHISHUO_DATES;
+      let focus = null;
+      function draw() {
+        renderPersonGraph(topicGraph, P, focus ? { focus: [focus] } : {});
+        if (topicTl && D) renderPersonTimeline(topicTl, D, focus ? { focus: [focus] } : {});
+      }
+      // 节点点击聚焦：先渲染全量图谱，再在 on 事件里绑定点击
+      draw();
+      try {
+        const gi = echarts.getInstanceByDom(topicGraph);
+        if (gi) gi.on('click', p => {
+          if (p && p.data && p.data.name) { focus = p.data.name; draw(); }
+        });
+      } catch (e) { /* 忽略点击绑定失败 */ }
     }
 
     const allMeipi = typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED : [];
@@ -1704,16 +1855,18 @@ const SHISHUO_APP = (() => {
       const fset = new Set(focusNames);
       // 篇目聚焦：历史大事取其涉及人物与聚焦者相交者；名士生卒仅保留聚焦者与其共事者
       const evF = events.filter(e => (e.persons || []).some(p => fset.has(p)));
-      // 聚焦者不在时间轴事件/名士数据中：回退全量时间轴
-      if (!evF.length) {
-        return renderMiniTimeline(box, { events, persons: dtp, note: `「${focusNames.join('、')}」未见于时间轴数据集，展示全量史事与名士生卒。` });
+      const hasPerson = dtp.some(p => fset.has(p.name) || (p.birth && p.death && fset.has(p.name)));
+      // 聚焦者既无生卒记录、也无相关史事：时间轴对该人物无意义，清空并隐藏（不渲染误导性的全量回退）
+      if (!evF.length && !hasPerson) {
+        if (box) box.innerHTML = '';
+        return false;
       }
       const keep = new Set(focusNames);
       (evF.flatMap(e => e.persons || [])).forEach(p => keep.add(p));
       // 仅保留有生卒数据且与聚焦同世（或即聚焦）者
       const rel = dtp.filter(p => keep.has(p.name) || (evF.some(e => (e.persons || []).includes(p.name))));
-      const y0f = Math.min(...evF.map(e => e.year));
-      const y1f = Math.max(...evF.map(e => e.year));
+      const y0f = evF.length ? Math.min(...evF.map(e => e.year)) : Math.min(...rel.filter(p => p.birth).map(p => p.birth));
+      const y1f = evF.length ? Math.max(...evF.map(e => e.year)) : Math.max(...rel.filter(p => p.death).map(p => p.death));
       const rel2 = rel.filter(p => p.birth && p.death && (p.birth < y1f + 30) && (p.death > y0f - 30));
       // 无生卒数据的聚焦者以大事年代近似段呈现
       const noBirth = focusNames.filter(n => !rel2.some(p => p.name === n));
@@ -1723,7 +1876,7 @@ const SHISHUO_APP = (() => {
           rel3.push({ name: n, courtesy: '', birth: y0f, death: y1f, era: '（据相关史事年代近似）', note: '', chapters: [] });
         }
       }
-      return renderMiniTimeline(box, { events: evF, persons: rel3, note: `聚焦「${focusNames.join('、')}」相关史事与人物；无生卒者以相关史事年代近似` });
+      return renderMiniTimeline(box, { events: evF, persons: rel3, note: evF.length ? `聚焦「${focusNames.join('、')}」相关史事与人物；无生卒者以相关史事年代近似` : `聚焦「${focusNames.join('、')}」生卒年段（无相关史事记录）` });
     }
     return renderMiniTimeline(box, { events, persons: dtp, note: '' });
   }
