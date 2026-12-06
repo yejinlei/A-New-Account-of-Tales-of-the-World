@@ -283,7 +283,7 @@ const SHISHUO_APP = (() => {
       const essay = hit ? M.essays.find(e => e.id === hit.eid) : null;
       if (essay) {
         return `<div class="layer-block layer-modern">${head}
-          <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title)}》</div>
+          <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title.replace(/^《|》$/g, ''))}》</div>
           <div class="modern-row"><span class="modern-k">中心人物</span><span class="modern-v">${esc(essay.figure)}</span></div>
           <div class="modern-row"><span class="modern-k">所属单元</span><span class="modern-v">${esc(essay.part)}</span></div>
           <div class="modern-gist">${esc(essay.gist)}</div>
@@ -412,6 +412,7 @@ const SHISHUO_APP = (() => {
           ${group('正文（单选）', [['simp', '简体'], ['trad', '繁体'], ['baihua', '白话'], ['parallel', '简白对照']])}
           ${group('注解', [['gloss', '字词注解'], ['grammar', '文言语法']])}
           ${group('注释', [['liu', '刘孝标注'], ['liuBaihua', '刘注白话'], ['wang', '王世懋眉批'], ['yu', '余嘉锡笺疏']])}
+          ${group('研究', [['modern', '现代学者研究']])}
           ${group('其他', [['appreciation', '赏析考辨']])}
         </div>`;
     }
@@ -926,7 +927,7 @@ const SHISHUO_APP = (() => {
       ` : ''}
 
       <section class="mb-6">
-        <h2 class="ink-title text-xl">三、历代注家、评点家与现代名家</h2>
+        <h2 class="ink-title text-xl">四、历代注家、评点家与现代名家</h2>
         <div class="card-grid">
           ${SHISHUO_TOPICS.scholars.map(sc => `
             <div class="card">
@@ -941,7 +942,7 @@ const SHISHUO_APP = (() => {
       </section>
 
       <section class="ancient-box overflow-x-auto">
-        <h2 class="ink-title text-xl">四、《世说新语》与正史虚实对照考辨</h2>
+        <h2 class="ink-title text-xl">五、《世说新语》与正史虚实对照考辨</h2>
         <table class="data-table">
           <thead><tr><th>条目</th><th>判词</th><th>《世说》叙事</th><th>正史互证与考辨</th><th>依据文献</th></tr></thead>
           <tbody>
@@ -962,7 +963,7 @@ const SHISHUO_APP = (() => {
         const M = window.SHISHUO_MODERN;
         return `
       <section class="ancient-box mb-6" id="modern">
-        <h2 class="ink-title text-xl">五、现代学者研究 · 刘勃《世说俗谈》篇目观点索引</h2>
+        <h2 class="ink-title text-xl">六、现代学者研究 · 刘勃《世说俗谈》篇目观点索引</h2>
         <p class="text-sm text-gray-600 mb-3">
           来源：<strong>${esc(M.meta.source)}</strong>。该书为现代学者对《世说新语》的散论，共 <strong>${M.essays.length}</strong> 篇（序＋34 篇人物论），分属五个单元；
           本站已据其论点建立与《世说》<strong>${M.meta.coveredEntries}</strong> 则条目的对应，阅读器中可逐则开关「现代学者研究」层查看。
@@ -988,7 +989,7 @@ const SHISHUO_APP = (() => {
       </section>
 
       <section class="ancient-box mb-6">
-        <h2 class="ink-title text-xl">六、本书所引现代学者与著作</h2>
+        <h2 class="ink-title text-xl">七、本书所引现代学者与著作</h2>
         <div class="card-grid">
           ${M.scholars.map(sc => `
             <div class="card">
