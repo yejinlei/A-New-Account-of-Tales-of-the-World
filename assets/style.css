@@ -457,3 +457,20 @@ html, body {
 .grm-py { color: #8a6d3b; margin-right: 4px; }
 .grm-pos { color: #2f6f86; margin-right: 4px; }
 .grm-fn { color: #4a4038; }
+
+/* ========== 全书检索：轻量结果行（避免一次性渲染百张完整卡片造成卡顿） ========== */
+.search-row-list { display: flex; flex-direction: column; gap: 8px; }
+.search-row {
+  border: 1px solid var(--border-wood);
+  border-left: 3px solid var(--celadon);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: var(--card-bg);
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.search-row:hover { box-shadow: 0 2px 10px rgba(0,0,0,.07); border-left-color: var(--seal-red); }
+.search-row-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.search-row-cite { font-size: 13px; font-weight: 700; color: var(--celadon); }
+.search-row-snip { font-size: 14px; line-height: 1.7; color: var(--ink-dark, #2b2b2b); }
+.search-hl { background: #ffe9a8; color: #8a2b06; border-radius: 2px; padding: 0 2px; font-weight: 700; }
+.search-go { white-space: nowrap; }

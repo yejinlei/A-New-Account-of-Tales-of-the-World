@@ -505,18 +505,48 @@ const SHISHUO_APP = (() => {
 
       const body = document.getElementById('read-body');
       if (activeTab === 'reader') {
-        const renderList = () => {
-        if (query) {
-          const hits = [];
-          chapters.forEach(ch => {
-            ch.items.forEach(it => {
-              if ((it.simp + it.trad + it.anno + it.baihua).includes(query)) hits.push({ chTitle: ch.title, item: it });
+        // 关键词高亮（转义后再包 <mark>，避免 XSS 与样式问题）
+        function hlSnippet(text, q) {
+          const s = (text || '').replace(/\s+/g, '');
+          if (!s) return '';
+          const i = s.indexOf(q);
+          let seg;
+          if (i >= 0) { const st = Math.max(0, i - 16); seg = (st > 0 ? '…' : '') + s.slice(st, i + q.length + 22) + (i + q.length + 22 < s.length ? '…' : ''); }
+          else seg = s.slice(0, 40) + (s.length > 40 ? '…' : '');
+          const safe = esc(seg);
+          if (i >= 0) { const qq = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); try { return safe.replace(new RegExp(qq, 'g'), '<mark class="search-hl">$&</mark>'); } catch (e) { return safe; } }
+          return safe;
+        }
+        // 轻量搜索结果行：只显示门·则 + 命中片段 + 跳转按钮，不渲染完整分层卡（大幅提速）
+        function renderSearchRow(hit, ci, ii) {
+          const src = hit.item.simp || hit.item.baihua || '';
+          return '<div class="search-row">' +
+            '<div class="search-row-head"><span class="search-row-cite">《' + esc(hit.chTitle) + '》第 ' + (ii + 1) + ' 则</span>' +
+            '<button class="btn search-go" data-goto="' + ci + '_' + ii + '" style="padding:2px 10px;font-size:12px;">查看全文 →</button></div>' +
+            '<div class="search-row-snip">' + hlSnippet(src, query) + '</div>' +
+          '</div>';
+        }
+        // 全书匹配：预拼接检索域（每则只拼一次，循环外不重复相加），命中返回 {ci,ii,chTitle,item}
+        function searchHits(q) {
+          if (!q) return [];
+          const out = [];
+          chapters.forEach((ch, ci) => {
+            ch.items.forEach((it, ii) => {
+              const hay = (it.simp || '') + '\u0001' + (it.trad || '') + '\u0001' + (it.anno || '') + '\u0001' + (it.baihua || '');
+              if (hay.indexOf(q) >= 0) out.push({ ci, ii, chTitle: ch.title, item: it });
             });
           });
+          return out;
+        }
+
+        const renderList = () => {
+        if (query) {
+          const hits = searchHits(query);
+          const shown = hits.slice(0, 80);
           return `
             <div class="ancient-box">
-              <div class="text-sm text-gray-600 mb-3">全书检索“<strong>${esc(query)}</strong>”：共命中 <strong>${hits.length}</strong> 则（展示前 100 则）</div>
-              <div class="space-y-4">${hits.slice(0, 100).map(h => renderItemCard(h.chTitle, h.item)).join('') || '<div class="text-gray-500">未找到匹配条目。</div>'}</div>
+              <div class="text-sm text-gray-600 mb-2">全书检索“<strong>${esc(query)}</strong>”：共命中 <strong>${hits.length}</strong> 则${hits.length > 80 ? '，先显示前 80 则，可加长关键词缩小范围' : ''}。点击「查看全文」进入该则。</div>
+              <div class="search-row-list">${shown.map(h => renderSearchRow(h, h.ci, h.ii)).join('') || '<div class="text-gray-500">未找到匹配条目。</div>'}</div>
             </div>
           `;
         } else if (chapters[chIdx]) {
@@ -597,13 +627,25 @@ const SHISHUO_APP = (() => {
           const applyQuery = () => {
             query = inp.value.trim();
             const box = document.getElementById('unified-results');
-            if (box) { box.innerHTML = renderList(); bindNav(box); }
+            if (!box) return;
+            if (!query) { chIdx = (Number.isFinite(chIdx) ? chIdx : 0); box.innerHTML = renderList(); bindNav(box); return; }
+            box.innerHTML = renderList(); bindNav(box); bindSearchGo(box);
           };
-          const scheduleSearch = () => { clearTimeout(timer); timer = setTimeout(applyQuery, 180); };
-          inp.addEventListener('compositionstart', () => { composing = true; });
+          // 中文输入法组词期间不检索；停顿 280ms 后才触发，避免每敲一个拼音字母就搜索
+          const scheduleSearch = () => { if (composing) return; clearTimeout(timer); timer = setTimeout(applyQuery, 280); };
+          inp.addEventListener('compositionstart', () => { composing = true; clearTimeout(timer); });
           inp.addEventListener('compositionend', () => { composing = false; scheduleSearch(); });
-          inp.addEventListener('input', () => { if (composing) return; scheduleSearch(); });
+          inp.addEventListener('input', scheduleSearch);
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(timer); if (!composing) applyQuery(); } });
         }
+        // 搜索结果「查看全文」：跳到该则并恢复完整阅读卡
+        const bindSearchGo = (scope) => { scope.querySelectorAll('[data-goto]').forEach(b => { b.onclick = () => {
+          const [ci, ii] = (b.dataset.goto || '').split('_').map(Number);
+          if (!Number.isFinite(ci) || !Number.isFinite(ii)) return;
+          query = ''; chIdx = ci; itemIdx = ii; draw();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }; }); };
+        bindSearchGo(body);
       } else if (activeTab === 'chapters') {
         body.innerHTML = `
           <div class="ancient-box overflow-x-auto">
