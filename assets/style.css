@@ -474,3 +474,5 @@ html, body {
 .search-row-snip { font-size: 14px; line-height: 1.7; color: var(--ink-dark, #2b2b2b); }
 .search-hl { background: #ffe9a8; color: #8a2b06; border-radius: 2px; padding: 0 2px; font-weight: 700; }
 .search-go { white-space: nowrap; }
+/* 虚词速查：本篇义高亮 */
+.grm-fn .grm-cur { color: var(--seal-red); font-weight: 700; }

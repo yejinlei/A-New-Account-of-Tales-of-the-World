@@ -271,6 +271,21 @@ const SHISHUO_APP = (() => {
     function getGrammar(chTitle, seq) {
       return (window.SHISHUO_GRAMMAR || {})[`${chTitle}_${seq}`] || null;
     }
+    // 虚词功能条：多义虚词标出「本篇」所用义项（判定不可靠者只列义项）
+    function grmParticle(x) {
+      let fn;
+      if (x.senses && x.sense && x.sense.nos && x.sense.nos.length) {
+        const cur = x.sense.nos;
+        fn = x.senses.map(s => {
+          const body = SENSE_MARKS[s.no - 1] + esc(s.text);
+          return cur.includes(s.no) ? '<b class="grm-cur">' + body + '（本篇）</b>' : body;
+        }).join('；');
+      } else {
+        fn = esc(x.def);
+      }
+      return '<span class="grm-par"><b>' + esc(x.w) + '</b><span class="grm-py">' + esc(x.py) +
+        '</span><span class="grm-pos">' + esc(x.pos) + '</span><span class="grm-fn">' + fn + '</span></span>';
+    }
     function renderGrammarBlock(chTitle, seq) {
       const GM = getGrammar(chTitle, seq);
       const head = `<div class="layer-h">文言语法 · 特殊句式与词类活用</div>`;
@@ -291,7 +306,7 @@ const SHISHUO_APP = (() => {
       }
       if (pars.length) {
         html += '<div class="grm-par-h">本则虚词功能速查</div><div class="grm-par-row">' +
-          pars.map(x => `<span class="grm-par"><b>${esc(x.w)}</b><span class="grm-py">${esc(x.py)}</span><span class="grm-pos">${esc(x.pos)}</span><span class="grm-fn">${esc(x.def)}</span></span>`).join('') +
+          pars.map(grmParticle).join('') +
           '</div>';
       }
       if (layers.baihua) {

@@ -29,6 +29,7 @@ const GDICT = loadGlobal('assets/grammar-dict.js', 'window.SHISHUO_GRAMMAR_DICT'
 const S2T = loadGlobal('assets/s2t-char.js', 'window.SHISHUO_S2T_CHAR');
 const S2T_VAR = loadGlobal('assets/s2t-char.js', 'window.SHISHUO_S2T_VARIANTS');
 const T2T_MERGE = loadGlobal('assets/s2t-char.js', 'window.SHISHUO_T2T_MERGE') || {};
+const SENSE = require('./lex-sense.js'); // 多义虚词「本篇义」判定（与字词注解同源）
 
 // ---- 字形归一（与 gen_annotations.js 同源） ----
 const REV = new Map();
@@ -154,6 +155,40 @@ for (const [w, v] of Object.entries(LEX)) {
 }
 const MAX_PARTICLES = 8;
 
+// 解析 def 中的义项（①②③…）为 [{no, text}]（与 gen_annotations.js 同源）
+function parseSenses(def) {
+  if (!def) return [];
+  const out = [];
+  const re = /([①②③④⑤⑥])([^①②③④⑤⑥]*)/g;
+  let m;
+  while ((m = re.exec(def))) out.push({ no: '①②③④⑤⑥'.indexOf(m[1]) + 1, text: m[2].replace(/；$/, '').trim() });
+  return out;
+}
+// 取该字所在子句（以标点为界）
+const STOPS = '，。！？：；、“”';
+function clauseAt(simp, a, b) {
+  let L = a, R = b;
+  while (L > 0 && !STOPS.includes(simp[L - 1])) L--;
+  while (R < simp.length && !STOPS.includes(simp[R])) R++;
+  return simp.slice(L, R);
+}
+// 「本篇义」标注白名单：仅在判定可靠的虚词上启用；拿不准者只列义项，不误标
+const PARTICLE_SENSE_OK = new Set(['之', '其', '乃', '则', '且', '若', '虽', '然', '也', '是', '夫', '焉', '所']);
+// 统计虚词 w 在本则各出现位置的「本篇义」序号（去重升序）；无法判定或落在专名内部则不计
+function particleSense(w, simp) {
+  const chars = [...simp];
+  const set = new Set();
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] !== w) continue;
+    const before = chars.slice(Math.max(0, i - 4), i).join('');
+    const after = chars.slice(i + 1, i + 5).join('');
+    if (SENSE.shouldSkip(w, before, after)) continue;
+    const no = SENSE.decide(w, before, after, clauseAt(simp, i, i + 1));
+    if (no) set.add(no);
+  }
+  return [...set].sort((a, b) => a - b);
+}
+
 function collectParticles(simp) {
   const hit = [];
   for (const p of PARTICLE_LEX) {
@@ -162,7 +197,17 @@ function collectParticles(simp) {
     if (c) hit.push({ w: p.w, py: p.py, pos: p.pos, def: p.def, count: c });
   }
   hit.sort((a, b) => b.count - a.count);
-  return hit.slice(0, MAX_PARTICLES).map(x => ({ w: x.w, py: x.py, pos: x.pos, def: x.def }));
+  return hit.slice(0, MAX_PARTICLES).map(x => {
+    const rec = { w: x.w, py: x.py, pos: x.pos, def: x.def };
+    if (PARTICLE_SENSE_OK.has(x.w)) {
+      const senses = parseSenses(x.def);
+      if (senses.length > 1) {
+        const nos = particleSense(x.w, simp);
+        if (nos.length) { rec.senses = senses; rec.sense = { nos }; }
+      }
+    }
+    return rec;
+  });
 }
 
 // ---- 遍历全部 ----
@@ -227,6 +272,15 @@ console.log('繁体锚点 成功', tradOk, '失败(仅简体)', tradMiss);
           if (t1 > tradChars.length) { console.error('✗ 繁体越界', key, p.n); bad++; continue; }
           const tw = normStr(tradChars.slice(t0, t1).join(''));
           if (tw !== normStr(p.mark)) { console.error('✗ 繁体错位', key, p.n, '「' + p.mark + '」vs「' + tradChars.slice(t0, t1).join('') + '」'); bad++; }
+        }
+      }
+      for (const p of (rec.particles || [])) {
+        if (p.sense && p.sense.nos) {
+          const maxNo = (p.senses || []).length;
+          if (maxNo < 2) { console.error('✗ 虚词义项表缺失', key, p.w); bad++; }
+          for (const no of p.sense.nos) {
+            if (!(no >= 1 && no <= maxNo)) { console.error('✗ 虚词义项序号越界', key, p.w, no); bad++; }
+          }
         }
       }
     }

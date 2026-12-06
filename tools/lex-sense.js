@@ -124,10 +124,10 @@ function decide(word, before, after, clause) {
       return 1;                                                     // 让、命令
 
     case '是':
+      if (/^非/.test(A) || /非$/.test(B)) return 2;               // 是非 → 形容词：正确、对
       if (/^(日|时|以|故|由|岁|年|人|事|物|夜|月)/.test(A)) return 1; // 代词：这
       if (/^(仲|士|王|谢|桓|庾|郗|刘|裴|孔|顾|陆|孙|许|袁|杨|周|韩|张|李|何|江|范|蔡|殷|荀|钟|华|乐|卞|魏|陈|曹|阮|山|卫|羊)/.test(A)) return 1;
-      if (/^非|^不/.test(A)) return 2;                              // 正确
-      return 1;
+      return 1;                                                   // 代词：这（「是不见耳」＝这没看见罢了）
 
     case '见':
       if (/于/.test(A.slice(0, 4))) return 2;                       // 被动「见……于」
@@ -245,14 +245,14 @@ function decide(word, before, after, clause) {
       return 1;                                                   // 于是、就
 
     case '则':
-      if (A === '' || /^[。，！？：；、“”]/.test(A) || /^(是|以|象|先|效)/.test(A)) return 2; // 准则、法则
-      return 1;                                                   // 就、那么
+      if (A === '' || /^[。，！？：；、“”]/.test(A) || /^(以|象|先|效|斯)/.test(A)) return 2; // 名词：准则、法则（「为士则」「法则」）
+      return 1;                                                   // 连词：就、那么（「则是无信」）
 
     case '者':
       return 1;                                                   // ……的人／……的事物
 
     case '所':
-      if (/^(为)/.test(A)) return 2;                              // 被动「为……所……」
+      if (/为[^，。！？；]{1,5}所/.test(C)) return 2;               // 被动「为……所……」（看本子句）
       return 1;                                                   // 所字结构
 
     case '诸':
@@ -260,17 +260,20 @@ function decide(word, before, after, clause) {
       return 1;                                                   // 众、许多
 
     case '若':
-      if (/^(之|君|汝|尔|卿)/.test(A)) return 2;                  // 你
-      if (/^(此|是|彼|何|有)/.test(A)) return 3;                  // 像、如同
-      return 1;                                                   // 如果
+      if (/^(之|君|汝|尔|卿|子|公)/.test(A)) return 2;            // 你（若之／若君）
+      if (/^此/.test(A)) return 3;                                // 若此 → 像这样
+      if (B === '' || /[，。；：、？！“”「」]$/.test(B)) return 1;   // 句首 → 连词：如果
+      return 3;                                                   // 句中 → 像、如同（「严若朝典」）
 
     case '虽':
       if (/^(然|如|使|谓)/.test(A)) return 2;                     // 即使
       return 1;                                                   // 虽然
 
     case '然':
-      if (/^(之|后|则|而|已)/.test(A)) return 1;                  // 这样
-      return 2;                                                   // 然而、但是
+      if (/^(后|则|而|之|已)/.test(A)) return 1;                  // 然后／然则／然而／然之 → 这样
+      if (B === '' || /[，。；：、？！“”「」]$/.test(B)) return 2; // 句首「然」→ 然而、但是
+      if (/[不亦皆俱同无非未莫]$/.test(B)) return 1;              // 不然／亦然／皆然 → 这样
+      return 3;                                                   // 「X然」→ 形容词词尾，……的样子
 
     case '也':
       if (/^(则|者)/.test(A)) return 2;                           // 句中停顿
@@ -330,9 +333,11 @@ function decide(word, before, after, clause) {
       return 1;                                                   // 行礼、拜见
 
     case '且':
-      if (/^[子卿君汝尔公父王侯]/.test(B.slice(-1)) && /^[下去来去车行止留坐]/.test(A)) return 2; // 暂且、姑且（子且去）
-      if (/且[^，。]{0,4}且/.test(C)) return 1;                   // 且……且……（又……又……）
-      return 1;                                                   // 连词，而且、并且（句首“再说”）
+      if (/[年岁]且[一二三四五六七八九十百千万]/.test(C)) return 3;   // 年且七十 → 将要、将近
+      if (/^(欲|将|至)/.test(A)) return 3;                           // 且欲／且将 → 将要
+      if (/^[子卿君汝尔公父王侯]/.test(B.slice(-1)) && /^[下去来车行止留坐卧]/.test(A)) return 2; // 子且下车 → 暂且、姑且
+      if (/^(托|寐|息|省|待|留)/.test(A)) return 2;                  // 且托寐 → 暂且
+      return 1;                                                      // 连词：而且、并且（句首“再说”）
 
     case '从':
       if (/^[此斯其上下去来还至到入出谓言辞乞取求问]/.test(A) || /^[会稽洛京江山北南东西内外前后中小]/.test(A)) return 2; // 介词，自、由
