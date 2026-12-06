@@ -387,3 +387,49 @@ html, body {
 .anno-tag { display: inline-block; margin: 0 4px; padding: 0 5px; font-size: 11px; line-height: 16px; color: #fff; background: #7fa88a; border-radius: 3px; vertical-align: 1px; }
 .anno-ref { color: #3d7a8a; }
 .anno-ext { color: #7a6a58; }
+
+/* ===== 分层：学习层 / 研究层 ===== */
+.layer-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 0;border-bottom:1px dashed #e6ddc9;}
+.layer-row:last-child{border-bottom:none;}
+.layer-row-tag{font-size:11px;font-weight:700;color:#6e5a44;letter-spacing:1px;background:#efe8d8;border-radius:3px;padding:2px 7px;white-space:nowrap;}
+.layer-row-study .layer-row-tag{background:#e3efe8;color:#2f6b45;}
+.layer-row-research .layer-row-tag{background:#e6ecf5;color:#2f4b6e;}
+.layer-row-research .layer-btn:hover{border-color:#3f628c;}
+.layer-row-research .layer-btn.on{background:#3f628c;border-color:#3f628c;}
+.layer-aud{font-size:10px;font-weight:700;color:#fff;background:#3f628c;border-radius:3px;padding:1px 6px;margin-left:4px;vertical-align:1px;}
+.research-deck{margin-top:12px;padding:8px 10px 4px;border:1px dashed #cfdbea;border-radius:8px;background:#fbfdff;}
+.research-deck-h{font-size:11px;font-weight:700;letter-spacing:1px;color:#2f4b6e;margin-bottom:6px;}
+.yu-meta{font-size:12px;line-height:1.95;color:#4a4038;margin:2px 0 6px;}
+.yu-meta>div{margin-bottom:2px;}
+.yu-k{display:inline-block;min-width:34px;color:#7a4a3a;font-weight:700;margin-right:6px;}
+
+/* ===== 余嘉锡笺疏 · 分层考辨层 ===== */
+.jy-src{font-size:12px;line-height:1.9;color:#5a4d3f;margin:2px 0 8px;}
+.jy-sub{font-size:12.5px;font-weight:700;color:#7a4a3a;margin:8px 0 4px;padding-left:2px;letter-spacing:.5px;}
+.jy-xw{margin:0 0 4px;padding-left:18px;list-style:disc;}
+.jy-xw li{font-size:12.5px;line-height:1.95;color:#4a4038;margin-bottom:2px;}
+.jy-list{margin:0;padding-left:0;list-style:none;}
+.jy-item{display:flex;gap:6px;padding:5px 0;border-top:1px dotted #e8e0cf;}
+.jy-item:first-child{border-top:none;}
+.jy-no{flex:0 0 auto;font-size:12px;font-weight:700;color:#8b5a3b;min-width:30px;}
+.jy-parts{flex:1 1 auto;}
+.jy-part{font-size:12.5px;line-height:1.98;color:#4a4038;margin-bottom:3px;}
+.jy-part:last-child{margin-bottom:0;}
+.jy-who{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#9a8b6e;border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+.jy-who-own{background:#8b261d;}
+.jy-txt{color:#463c33;}
+.jy-note{margin-top:8px;font-size:11px;line-height:1.8;color:#8a8177;border-top:1px dashed #e2d8c4;padding-top:6px;}
+
+/* ===== 余嘉锡笺疏：分层考辨（研究层）===== */
+.yu-sec-t{font-size:11px;font-weight:700;color:#7a4a3a;margin:9px 0 4px;letter-spacing:.05em;border-bottom:1px solid #f0e0d8;padding-bottom:2px;}
+.yu-xw{margin:0 0 4px;padding-left:1.5em;font-size:12px;line-height:1.85;color:#5a4a42;}
+.yu-xw li{margin-bottom:2px;}
+.yu-item{display:flex;gap:6px;margin:6px 0;}
+.yu-no{flex:0 0 30px;font-size:12px;font-weight:700;color:#a8503f;padding-top:1px;}
+.yu-parts{flex:1;min-width:0;}
+.yu-part{font-size:12.5px;line-height:1.92;color:#4a4038;margin-bottom:4px;padding:2px 0 2px 8px;border-left:2px solid #e8d3cc;}
+.yu-part.own{border-left-color:#b24a3f;background:#fdf6f4;border-radius:0 4px 4px 0;}
+.yu-who{display:inline-block;font-size:11px;font-weight:700;color:#7a4a3a;margin-right:6px;background:#f3e9e4;border-radius:3px;padding:0 5px;}
+.yu-part.own .yu-who{color:#fff;background:#b24a3f;}
+.yu-txt{color:#4a4038;}
+.yu-src{font-size:11px;color:#9a8f80;margin-top:7px;line-height:1.7;}

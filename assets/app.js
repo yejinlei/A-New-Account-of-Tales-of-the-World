@@ -149,7 +149,7 @@ const SHISHUO_APP = (() => {
     const DEFAULT_LAYERS = {
       simp: true, trad: false, baihua: false, parallel: false,
       gloss: false, grammar: false,
-      liu: false, liuBaihua: false, wang: false, yu: false, modern: false,
+      liu: false, liuBaihua: false, wang: false, yu: false, modern: false, appreciation: false,
     };
     const BODY_MODES = ['simp', 'trad', 'baihua', 'parallel'];
     // 正文四种模式互斥（单选），始终保持恰好一个为开；默认简体
@@ -264,12 +264,43 @@ const SHISHUO_APP = (() => {
       </div>`;
     }
 
-    // ===== 余嘉锡笺疏层 =====
+    // ===== 余嘉锡笺疏层（分层考辨：① 版本校勘（校文） ② 笺疏考辨（条内按各家/余嘉锡案分层））=====
     function renderYuBlock(chTitle, seq) {
-      return `<div class="layer-block layer-yu">
-        <div class="layer-h">余嘉锡《世说新语笺疏》分层考辨</div>
-        <div class="layer-empty">本则笺疏分层考辨暂未收录。余嘉锡笺疏为近现代校本，仅部分条目有考辨，站内尚未逐则录入，暂无可靠出处者可依。</div>
-      </div>`;
+      const Y = window.SHISHUO_YUJIASHU;
+      const head = `<div class="layer-h">余嘉锡《世说新语笺疏》分层考辨</div>`;
+      if (!Y || !Y.data) {
+        return `<div class="layer-block layer-yu">${head}<div class="layer-empty">余嘉锡笺疏分层考辨数据未加载。</div></div>`;
+      }
+      const rec = Y.data[`${chTitle}_${seq}`];
+      if (!rec) {
+        const m = Y._meta || {};
+        return `<div class="layer-block layer-yu">${head}
+          <div class="layer-empty">本则余嘉锡未出校笺（原书此条无校文、亦无按语）。全书 1130 则中，笺疏考辨覆盖 ${m.with_jianshu || 0} 则、版本校文覆盖 ${m.with_xiaowen || 0} 则。</div>
+        </div>`;
+      }
+      let html = `<div class="layer-block layer-yu">${head}`;
+      html += `<div class="jy-src">据余嘉锡撰、周祖谟等整理《世说新语笺疏》逐条校录　——　本则 校文 ${rec.xw.length} 条 / 笺疏 ${rec.js.length} 条</div>`;
+      if (rec.xw && rec.xw.length) {
+        html += `<div class="jy-sub">① 版本校勘（校文）</div><ul class="jy-xw">`
+          + rec.xw.map(x => `<li>${esc(x)}</li>`).join('') + `</ul>`;
+      }
+      if (rec.js && rec.js.length) {
+        html += `<div class="jy-sub">② 笺疏考辨</div><ol class="jy-list">`;
+        html += rec.js.map(it => {
+          const parts = (it.parts || []).map(p => {
+            const who = p.label || '';
+            const badge = who
+              ? `<span class="jy-who${who === '嘉锡案' ? ' jy-who-own' : ''}">${esc(who === '嘉锡案' ? '余嘉锡案' : who)}</span>`
+              : '';
+            return `<div class="jy-part">${badge}<span class="jy-txt">${esc(p.text)}</span></div>`;
+          }).join('');
+          return `<li class="jy-item"><span class="jy-no">${it.no ? '〔' + esc(it.no) + '〕' : '·'}</span><div class="jy-parts">${parts}</div></li>`;
+        }).join('');
+        html += `</ol>`;
+      }
+      html += `<div class="jy-note">校录说明：条前〔一〕〔二〕为原书校笺序号，对应正文注点；缺字、生僻字处源本以 ? □ 等符号呈现，兹照录未改。</div>`;
+      html += `</div>`;
+      return html;
     }
 
     // ===== 现代学者研究层（刘勃《世说俗谈》篇目观点索引）=====
@@ -380,6 +411,12 @@ const SHISHUO_APP = (() => {
       const modernHtml = layers.modern ? renderModernBlock(chTitle, item.seq) : '';
       const appHtml = (layers.appreciation && item.appreciation) ? `<div class="text-xs leading-6 mt-2 text-gray-600"><strong>【赏析与史实考辨】</strong>${esc(item.appreciation)} ${item.verdictNote ? `（${esc(item.verdictNote)}）` : ''}</div>` : '';
 
+      // 研究层：历代注疏与后世研究（刘注 / 刘注白话 / 王世懋眉批 / 余嘉锡笺疏 / 现代学者 / 赏析考辨）
+      const researchItems = [liuHtml, annoBhHtml, wangHtml, yuHtml, modernHtml, appHtml].filter(Boolean);
+      const researchDeck = researchItems.length
+        ? `<div class="research-deck"><div class="research-deck-h">研究层 · 历代注疏与后世研究</div>${researchItems.join('')}</div>`
+        : '';
+
       return `
         <article class="pb-4 border-b border-gray-200">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -390,30 +427,32 @@ const SHISHUO_APP = (() => {
             </div>
           </div>
           ${bodyHtml}
-          ${liuHtml}
-          ${annoBhHtml}
-          ${wangHtml}
-          ${yuHtml}
-          ${modernHtml}
-          ${appHtml}
+          ${researchDeck}
         </article>
       `;
     }
 
-    // 分层开关按钮组
+    // 分层开关按钮组（正文 / 学习层·面向中小学生 / 研究层·面向研究者）
     function layerSwitchHtml() {
-      const group = (title, items) => `
-        <div class="layer-group">
-          <span class="layer-group-title">${title}</span>
+      const group = (title, items, cls) => `
+        <div class="layer-group ${cls || ''}">
+          ${title ? `<span class="layer-group-title">${title}</span>` : ''}
           ${items.map(([k, label]) => `<button class="layer-btn ${layers[k] ? 'on' : ''}" data-layer="${k}">${label}</button>`).join('')}
         </div>`;
       return `
         <div class="layer-bar">
-          ${group('正文（单选）', [['simp', '简体'], ['trad', '繁体'], ['baihua', '白话'], ['parallel', '简白对照']])}
-          ${group('注解', [['gloss', '字词注解'], ['grammar', '文言语法']])}
-          ${group('注释', [['liu', '刘孝标注'], ['liuBaihua', '刘注白话'], ['wang', '王世懋眉批'], ['yu', '余嘉锡笺疏']])}
-          ${group('研究', [['modern', '现代学者研究']])}
-          ${group('其他', [['appreciation', '赏析考辨']])}
+          <div class="layer-row layer-row-read">
+            <span class="layer-row-tag">正文（单选）</span>
+            ${group('', [['simp', '简体'], ['trad', '繁体'], ['baihua', '白话'], ['parallel', '简白对照']])}
+          </div>
+          <div class="layer-row layer-row-study">
+            <span class="layer-row-tag">学习层 · 面向中小学生</span>
+            ${group('', [['gloss', '字词注解'], ['grammar', '文言语法']])}
+          </div>
+          <div class="layer-row layer-row-research">
+            <span class="layer-row-tag">研究层 · 面向研究者</span>
+            ${group('', [['liu', '刘孝标注'], ['liuBaihua', '刘注白话'], ['wang', '王世懋眉批'], ['yu', '余嘉锡笺疏'], ['modern', '现代学者研究'], ['appreciation', '赏析考辨']])}
+          </div>
         </div>`;
     }
 
@@ -1004,6 +1043,38 @@ const SHISHUO_APP = (() => {
         </div>
       </section>`;
       })() : ''}
+
+      <section class="ancient-box mb-6" id="yu">
+        <h2 class="ink-title text-xl">八、余嘉锡《世说新语笺疏》研究导引</h2>
+        <p class="text-sm text-gray-600 mb-3">
+          《世说新语笺疏》是继刘孝标注之后最重要的《世说》注本，重点不在训解文字，而在考案史实，为近现代《世说》研究奠基之作。以下为版本与体例要目，供研究者入门与查核：
+        </p>
+        <div class="card-grid">
+          <div class="card">
+            <span class="badge badge-celadon">撰著</span>
+            <h3 class="mt-2">余嘉锡（1884—1955）</h3>
+            <p>字季豫，湖南常德人，史学家、目录学家。笺疏始撰于 1937 年，至 1953 年前后逾十六年，自谓「一生所著甚多，于此最为劳瘁」。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-celadon">版本</span>
+            <h3 class="mt-2">中华书局整理本</h3>
+            <p>余嘉锡撰，周祖谟、余淑宜整理。中华书局 1983 年 8 月初版，列入「中国古典文学基本丛书」；另有上海古籍 1993 年修订本、中华书局 2007 年新版。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-celadon">底本与体例</span>
+            <h3 class="mt-2">校 · 笺 · 疏 三层</h3>
+            <p>以清王先谦重雕「纷欣阁」本为底，参校日本影印宋本、明袁褧嘉趣堂本等。笺疏列于每则原文及刘注之后，先录前人成说，再下余氏案语。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-celadon">主旨</span>
+            <h3 class="mt-2">以史证小说</h3>
+            <p>遍检《晋书》《三国志》等正史，核人物世系、正原文与刘注之讹、补刘注未备，兼驳正《晋书》；书末附《常见人名异称表》《人名索引》《引书索引》。</p>
+          </div>
+        </div>
+        <div class="text-xs text-gray-600 mt-3 leading-6">
+          <strong>说明：</strong>阅读器「研究层」中的「余嘉锡笺疏」开关即对应当则「分层考辨」——先列①版本校勘（校文），再出②笺疏考辨（逐条〔一〕〔二〕…，条内按「程炎震」「李慈铭」「李详」等近人校语与「余嘉锡案」分层标记）。全站已依《世说新语笺疏》逐门校录，覆盖 ${(() => { const m = (window.SHISHUO_YUJIASHU || {})._meta || {}; return `${m.with_jianshu || 0} 则笺疏、${m.with_xiaowen || 0} 则校文（共 ${m.jianshu_items || 0} 条笺疏）`; })()}；原书未出笺疏之条目如实标注，不作补拟。
+        </div>
+      </section>
     `;
 
     if (cs && window.echarts && document.getElementById('cited-books-chart')) {
