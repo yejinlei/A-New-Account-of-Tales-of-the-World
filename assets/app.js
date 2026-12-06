@@ -148,7 +148,7 @@ const SHISHUO_APP = (() => {
     const LS_KEY = 'shishuo_read_layers_v2';
     const DEFAULT_LAYERS = {
       simp: true, trad: false, baihua: false, parallel: false,
-      gloss: false, grammar: false,
+      gloss: true, grammar: false,
       liu: false, liuBaihua: false, wang: false, yu: false, modern: false, appreciation: false,
     };
     const BODY_MODES = ['simp', 'trad', 'baihua', 'parallel'];
@@ -168,50 +168,48 @@ const SHISHUO_APP = (() => {
     normalizeBodyMode(layers);
     const saveLayers = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(layers)); } catch (e) {} };
 
-    // ===== 文言学习批注辅助函数 =====
-    function lookupGloss(chTitle, seq) {
-      if (typeof SHISHUO_GLOSS === 'undefined') return null;
-      const direct = SHISHUO_GLOSS[`${chTitle}_${seq}`];
-      if (direct) return direct;
-      const key = Object.keys(SHISHUO_GLOSS).find(k => k !== '_meta' && k.endsWith(`_${seq}`));
-      return key ? SHISHUO_GLOSS[key] : null;
+    // ===== 字词注解：传统注本式（构建期字符级注点 → 原文数字上标 + 文下按号逐条释义）=====
+    // 数据 data/shishuo-annotations.js：window.SHISHUO_ANNOTATIONS.notes[`门_则`]
+    // 每条注点 { n, w(简体被注词), t(释义), cat, ss:[简起,简止], ts:[繁起,繁止]|null }
+    function getAnnotations(chTitle, seq) {
+      const bank = (window.SHISHUO_ANNOTATIONS && window.SHISHUO_ANNOTATIONS.notes) || {};
+      return bank[`${chTitle}_${seq}`] || [];
     }
-
-    // ===== 字词注解：传统注疏式（原文数字上标 + 正文下方逐条释义）=====
-    function lookupLex(w) {
-      return (typeof SHISHUO_LEXICON !== 'undefined' && SHISHUO_LEXICON[w]) ? SHISHUO_LEXICON[w] : null;
+    const ANNO_CAT_LABEL = {
+      person: '人物', place: '地名', office: '职官', thing: '名物',
+      idiom: '典故', word: '字词', lex: '字词',
+    };
+    // 按注点区间在「某一形态原文」里插入数字上标。form: 'simp' 用 ss，'trad' 用 ts。
+    // 繁体锚点缺失（ts=null）的注点不显示上标，但其释义仍列入清单（标注仅简体有上标）。
+    function annotateText(text, notes, form) {
+      if (!text) return '';
+      const key0 = form === 'trad' ? 'ts' : 'ss';
+      const marks = []; // {pos,n,w}
+      notes.forEach(nt => {
+        const r = nt[key0];
+        if (r && r.length === 2) marks.push({ pos: r[1], n: nt.n, w: nt.w }); // 上标落在词尾之后
+      });
+      marks.sort((a, b) => a.pos - b.pos || a.n - b.n);
+      const chars = [...text];
+      let out = '', mi = 0;
+      for (let i = 0; i <= chars.length; i++) {
+        while (mi < marks.length && marks[mi].pos === i) {
+          const m = marks[mi];
+          const hasCard = (typeof SHISHUO_GLOSS_ENTRIES !== 'undefined' && SHISHUO_GLOSS_ENTRIES[m.w]);
+          out += hasCard
+            ? '<sup class="anno-n has-card" data-note="' + esc(m.w) + '" title="点击查看「' + esc(m.w) + '」完整讲解">' + m.n + '</sup>'
+            : '<sup class="anno-n">' + m.n + '</sup>';
+          mi++;
+        }
+        if (i < chars.length) out += esc(chars[i]);
+      }
+      return out;
     }
-    // tokens -> { html: 带数字上标的原文, notes: [{n,w,py,pos,def,tag,ext,ref}] }
-    function annotateTokens(tokens, form) {
-      form = form || 'simp';
-      const notes = [];
-      let n = 0;
-      const html = tokens.map(t => {
-        const raw = t.w || '';
-        const isPunct = t.pos === 'x' || t.pos === 'eng' || /^[\s\p{P}]+$/u.test(raw);
-        let display = raw;
-        if (form === 'trad' && window.SHISHUO_TO_TRAD) display = SHISHUO_TO_TRAD(raw);
-        if (isPunct) return esc(display);
-        const L = lookupLex(raw);
-        if (!L) return esc(display);
-        n += 1;
-        const hasCard = (typeof SHISHUO_NOTE_ENTRIES !== 'undefined' && SHISHUO_NOTE_ENTRIES.has(raw));
-        const sup = hasCard
-          ? '<sup class="anno-n has-card" data-note="' + esc(raw) + '" title="点击查看「' + esc(raw) + '」完整讲解">' + n + '</sup>'
-          : '<sup class="anno-n">' + n + '</sup>';
-        notes.push({ n: n, w: display, py: L.py, pos: L.pos, def: L.def, tag: L.tag, ext: L.ext, ref: L.ref });
-        return '<span class="anno-w">' + esc(display) + sup + '</span>';
-      }).join('');
-      return { html: html, notes: notes };
-    }
-    function renderAnnoList(notes) {
+    function renderAnnoBox(notes) {
       if (!notes || !notes.length) return '';
-      const items = notes.map(x => {
-        const meta = x.py ? '（<span class="anno-py">' + esc(x.py) + '</span>' + (x.pos ? '·' + esc(x.pos) : '') + '）' : '';
-        const tag = x.tag ? '<span class="anno-tag">' + esc(x.tag) + '</span>' : '';
-        const ref = x.ref ? '<span class="anno-ref">指' + esc(x.ref) + '</span>' : '';
-        const ext = x.ext ? '<span class="anno-ext">' + esc(x.ext) + '</span>' : '';
-        return '<li><b class="anno-term">' + esc(x.w) + '</b>' + meta + tag + ref + esc(x.def || '') + ext + '</li>';
+      const items = notes.map(nt => {
+        const label = ANNO_CAT_LABEL[nt.cat] ? '<span class="anno-tag">' + ANNO_CAT_LABEL[nt.cat] + '</span>' : '';
+        return '<li><span class="anno-no">' + nt.n + '</span><b class="anno-term">' + esc(nt.w) + '</b>' + label + '<span class="anno-def">' + esc(nt.t) + '</span></li>';
       }).join('');
       return '<div class="anno-box"><div class="anno-box-h">字词注解</div><ol class="anno-list">' + items + '</ol></div>';
     }
@@ -328,22 +326,21 @@ const SHISHUO_APP = (() => {
       </div>`;
     }
 
-    // ===== 正文区（按开关叠加）=====
+    // ===== 正文区（四种模式互斥单选；字词注解在 简体/繁体/简白对照 的原文上生效，白话不标）=====
     function bodyBlocks(chTitle, item) {
-      const glossData = layers.gloss ? lookupGloss(chTitle, item.seq) : null;
-      const hasGlossData = !!(glossData && glossData.tokens && glossData.tokens.length);
+      const notes = layers.gloss ? getAnnotations(chTitle, item.seq) : [];
+      const useAnno = layers.gloss && notes.length > 0; // 「字词注解」开关 且 本则确有注点
+      const annoBox = useAnno ? renderAnnoBox(notes) : '';
+
+      // 三种原文形态：返回带（或不带）数字上标的原文 HTML
+      const simpText = item.simp || '';
+      const tradText = item.trad || (window.SHISHUO_TO_TRAD ? SHISHUO_TO_TRAD(item.simp) : item.simp) || '';
+      const simpHtml = '<div class="anno-text">' + (useAnno ? annotateText(simpText, notes, 'simp') : esc(simpText)) + '</div>';
+      const tradHtml = '<div class="anno-text">' + (useAnno ? annotateText(tradText, notes, 'trad') : esc(tradText)) + '</div>';
 
       if (layers.parallel) {
-        let left, annoHtml = '';
-        if (hasGlossData) {
-          const r = annotateTokens(glossData.tokens, 'simp');
-          left = '<div class="anno-text">' + r.html + '</div>';
-          annoHtml = renderAnnoList(r.notes);
-        } else {
-          left = '<div class="anno-text">' + esc(item.simp) + '</div>';
-        }
         const simpCol = '<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">' +
-          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文' + (hasGlossData ? '（字词注解）' : '') + '</div>' + left + annoHtml + '</div>';
+          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>' + simpHtml + annoBox + '</div>';
         const baihuaCol = '<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">' +
           '<div class="text-xs font-bold mb-1" style="color:var(--seal-red);">现代白话</div>' +
           (item.baihua ? esc(item.baihua) : '<span class="text-xs text-gray-400">待补全白话精译</span>') + '</div>';
@@ -352,28 +349,12 @@ const SHISHUO_APP = (() => {
 
       const blocks = [];
       if (layers.simp) {
-        let content, annoHtml = '';
-        if (hasGlossData) {
-          const r = annotateTokens(glossData.tokens, 'simp');
-          content = '<div class="anno-text">' + r.html + '</div>';
-          annoHtml = renderAnnoList(r.notes);
-        } else {
-          content = '<div class="anno-text">' + esc(item.simp) + '</div>';
-        }
         blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#fbf8f0; border-left:3px solid var(--celadon);">' +
-          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>' + content + annoHtml + '</div>');
+          '<div class="text-xs font-bold mb-1" style="color:var(--celadon);">简体原文</div>' + simpHtml + annoBox + '</div>');
       }
       if (layers.trad) {
-        let content, annoHtml = '';
-        if (hasGlossData) {
-          const r = annotateTokens(glossData.tokens, 'trad');
-          content = '<div class="anno-text">' + r.html + '</div>';
-          annoHtml = renderAnnoList(r.notes);
-        } else {
-          content = '<div class="anno-text">' + (item.trad ? esc(item.trad) : (window.SHISHUO_TO_TRAD ? esc(SHISHUO_TO_TRAD(item.simp)) : esc(item.simp))) + '</div>';
-        }
         blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#f5f1e6; border-left:3px solid var(--border-wood);">' +
-          '<div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>' + content + annoHtml + '</div>');
+          '<div class="text-xs font-bold mb-1" style="color:#6e5a44;">繁體原文</div>' + tradHtml + annoBox + '</div>');
       }
       if (layers.baihua) {
         blocks.push('<div class="p-3 rounded text-sm leading-7" style="background:#fcf7f6; border-left:3px solid var(--seal-red);">' +
@@ -389,10 +370,9 @@ const SHISHUO_APP = (() => {
     function renderItemCard(chTitle, item) {
       let bodyHtml = bodyBlocks(chTitle, item);
 
-      // 字词注解已并入正文（原文数字上标 + 下方逐条清单）；
-      // 仅当正文为「白话」（无原文）时给出提示。
-      if (layers.gloss && layers.baihua && !layers.simp && !layers.trad && !layers.parallel) {
-        bodyHtml += `<div class="layer-block layer-gloss"><div class="layer-h">字词注解</div><div class="layer-empty">字词注解依附原文呈现，当前正文为「白话」；切换到「简体 / 繁体 / 简白对照」即可查看原文数字上标与逐条释义。</div></div>`;
+      // 字词注解依附原文（数字上标 + 文下注条）；正文为「白话」时无原文可附，给出提示。
+      if (layers.gloss && layers.baihua) {
+        bodyHtml += `<div class="layer-block layer-gloss"><div class="layer-h">字词注解</div><div class="layer-empty">字词注解以数字上标附在原文之后，当前正文为「白话」，故不标注。切换到「简体 / 繁体 / 简白对照」即可在原文看到数字上标，并在文下按号查看逐条释义。</div></div>`;
       }
       if (layers.grammar) {
         bodyHtml += renderGrammarBlock(chTitle, item.seq);

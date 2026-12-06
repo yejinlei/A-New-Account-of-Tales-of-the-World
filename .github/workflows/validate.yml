@@ -29,3 +29,6 @@ jobs:
 
       - name: 校验 字词注解词典 ↔ 正文一致（无死词条）
         run: node tools/validate_lexicon.js
+
+      - name: 校验 字词注解全覆盖与坐标合法
+        run: node tools/validate_annotations.js

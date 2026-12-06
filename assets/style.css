@@ -387,6 +387,15 @@ html, body {
 .anno-tag { display: inline-block; margin: 0 4px; padding: 0 5px; font-size: 11px; line-height: 16px; color: #fff; background: #7fa88a; border-radius: 3px; vertical-align: 1px; }
 .anno-ref { color: #3d7a8a; }
 .anno-ext { color: #7a6a58; }
+/* 传统注本式：文下注条 —— 序号、被注词、类别、释义 */
+.anno-list li { list-style: none; margin-bottom: 4px; padding-left: 2px; }
+.anno-no {
+  display: inline-block; min-width: 1.5em; margin-right: 5px; padding: 0 3px;
+  color: #fff; background: var(--seal-red, #b24a3f); border-radius: 3px;
+  font-size: 11px; line-height: 17px; text-align: center; vertical-align: 1px;
+  font-family: Georgia, serif;
+}
+.anno-def { color: #4a4038; }
 
 /* ===== 分层：学习层 / 研究层 ===== */
 .layer-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 0;border-bottom:1px dashed #e6ddc9;}
