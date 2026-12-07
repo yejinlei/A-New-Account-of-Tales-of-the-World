@@ -1289,6 +1289,15 @@ const SHISHUO_APP = (() => {
     }
   }
 
+  // 主题研究检索框（与渲染面板配合，由 bindResearchSearch 绑定实时筛选）
+  function searchBox(id, ph) {
+    return `<div class="rs-search mb-3">
+      <input id="${id}" type="search" placeholder="${esc(ph || '输入关键词…')}"
+        class="w-full md:w-1/2 px-3 py-2 rounded text-sm"
+        style="background:#fffdf7; border:1px solid var(--border-wood); color:var(--ink-dark);">
+    </div>`;
+  }
+
   // ========== 6.0 主题研究面板 HTML（A6 主题研究轴，数据全部来自 SHISHUO_RESEARCH）==========
   // 七个专题：① 语料宏观指标 ② 名物意象 ③ 地理空间 ④ 注疏密度 ⑤ 品藻目题 ⑥ 共现网络 ⑦ 门阀士族与引书。
   // 面板初始隐藏，echarts 一律以 data-echarts 惰性初始化（见 initResearchTab）。
@@ -1330,11 +1339,12 @@ const SHISHUO_APP = (() => {
 
     <section class="ancient-box mb-6">
       <h2 class="ink-title text-xl">八、名物意象分布（ArtifactInstance）</h2>
-      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文（多字词含刘注）检索 <strong>${c.artifacts}</strong> 种魏晋名物，柱图为高频前 20 项；点击任一词条可展开其门类分布与原文例句。</div>
-      <div id="rs-artifact-chart" data-echarts style="width:100%; height:360px;"></div>
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-        ${R.artifacts.slice(0, 12).map(a => `
-          <details class="p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文（多字词含刘注）检索 <strong>${c.artifacts}</strong> 种魏晋名物，逐字抽样核验后剔除姓氏与官称误命中（如「车骑」「司马」「马援」不计）。输入关键词可即时筛选词条。</div>
+      ${searchBox('rs-search-art', '筛选名物，如「麈尾」「酒」「任诞」…')}
+      <div id="rs-artifact-chart" data-echarts style="width:100%; height:320px;"></div>
+      <div class="rs-list mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" id="rs-art-list">
+        ${R.artifacts.map(a => `
+          <details class="p-3 rounded" data-rs-item="${esc((a.name + ' ' + Object.keys(a.chapters || {}).join(' ')).trim())}" style="background:#fbf8f0; border:1px solid var(--border-wood);">
             <summary class="cursor-pointer text-sm font-semibold" style="color:var(--seal-red);">「${esc(a.name)}」 · ${a.count} 次</summary>
             <div class="mt-2 flex flex-wrap gap-1">${chDist(a)}</div>
             <div class="mt-2">${sampleQ(a)}</div>
@@ -1344,11 +1354,12 @@ const SHISHUO_APP = (() => {
 
     <section class="ancient-box mb-6">
       <h2 class="ink-title text-xl">九、地理空间分布（PlaceInstance）</h2>
-      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文与刘注检索 <strong>${c.places}</strong> 个地理与门阀郡望名号，柱图为高频前 20 项；点击词条展开其门类分布与原文例句。</div>
-      <div id="rs-place-chart" data-echarts style="width:100%; height:360px;"></div>
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-        ${R.places.slice(0, 12).map(a => `
-          <details class="p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文与刘注检索 <strong>${c.places}</strong> 个地理与门阀郡望名号。单字地名经后字黑名单过滤（如「徐孺子」不计、「魏武」不计）；书名《竹林七贤论》全数剔除。输入关键词可即时筛选。</div>
+      ${searchBox('rs-search-place', '筛选地名，如「琅邪」「荆州」「兰亭」…')}
+      <div id="rs-place-chart" data-echarts style="width:100%; height:320px;"></div>
+      <div class="rs-list mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" id="rs-place-list">
+        ${R.places.map(a => `
+          <details class="p-3 rounded" data-rs-item="${esc((a.name + ' ' + Object.keys(a.chapters || {}).join(' ')).trim())}" style="background:#fbf8f0; border:1px solid var(--border-wood);">
             <summary class="cursor-pointer text-sm font-semibold" style="color:var(--seal-red);">「${esc(a.name)}」 · ${a.count} 次</summary>
             <div class="mt-2 flex flex-wrap gap-1">${chDist(a)}</div>
             <div class="mt-2">${sampleQ(a)}</div>
@@ -1377,11 +1388,12 @@ const SHISHUO_APP = (() => {
 
     <section class="ancient-box mb-6">
       <h2 class="ink-title text-xl">十一、人物品藻目题（AppraisalPhrase）</h2>
-      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文抽取含「如」「若」且具比喻义的品评短句，共 <strong>${R.appraisals.total}</strong> 条（已剔除「如何」「如此」「如初」等虚化用法）。柱状为门类分布，下方为原文例句。</div>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文抽取含「如」「若」且具比喻义的品评短句，共 <strong>${R.appraisals.total}</strong> 条（已剔除「如何」「如此」「如初」等虚化用法）。输入关键词可在全量条目中即时检索。</div>
       <div id="rs-appr-chart" data-echarts style="width:100%; height:300px;"></div>
-      <div class="mt-4 space-y-2">
-        ${R.appraisals.all.map(a => `
-          <div class="p-3 rounded text-sm leading-7" style="background:#f5efe0; border-left:3px solid var(--celadon);">
+      ${searchBox('rs-search-appr', `在全 ${R.appraisals.total} 条品藻中检索，如「玉」「山」「松」「谢」…`)}
+      <div class="rs-list mt-4 space-y-2" id="rs-appr-list">
+        ${R.appraisals.all.slice(0, 24).map((a, i) => `
+          <div class="p-3 rounded text-sm leading-7" data-rs-idx="${i}" data-rs-item="${esc((a.phrase + ' ' + a.ch + ' ' + (a.who || '')).trim())}" style="background:#f5efe0; border-left:3px solid var(--celadon);">
             <div class="text-xs mb-1" style="color:var(--seal-red);">
               <a href="read.html#entry-${encodeURIComponent(a.ch)}-${a.seq}" class="underline"><strong>《${esc(a.ch)}》第 ${a.seq} 则</strong></a>
               ${a.who ? `<span>· 品评者：${esc(a.who)}</span>` : ''}
@@ -1389,17 +1401,44 @@ const SHISHUO_APP = (() => {
             <div>「${esc(a.phrase)}」</div>
           </div>`).join('')}
       </div>
-      <p class="text-xs mt-2 mb-0" style="color:var(--ink-muted);">注：仅展示前 ${R.appraisals.all.length} 条，全量 ${R.appraisals.total} 条见 <code>data/shishuo-research.js</code>。</p>
+      <div id="rs-appr-more" class="text-center mt-3">
+        <button class="btn" data-rs-more="appr">加载更多（已显示 <span id="rs-appr-shown">24</span> / ${R.appraisals.total} 条）</button>
+      </div>
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十二、人物共现网络核心枢纽（coOccursWith）</h2>
+      <h2 class="ink-title text-xl">十二、门阀 × 名物 × 地域 三维交叉</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">以每则文本直接检索门阀成员姓名、名物词与地名，统计同则共现次数（一条则同时含「谢安」与「麈尾」即记 1 次）。下表取出场最多的 ${R.cross ? R.cross.byClan.length : 0} 个门阀，展示其关联最深的名物与地域——门阀清谈场景（如陈郡庾氏与麈尾、武昌）由此显影。</div>
+      <table class="data-table">
+        <thead><tr><th>门阀</th><th>成员</th><th>成员出场则数</th><th>共现名物 Top</th><th>共现地域 Top</th></tr></thead>
+        <tbody>
+          ${(R.cross ? R.cross.byClan : []).map(k => `
+            <tr>
+              <td class="font-bold" style="color:var(--celadon);">${esc(k.clan)}</td>
+              <td>${k.size}</td>
+              <td>${k.entryHit}</td>
+              <td class="text-xs">${k.topArtifacts.map(x => `<span class="badge badge-celadon">${esc(x.name)} ${x.n}</span>`).join(' ') || '<span style="color:var(--ink-muted);">—</span>'}</td>
+              <td class="text-xs">${k.topPlaces.map(x => `<span class="badge badge-seal">${esc(x.name)} ${x.n}</span>`).join(' ') || '<span style="color:var(--ink-muted);">—</span>'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      ${R.cross && R.cross.pairs.length ? `
+      <div class="mt-4">
+        <div class="text-sm font-semibold mb-2" style="color:var(--seal-red);">名物 × 地域 同则共现榜首（体现「雅集」式场景）</div>
+        <div class="flex flex-wrap gap-2">
+          ${R.cross.pairs.map(p => `<span class="badge badge-default">「${esc(p.artifact)}」+「${esc(p.place)}」· ${p.n} 则</span>`).join('')}
+        </div>
+      </div>` : ''}
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十三、人物共现网络核心枢纽（coOccursWith）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">全书 ${R.network.totalNodes} 位人物实例、${R.network.totalEdges} 条同则共现边；此处取度值最高的 ${R.network.nodes.length} 位枢纽与最强的 ${R.network.links.length} 条边绘为力导向图（节点大小 = 度值，色相区分门阀）。</div>
       <div id="rs-network-chart" data-echarts style="width:100%; height:520px;"></div>
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十三、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
+      <h2 class="ink-title text-xl">十四、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">左：${R.clans.length} 个门阀士族按成员出场总则数排序（柱为总则数，标签为门阀名）；右：刘孝标注实际引用的 ${R.citedBooks.length} 种典籍次数。</div>
       <div id="rs-clan-chart" data-echarts style="width:100%; height:420px;"></div>
       <div id="rs-book-chart" data-echarts style="width:100%; height:360px;"></div>
@@ -1723,6 +1762,69 @@ const SHISHUO_APP = (() => {
       } catch (e) { /* 忽略点击绑定失败 */ }
     }
 
+    // ===== 主题研究交互：关键词实时筛选（名物/地名/品藻）+ 品藻分批加载 =====
+    function bindResearchSearch() {
+      const R = window.SHISHUO_RESEARCH;
+      if (!R) return;
+      const wire = (inputId, listId) => {
+        const input = document.getElementById(inputId), list = document.getElementById(listId);
+        if (!input || !list) return;
+        let composing = false, timer = null;
+        const apply = () => {
+          const q = input.value.trim();
+          let shown = 0;
+          list.querySelectorAll('[data-rs-item]').forEach(el => {
+            const hit = !q || (el.dataset.rsItem || '').indexOf(q) >= 0;
+            el.style.display = hit ? '' : 'none';
+            if (hit) shown++;
+          });
+          const empty = list.querySelector('.rs-empty');
+          if (q) {
+            if (shown === 0 && !empty) {
+              list.insertAdjacentHTML('beforeend',
+                '<div class="rs-empty col-span-full text-center text-sm py-3" style="color:var(--ink-muted);">无匹配词条（当前关键词：' + esc(q) + '）</div>');
+            } else if (empty) empty.style.display = shown === 0 ? '' : 'none';
+          } else if (empty) empty.style.display = 'none';
+        };
+        input.addEventListener('compositionstart', () => { composing = true; });
+        input.addEventListener('compositionend', () => { composing = false; clearTimeout(timer); timer = setTimeout(apply, 160); });
+        input.addEventListener('input', () => { if (composing) return; clearTimeout(timer); timer = setTimeout(apply, 160); });
+      };
+      wire('rs-search-art', 'rs-art-list');
+      wire('rs-search-place', 'rs-place-list');
+      wire('rs-search-appr', 'rs-appr-list');
+      // 品藻分批加载：全量 ${R.appraisals.all.length} 条已内嵌，按 40 条递增
+      const moreBtn = document.querySelector('[data-rs-more="appr"]');
+      if (moreBtn) {
+        const list = document.getElementById('rs-appr-list');
+        const all = R.appraisals.all;
+        let shown = 24;
+        const fmt = (n) => { const el = document.getElementById('rs-appr-shown'); if (el) el.textContent = n; };
+        fmt(shown);
+        moreBtn.addEventListener('click', () => {
+          const next = Math.min(all.length, shown + 40);
+          for (let i = shown; i < next; i++) {
+            const a = all[i];
+            list.insertAdjacentHTML('beforeend',
+              `<div class="p-3 rounded text-sm leading-7" data-rs-idx="${i}" data-rs-item="${esc((a.phrase + ' ' + a.ch + ' ' + (a.who || '')).trim())}" style="background:#f5efe0; border-left:3px solid var(--celadon);">` +
+              `<div class="text-xs mb-1" style="color:var(--seal-red);"><a href="read.html#entry-${encodeURIComponent(a.ch)}-${a.seq}" class="underline"><strong>《${esc(a.ch)}》第 ${a.seq} 则</strong></a>${a.who ? `<span>· 品评者：${esc(a.who)}</span>` : ''}</div>` +
+              `<div>「${esc(a.phrase)}」</div></div>`);
+          }
+          shown = next;
+          fmt(shown);
+          if (shown >= all.length) moreBtn.parentElement.style.display = 'none';
+          // 输入框中的关键词需在加载后重新过滤一次
+          const input = document.getElementById('rs-search-appr');
+          if (input && input.value.trim()) {
+            const q = input.value.trim();
+            list.querySelectorAll('[data-rs-item]').forEach(el => {
+              el.style.display = (el.dataset.rsItem || '').indexOf(q) >= 0 ? '' : 'none';
+            });
+          }
+        });
+      }
+    }
+
     // ===== 七、主题研究（A6）惰性初始化：面板初始隐藏，首次切到该标签时再画 echarts =====
     let researchInited = false;
     function initResearchTab() {
@@ -1747,15 +1849,33 @@ const SHISHUO_APP = (() => {
         window.addEventListener('resize', () => ch.resize());
       };
       const top20 = (arr, n) => arr.slice(0, n);
+      const VOL_COLOR = { '上卷': '#1f4e5f', '中卷': '#8c6200', '下卷': '#8b261d' };
       // 名物 / 地名
       barOpt(document.getElementById('rs-artifact-chart'),
         top20(R.artifacts, 20).map(a => a.name), top20(R.artifacts, 20).map(a => a.count), '#1f4e5f');
       barOpt(document.getElementById('rs-place-chart'),
         top20(R.places, 20).map(a => a.name), top20(R.places, 20).map(a => a.count), '#8b261d');
-      // 注疏密度（36 门平均）
+      // 注疏密度（36 门平均，按上/中/下三卷着色，可见注疏厚度的卷别差异）
       const dch = R.density.byChapter;
-      barOpt(document.getElementById('rs-density-chart'),
-        dch.map(d => d.ch), dch.map(d => d.avgDensity), '#5c7a6b', '倍');
+      const densDom = document.getElementById('rs-density-chart');
+      if (densDom) {
+        const dc = echarts.init(densDom);
+        dc.setOption({
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+          legend: [{ data: ['上卷', '中卷', '下卷'], top: 0, textStyle: { fontSize: 10 } }],
+          grid: { left: 10, right: 46, top: 30, bottom: 54, containLabel: true },
+          xAxis: { type: 'category', data: dch.map(d => d.ch),
+            axisLabel: { rotate: 55, fontSize: 10, color: '#3d484d' },
+            axisLine: { lineStyle: { color: '#8a7a5f' } } },
+          yAxis: { type: 'value', name: '倍', axisLabel: { fontSize: 10 } },
+          series: ['上卷', '中卷', '下卷'].map(v => ({
+            name: v, type: 'bar', barWidth: '60%',
+            data: dch.map(d => d.volume === v ? d.avgDensity : '-'),
+            itemStyle: { color: VOL_COLOR[v], borderRadius: [3, 3, 0, 0] }
+          }))
+        });
+        window.addEventListener('resize', () => dc.resize());
+      }
       // 品藻门类分布
       barOpt(document.getElementById('rs-appr-chart'),
         R.appraisals.byChapter.map(x => x.ch), R.appraisals.byChapter.map(x => x.n), '#8c6200', '条');
@@ -1791,6 +1911,8 @@ const SHISHUO_APP = (() => {
         R.clans.map(k => k.name), R.clans.map(k => k.entrySum), '#1f4e5f', '则');
       barOpt(document.getElementById('rs-book-chart'),
         R.citedBooks.map(b => '《' + b.name + '》'), R.citedBooks.map(b => b.count), '#8b261d', '次');
+      // 关键词实时筛选 + 品藻分批加载
+      bindResearchSearch();
     }
 
     // ===== 标签切换（仿三国演义：6 个标签对应面板，切到可见面板时 resize 图表）=====

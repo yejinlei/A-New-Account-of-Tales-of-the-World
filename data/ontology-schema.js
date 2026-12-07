@@ -161,6 +161,14 @@ const SHISHUO_ONTOLOGY = {
     { id: "placeCount", label: "地名出现次数", domain: "PlaceInstance", range: "xsd:integer", desc: "v3.0：该地名在正文与刘注中命中的条目数。" },
     { id: "annotationDensity", label: "注疏密度", domain: "Entry", range: "xsd:decimal", desc: "v3.0：刘注字数／正文字数，衡量刘孝标对该则的疏解强度。" },
     { id: "artifactFrequency", label: "名物频次", domain: "Entry", range: "xsd:integer", desc: "v3.0：单则内名物命中的总次数。" },
-    { id: "placeFrequency", label: "地名频次", domain: "Entry", range: "xsd:integer", desc: "v3.0：单则内地名命中的总次数。" }
+    { id: "placeFrequency", label: "地名频次", domain: "Entry", range: "xsd:integer", desc: "v3.0：单则内地名命中的总次数。" },
+    { id: "totalEntries", label: "条目总数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：全书条目（则）数，由统一语料逐门计数。" },
+    { id: "bodyChars", label: "正文总字数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：全部条目正文（简体通行本）字符总数。" },
+    { id: "annoChars", label: "刘注总字数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：刘孝标注全文字符总数。" },
+    { id: "annoSegments", label: "刘注分段数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：按条目切分后刘注的段落总数。" },
+    { id: "personCount", label: "人物实例数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：由正文与刘注回搜考订得到的人物实例总数。" },
+    { id: "cooccurrenceEdges", label: "同则共现边数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：人物在同一则条目中共现形成的关系边总数。" },
+    { id: "appraisalCount", label: "品藻目题条数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：含「如」「若」式比喻品评的目题原句总数。" },
+    { id: "overallDensity", label: "全书注正文比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：刘注总字数／正文总字数，全书尺度的注疏密度。" }
   ]
 };

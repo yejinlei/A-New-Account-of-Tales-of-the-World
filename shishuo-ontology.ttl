@@ -7,18 +7,18 @@
 @prefix schema: <http://schema.org/> .
 
 ################################################################
-# 《世说新语》深度本体论 · Schema v2.0.0 (TBox + ABox)
+# 《世说新语》深度本体论 · Schema v3.0.0 (TBox + ABox)
 # 4 轴 × 7 层 正交本体 + 真实公版语料实例
 # 本文件由 tools/gen_ttl.js 自动生成
-# 生成日期：2026-12-06
+# 生成日期：2026-12-07
 ################################################################
 
 <https://example.org/shishuo>
     a owl:Ontology ;
-    schema:dateModified "2026-12-06" ;
-    owl:versionInfo "2.0.0" ;
+    schema:dateModified "2026-12-07" ;
+    owl:versionInfo "3.0.0" ;
     rdfs:label "《世说新语》深度本体论"@zh , "A New Account of Tales of the World Ontology"@en ;
-    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。"@zh .
+    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize）六类数据型属性支撑专题深研的统计式研究。"@zh .
 
 # === 〇、四轴（Axes） ===
 ss:Axis_A1 a owl:Class, skos:Concept ; rdfs:label "版本注疏轴"@zh ; rdfs:comment "回答“哪一卷、哪一版、谁作注”：刘义庆原著 → 刘孝标注（引魏晋佚书 400 余种）→ 宋元明清刊本（宋淳熙本、明袁褧嘉趣堂本、王世懋批点本）→ 现代校笺本（余嘉锡《笺疏》、徐震堮《校笺》）。"@zh ; ss:axisId "A1" ; ss:axisEn "Edition & Commentary Axis" .
@@ -26,6 +26,7 @@ ss:Axis_A2 a owl:Class, skos:Concept ; rdfs:label "门类玄理轴"@zh ; rdfs:co
 ss:Axis_A3 a owl:Class, skos:Concept ; rdfs:label "士族人物轴"@zh ; rdfs:comment "回答“谁、属何门阀、与谁交游”：汉末清流 → 正始名士 → 竹林七贤 → 中朝名士 → 过江名士（琅邪王氏、陈郡谢氏、颍川庾氏、谯国桓氏等）→ 闺秀与方外高僧。"@zh ; ss:axisId "A3" ; ss:axisEn "Clan & Figure Axis" .
 ss:Axis_A4 a owl:Class, skos:Concept ; rdfs:label "时代风物轴"@zh ; rdfs:comment "回答“何时、何地、何雅集、何名物”：东汉末至东晋南渡的政局嬗变 → 洛阳/建康/会稽/荆州地理空间 → 兰亭、竹林、新亭等雅集 → 麈尾、五石散、古琴、书法等魏晋名物。"@zh ; ss:axisId "A4" ; ss:axisEn "Era & Milieu Axis" .
 ss:Axis_A5 a owl:Class, skos:Concept ; rdfs:label "阐释考辨轴"@zh ; rdfs:comment "回答“历代如何解读、此则虚实如何”：以单则（Entry）为锚点，自下而上分四层堆叠——L1 通行文本（刘宋原本、余嘉锡校订）、L2 刘孝标注（旁征汉魏六朝佚书）、L3 余嘉锡《世说新语笺疏》（笺、疏、校记分栏）、L4 现代学者解读（刘勃《世说俗谈》）。四层以 hasLayer 关联、以 belowLayer 表达叠压次序，供学术研究逐层比对。"@zh ; ss:axisId "A5" ; ss:axisEn "Interpretation & Criticism Axis" .
+ss:Axis_A6 a owl:Class, skos:Concept ; rdfs:label "主题研究轴"@zh ; rdfs:comment "回答“从文本能统计出什么”：不引入任何外部预设，全部指标由 1,130 则正文、3,186 段刘注、366 位人物实例的真实字符串直接计数产出。覆盖名物意象分布、地理空间频次、刘注疏密（注／正文比）、品藻目题、人物共现网络、门阀士族势力六大专题，每一项均可回溯到具体条目与原文片段。"@zh ; ss:axisId "A6" ; ss:axisEn "Thematic Research Axis" .
 
 # === 一、七层（Layers） ===
 ss:Layer_L0 a owl:Class, skos:Concept ; rdfs:label "元模型层"@zh ; rdfs:comment "本体的轴、层、粒度与约束规则自身的定义。"@zh ; ss:layerId "L0" ; ss:layerOrder "0"^^xsd:integer .
@@ -36,13 +37,13 @@ ss:Layer_L4 a owl:Class, skos:Concept ; rdfs:label "文献注疏层"@zh ; rdfs:c
 ss:Layer_L5 a owl:Class, skos:Concept ; rdfs:label "叙事风物层"@zh ; rdfs:comment "人物、雅集事件、地理空间、名物器用、典故成语——回答“谁、何时、何地、言行何如”。"@zh ; ss:layerId "L5" ; ss:layerOrder "5"^^xsd:integer .
 ss:Layer_L6 a owl:Class, skos:Concept ; rdfs:label "史传外延层"@zh ; rdfs:comment "《晋书》《三国志》《后汉书》正史互证、世说体后世仿作与现当代学术研究。"@zh ; ss:layerId "L6" ; ss:layerOrder "6"^^xsd:integer .
 
-# === 二、核心类（Classes，27） ===
+# === 二、核心类（Classes，31） ===
 ss:Edition a owl:Class ; rdfs:label "版本/刊本"@zh ; rdfs:comment "独立刊刻或校笺的《世说新语》文献实体（如宋淳熙本、明嘉趣堂本、余嘉锡笺疏本）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Volume a owl:Class ; rdfs:label "卷次（上/中/下）"@zh ; rdfs:comment "《世说新语》三卷形制：上卷（德行—文学）、中卷（方正—豪爽）、下卷（容止—仇隙）。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Chapter a owl:Class ; rdfs:label "门类（三十六门）"@zh ; rdfs:comment "按德行、言语、政事、文学等三十六目分门别类的核心编纂单元。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Entry a owl:Class ; rdfs:label "条目（则）"@zh ; rdfs:comment "《世说新语》最小独立叙事单元，全书共约 1130 则。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
 ss:Annotation a owl:Class ; rdfs:label "刘孝标注"@zh ; rdfs:comment "南朝梁刘孝标所作注文，旁征博引汉魏六朝典籍四百余种，多所补正与辨伪。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L4 .
-ss:CitedBook a owl:Class ; rdfs:label "刘注引书"@zh ; rdfs:comment "刘孝标注引用的古籍（如《晋阳秋》《竹林七贤论》《语林》《王氏谱》等），今多亡佚。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L6 .
+ss:CitedBook a owl:Class ; rdfs:label "刘注引书"@zh ; rdfs:comment "刘孝标注引用的古籍，本书由 3,186 段刘注实际抽检出 28 种带书名号典籍（如《晋阳秋》155 次、《语林》等），今多亡佚；历代考订总数达四百余种。"@zh ; ss:axis ss:Axis_A1 ; ss:layer ss:Layer_L6 .
 ss:EthosConcept a owl:Class ; rdfs:label "魏晋精神/玄理概念"@zh ; rdfs:comment "名教与自然、越名教而任自然、雅量、风流、言不尽意、声无哀乐等核心思想命题。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L1 .
 ss:Appraisal a owl:Class ; rdfs:label "人物品藻/目题"@zh ; rdfs:comment "魏晋名士相互品评的精警评语（如“朗朗如日月之入怀”“岩岩若孤松之独立”）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L2 .
 ss:Idiom a owl:Class ; rdfs:label "典故成语"@zh ; rdfs:comment "出自《世说新语》并流传至今的成语典故（如望梅止渴、东床快婿、雪夜访戴、新亭对泣）。"@zh ; ss:axis ss:Axis_A2 ; ss:layer ss:Layer_L5 .
@@ -62,10 +63,14 @@ ss:TextLayer a owl:Class ; rdfs:label "L1 通行文本层"@zh ; rdfs:comment "�
 ss:AnnotationLayer a owl:Class ; rdfs:label "L2 刘孝标注层"@zh ; rdfs:comment "考辨堆叠第二层：刘孝标注文及其所引汉魏六朝典籍，承担补义与辨伪。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L4 .
 ss:JianshuLayer a owl:Class ; rdfs:label "L3 余嘉锡笺疏层"@zh ; rdfs:comment "考辨堆叠第三层：余嘉锡《世说新语笺疏》的笺、疏与校分、小字按语，按条目索引与 L2 层叠。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L4 .
 ss:ModernLayer a owl:Class ; rdfs:label "L4 现代学者解读层"@zh ; rdfs:comment "考辨堆叠顶层：现代学者（如刘勃《世说俗谈》）对条目史事、人物与风气的整篇解读，覆盖约 266 则。"@zh ; ss:axis ss:Axis_A5 ; ss:layer ss:Layer_L6 .
-ss:PersonInstance a owl:Class ; rdfs:label "人物志实例"@zh ; rdfs:comment "由正文与刘注回搜考订的人物实例：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L5 .
+ss:PersonInstance a owl:Class ; rdfs:label "人物志实例"@zh ; rdfs:comment "由正文与刘注回搜考订的人物实例（当前实收 366 位、362 条同现边）：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。"@zh ; ss:axis ss:Axis_A3 ; ss:layer ss:Layer_L5 .
 ss:TimelineTrack a owl:Class ; rdfs:label "双轨时间轴"@zh ; rdfs:comment "人物志时间轴的两种轨道：上轨魏晋历史大事（31 件，166—420 年），下轨核心名士生卒年段（33 人）。"@zh ; ss:axis ss:Axis_A4 ; ss:layer ss:Layer_L6 .
+ss:ArtifactInstance a owl:Class ; rdfs:label "名物意象实例"@zh ; rdfs:comment "由正文与刘注全文检索得到的魏晋名物（麈尾、五石散、东床、屐、围棋、酒、琴等），记录其出现次数与代表条目，构成名物意象分布研究。"@zh ; ss:axis ss:Axis_A6 ; ss:layer ss:Layer_L5 .
+ss:PlaceInstance a owl:Class ; rdfs:label "地理空间实例"@zh ; rdfs:comment "由正文与刘注检索得到的历史地名（会稽、京口、兰亭、新亭、金谷、武昌等），记录频次与门类分布，构成地理空间研究。"@zh ; ss:axis ss:Axis_A6 ; ss:layer ss:Layer_L5 .
+ss:AppraisalPhrase a owl:Class ; rdfs:label "品藻目题实例"@zh ; rdfs:comment "由正文与刘注中「如」「若」式比喻品评句检索得到的人物品藻目题（如「朗朗如日月之入怀」），附所属条目。"@zh ; ss:axis ss:Axis_A6 ; ss:layer ss:Layer_L2 .
+ss:CorpusMetric a owl:Class ; rdfs:label "语料统计指标"@zh ; rdfs:comment "对 1,130 则语料直接计数得到的宏观指标：总则数、正文总字数、刘注总字数、注／正文密度、门类数、引书种数。"@zh ; ss:axis ss:Axis_A6 ; ss:layer ss:Layer_L0 .
 
-# === 三、对象属性（Object Properties，21） ===
+# === 三、对象属性（Object Properties，25） ===
 ss:belongsToChapter a owl:ObjectProperty ; rdfs:label "隶属门类"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Chapter .
 ss:belongsToVolume a owl:ObjectProperty ; rdfs:label "隶属卷次"@zh ; rdfs:domain ss:Chapter ; rdfs:range ss:Volume .
 ss:hasAnnotation a owl:ObjectProperty ; rdfs:label "附刘孝标注"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:Annotation .
@@ -87,8 +92,12 @@ ss:annotatedByScholar a owl:ObjectProperty ; rdfs:label "笺疏家批注"@zh ; r
 ss:interpretedBy a owl:ObjectProperty ; rdfs:label "现代解读"@zh ; rdfs:domain ss:ModernLayer ; rdfs:range ss:Commentator .
 ss:coOccursWith a owl:ObjectProperty ; rdfs:label "同则共现"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range ss:PersonInstance .
 ss:appearedInEntry a owl:ObjectProperty ; rdfs:label "出场于条目"@zh ; rdfs:domain ss:PersonInstance ; rdfs:range ss:Entry .
+ss:featuresArtifact a owl:ObjectProperty ; rdfs:label "涉及名物意象"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:ArtifactInstance .
+ss:occursAtPlace a owl:ObjectProperty ; rdfs:label "发生于地理空间"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:PlaceInstance .
+ss:appraisedAs a owl:ObjectProperty ; rdfs:label "品藻目题"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:AppraisalPhrase .
+ss:measuredBy a owl:ObjectProperty ; rdfs:label "由指标度量"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range ss:Entry .
 
-# === 四、数据属性（Datatype Properties，15） ===
+# === 四、数据属性（Datatype Properties，29） ===
 ss:courtesyName a owl:DatatypeProperty ; rdfs:label "字"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:sobriquet a owl:DatatypeProperty ; rdfs:label "小字/号"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:lifespan a owl:DatatypeProperty ; rdfs:label "生卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
@@ -104,6 +113,20 @@ ss:coOccurrenceWeight a owl:DatatypeProperty ; rdfs:label "共现权重"@zh ; rd
 ss:layerOrder a owl:DatatypeProperty ; rdfs:label "层序"@zh ; rdfs:domain ss:TextLayer ; rdfs:range xsd:integer .
 ss:birthYear a owl:DatatypeProperty ; rdfs:label "生年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:integer .
 ss:deathYear a owl:DatatypeProperty ; rdfs:label "卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:integer .
+ss:clanSize a owl:DatatypeProperty ; rdfs:label "士族势力规模"@zh ; rdfs:domain ss:Clan ; rdfs:range xsd:integer .
+ss:artifactCount a owl:DatatypeProperty ; rdfs:label "名物出现次数"@zh ; rdfs:domain ss:ArtifactInstance ; rdfs:range xsd:integer .
+ss:placeCount a owl:DatatypeProperty ; rdfs:label "地名出现次数"@zh ; rdfs:domain ss:PlaceInstance ; rdfs:range xsd:integer .
+ss:annotationDensity a owl:DatatypeProperty ; rdfs:label "注疏密度"@zh ; rdfs:domain ss:Entry ; rdfs:range xsd:decimal .
+ss:artifactFrequency a owl:DatatypeProperty ; rdfs:label "名物频次"@zh ; rdfs:domain ss:Entry ; rdfs:range xsd:integer .
+ss:placeFrequency a owl:DatatypeProperty ; rdfs:label "地名频次"@zh ; rdfs:domain ss:Entry ; rdfs:range xsd:integer .
+ss:totalEntries a owl:DatatypeProperty ; rdfs:label "条目总数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:bodyChars a owl:DatatypeProperty ; rdfs:label "正文总字数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:annoChars a owl:DatatypeProperty ; rdfs:label "刘注总字数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:annoSegments a owl:DatatypeProperty ; rdfs:label "刘注分段数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:personCount a owl:DatatypeProperty ; rdfs:label "人物实例数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:cooccurrenceEdges a owl:DatatypeProperty ; rdfs:label "同则共现边数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:appraisalCount a owl:DatatypeProperty ; rdfs:label "品藻目题条数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:overallDensity a owl:DatatypeProperty ; rdfs:label "全书注正文比"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:decimal .
 
 ################################################################
 # 五、本体实例（ABox Individuals）
@@ -10930,3 +10953,1120 @@ ss:Entry_仇隙_8 a ss:Entry, owl:NamedIndividual ;
     ss:belongsToChapter ss:Chapter_36 ;
     ss:involvesPerson ss:Person_ext_27 ;
     ss:entryText "桓玄将篡，桓脩欲因玄在脩母许袭之。庾夫人云：“汝等近，过我余年，我养之，不忍见行此事。”"@zh .
+# === 5.10 A6 主题研究实例 ===
+# 本段由 tools/gen_research_ttl.js 自动生成（A6 主题研究轴，Schema v3.0）
+# 全部数值来自 1,130 则正文与 3,186 段刘注的真实检索，不含臆造值。
+# ============================================================================
+
+# 5.10.1 语料宏观指标（CorpusMetric，8 条）
+ss:Metric_TotalEntries a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "条目总数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:totalEntries "1130"^^xsd:integer .
+ss:Metric_BodyChars a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "正文字数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:bodyChars "77047"^^xsd:integer .
+ss:Metric_AnnoChars a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "刘注字数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:annoChars "114114"^^xsd:integer .
+ss:Metric_AnnoSegments a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "刘注分段数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:annoSegments "3186"^^xsd:integer .
+ss:Metric_OverallDensity a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "全书注正文比"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:overallDensity "1.48"^^xsd:decimal .
+ss:Metric_PersonCount a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "人物实例数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:personCount "366"^^xsd:integer .
+ss:Metric_CooccurrenceEdges a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "同则共现边数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:cooccurrenceEdges "362"^^xsd:integer .
+ss:Metric_AppraisalCount a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "品藻目题条数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:appraisalCount "189"^^xsd:integer .
+
+# 5.10.2 名物意象（ArtifactInstance，26 种，经前字白名单与后字黑名单逐字核验）
+ss:Artifact_01_酒 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "酒"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 16 次，跨 8 门；分布为 任诞 5、方正 3、言语 2、谗险 2。"@zh .
+ss:Artifact_02_车 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "车"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 15 次，跨 10 门；分布为 德行 4、言语 2、方正 2、文学 1。"@zh .
+ss:Artifact_03_麈尾 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "麈尾"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 13 次，跨 7 门；分布为 文学 4、赏誉 2、伤逝 2、轻诋 2。"@zh .
+ss:Artifact_04_围棋 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "围棋"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 9 次，跨 5 门；分布为 雅量 3、巧艺 3、方正 1、排调 1。"@zh .
+ss:Artifact_05_船 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "船"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 7 次，跨 4 门；分布为 任诞 4、自新 1、栖逸 1、轻诋 1。"@zh .
+ss:Artifact_06_衣 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "衣"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 6 次，跨 5 门；分布为 贤媛 2、方正 1、雅量 1、栖逸 1。"@zh .
+ss:Artifact_07_琴 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "琴"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 4 次，跨 2 门；分布为 赏誉 2、伤逝 2。"@zh .
+ss:Artifact_08_兰 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "兰"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 4 次，跨 3 门；分布为 政事 2、言语 1、企羡 1。"@zh .
+ss:Artifact_09_桑 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "桑"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 4 次，跨 3 门；分布为 言语 2、规箴 1、术解 1。"@zh .
+ss:Artifact_10_席 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "席"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 4 次，跨 2 门；分布为 德行 3、赏誉 1。"@zh .
+ss:Artifact_11_枕 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "枕"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 3 次，跨 3 门；分布为 文学 1、赏誉 1、排调 1。"@zh .
+ss:Artifact_12_鱼 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "鱼"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 3 次，跨 2 门；分布为 任诞 2、言语 1。"@zh .
+ss:Artifact_13_鹤 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "鹤"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 3 次，跨 2 门；分布为 排调 2、言语 1。"@zh .
+ss:Artifact_14_松 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "松"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 3 次，跨 2 门；分布为 言语 2、方正 1。"@zh .
+ss:Artifact_15_寒食散 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "寒食散"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 1 门；分布为 言语 2。"@zh .
+ss:Artifact_16_屐 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "屐"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 2 门；分布为 容止 1、忿狷 1。"@zh .
+ss:Artifact_17_鼓 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "鼓"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 2 门；分布为 言语 1、伤逝 1。"@zh .
+ss:Artifact_18_马 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "马"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 2 门；分布为 贤媛 1、简傲 1。"@zh .
+ss:Artifact_19_剑 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "剑"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 1 门；分布为 假谲 2。"@zh .
+ss:Artifact_20_堂 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "堂"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 2 次，跨 2 门；分布为 德行 1、栖逸 1。"@zh .
+ss:Artifact_21_五石散 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "五石散"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 言语 1。"@zh .
+ss:Artifact_22_筝 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "筝"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 文学 1。"@zh .
+ss:Artifact_23_驴 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "驴"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 排调 1。"@zh .
+ss:Artifact_24_柏 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "柏"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 言语 1。"@zh .
+ss:Artifact_25_扇 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "扇"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 轻诋 1。"@zh .
+ss:Artifact_26_园 a ss:ArtifactInstance, owl:NamedIndividual ;
+    rdfs:label "园"@zh ;
+    rdfs:comment "《世说新语》名物实例：全书命中 1 次，跨 1 门；分布为 假谲 1。"@zh .
+
+# 5.10.3 地理空间与门阀郡望（PlaceInstance，52 个）
+ss:PlaceX_01_琅邪 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "琅邪"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 55 次，跨 16 门；分布为 言语 11、文学 8、德行 5、方正 5。"@zh .
+ss:PlaceX_02_吴 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "吴"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 51 次，跨 16 门；分布为 德行 7、言语 6、品藻 6、政事 4。"@zh .
+ss:PlaceX_03_豫章 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "豫章"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 48 次，跨 14 门；分布为 德行 10、言语 7、方正 5、赏誉 5。"@zh .
+ss:PlaceX_04_荆州 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "荆州"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 45 次，跨 21 门；分布为 德行 5、识鉴 5、文学 4、任诞 4。"@zh .
+ss:PlaceX_05_太原 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "太原"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 40 次，跨 15 门；分布为 言语 8、排调 5、文学 4、赏誉 4。"@zh .
+ss:PlaceX_06_汝南 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "汝南"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 35 次，跨 9 门；分布为 赏誉 9、德行 7、贤媛 6、言语 4。"@zh .
+ss:PlaceX_07_齐 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "齐"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 30 次，跨 10 门；分布为 言语 13、品藻 3、排调 3、文学 2。"@zh .
+ss:PlaceX_08_会稽 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "会稽"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 25 次，跨 14 门；分布为 文学 6、方正 3、言语 2、政事 2。"@zh .
+ss:PlaceX_09_武昌 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "武昌"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 21 次，跨 14 门；分布为 识鉴 3、伤逝 3、政事 2、赏誉 2。"@zh .
+ss:PlaceX_10_豫州 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "豫州"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 20 次，跨 11 门；分布为 言语 3、赏誉 3、德行 2、方正 2。"@zh .
+ss:PlaceX_11_成都 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "成都"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 16 次，跨 8 门；分布为 言语 3、赏誉 3、尤悔 3、识鉴 2。"@zh .
+ss:PlaceX_12_平原 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "平原"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 16 次，跨 11 门；分布为 言语 3、识鉴 2、规箴 2、术解 2。"@zh .
+ss:PlaceX_13_扬州 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "扬州"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 15 次，跨 12 门；分布为 言语 3、政事 2、文学 1、识鉴 1。"@zh .
+ss:PlaceX_14_河内 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "河内"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 13 次，跨 4 门；分布为 方正 5、政事 4、言语 2、任诞 2。"@zh .
+ss:PlaceX_15_丹阳 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "丹阳"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 13 次，跨 10 门；分布为 言语 3、德行 2、方正 1、雅量 1。"@zh .
+ss:PlaceX_16_蜀 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "蜀"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 13 次，跨 7 门；分布为 任诞 4、识鉴 3、豪爽 2、政事 1。"@zh .
+ss:PlaceX_17_梁 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "梁"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 13 次，跨 8 门；分布为 言语 4、规箴 2、豪爽 2、德行 1。"@zh .
+ss:PlaceX_18_赵 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "赵"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 13 次，跨 6 门；分布为 赏誉 5、贤媛 3、言语 2、德行 1。"@zh .
+ss:PlaceX_19_泰山 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "泰山"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 12 次，跨 6 门；分布为 德行 3、言语 3、方正 3、文学 1。"@zh .
+ss:PlaceX_20_淮南 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "淮南"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 9 次，跨 7 门；分布为 德行 2、言语 2、方正 1、品藻 1。"@zh .
+ss:PlaceX_21_燕 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "燕"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 9 次，跨 6 门；分布为 轻诋 3、贤媛 2、雅量 1、赏誉 1。"@zh .
+ss:PlaceX_22_武陵 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "武陵"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 8 次，跨 3 门；分布为 雅量 4、政事 2、黜免 2。"@zh .
+ss:PlaceX_23_东海 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "东海"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 7 次，跨 4 门；分布为 政事 2、赏誉 2、贤媛 2、品藻 1。"@zh .
+ss:PlaceX_24_吴郡 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "吴郡"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 7 次，跨 4 门；分布为 德行 2、政事 2、任诞 2、简傲 1。"@zh .
+ss:PlaceX_25_楚 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "楚"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 7 次，跨 3 门；分布为 言语 5、识鉴 1、豪爽 1。"@zh .
+ss:PlaceX_26_雍州 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "雍州"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 7 次，跨 5 门；分布为 任诞 3、文学 1、方正 1、识鉴 1。"@zh .
+ss:PlaceX_27_京口 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "京口"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 5 门；分布为 雅量 2、言语 1、赏誉 1、捷悟 1。"@zh .
+ss:PlaceX_28_长沙 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "长沙"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 3 门；分布为 言语 4、文学 1、品藻 1。"@zh .
+ss:PlaceX_29_金谷 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "金谷"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 4 门；分布为 品藻 3、容止 1、企羡 1、仇隙 1。"@zh .
+ss:PlaceX_30_新亭 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "新亭"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 5 门；分布为 言语 2、雅量 1、任诞 1、排调 1。"@zh .
+ss:PlaceX_31_曲阿 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "曲阿"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 2 门；分布为 言语 5、排调 1。"@zh .
+ss:PlaceX_32_清河 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "清河"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 6 次，跨 4 门；分布为 自新 2、贤媛 2、赏誉 1、尤悔 1。"@zh .
+ss:PlaceX_33_江陵 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "江陵"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 5 次，跨 4 门；分布为 政事 2、言语 1、文学 1、任诞 1。"@zh .
+ss:PlaceX_34_颍川 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "颍川"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 5 次，跨 3 门；分布为 言语 3、品藻 1、排调 1。"@zh .
+ss:PlaceX_35_新安 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "新安"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 5 次，跨 2 门；分布为 黜免 4、赏誉 1。"@zh .
+ss:PlaceX_36_山阴 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "山阴"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 4 次，跨 3 门；分布为 任诞 2、言语 1、仇隙 1。"@zh .
+ss:PlaceX_37_襄阳 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "襄阳"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 4 次，跨 3 门；分布为 任诞 2、豪爽 1、排调 1。"@zh .
+ss:PlaceX_38_建康 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "建康"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 3 门；分布为 言语 1、赏誉 1、轻诋 1。"@zh .
+ss:PlaceX_39_洛阳 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "洛阳"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 3 门；分布为 德行 1、容止 1、贤媛 1。"@zh .
+ss:PlaceX_40_长安 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "长安"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 1 门；分布为 夙惠 3。"@zh .
+ss:PlaceX_41_石城 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "石城"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 2 门；分布为 伤逝 2、文学 1。"@zh .
+ss:PlaceX_42_南阳 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "南阳"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 2 门；分布为 栖逸 2、方正 1。"@zh .
+ss:PlaceX_43_庐江 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "庐江"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 1 门；分布为 方正 3。"@zh .
+ss:PlaceX_44_广陵 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "广陵"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 2 门；分布为 雅量 2、方正 1。"@zh .
+ss:PlaceX_45_中山 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "中山"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 3 次，跨 3 门；分布为 言语 1、雅量 1、轻诋 1。"@zh .
+ss:PlaceX_46_牛渚 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "牛渚"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 2 次，跨 2 门；分布为 文学 1、豪爽 1。"@zh .
+ss:PlaceX_47_琅琊 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "琅琊"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 2 次，跨 2 门；分布为 轻诋 1、假谲 1。"@zh .
+ss:PlaceX_48_兰亭 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "兰亭"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 1 次，跨 1 门；分布为 企羡 1。"@zh .
+ss:PlaceX_49_庐山 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "庐山"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 1 次，跨 1 门；分布为 规箴 1。"@zh .
+ss:PlaceX_50_陈郡 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "陈郡"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 1 次，跨 1 门；分布为 任诞 1。"@zh .
+ss:PlaceX_51_零陵 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "零陵"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 1 次，跨 1 门；分布为 言语 1。"@zh .
+ss:PlaceX_52_魏郡 a ss:PlaceInstance, owl:NamedIndividual ;
+    rdfs:label "魏郡"@zh ;
+    rdfs:comment "《世说新语》地理空间实例：全书命中 1 次，跨 1 门；分布为 言语 1。"@zh .
+
+# 5.10.4 人物品藻目题（AppraisalPhrase，本段收录 189 / 189 条，含 entry 溯源）
+ss:Appraisal_001 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "虽闲室之内，严若朝典"@zh ;
+    rdfs:seeAlso ss:Entry_德行_10 ;
+    rdfs:comment "《德行》第 10 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_002 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "母于是感悟，爱之如己子"@zh ;
+    rdfs:seeAlso ss:Entry_德行_14 ;
+    rdfs:comment "《德行》第 14 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_003 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "于是文武奔驰，如徇身首之急"@zh ;
+    rdfs:seeAlso ss:Entry_方正_4 ;
+    rdfs:comment "《方正》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_004 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "五子若殒，亦复无淮"@zh ;
+    rdfs:seeAlso ss:Entry_方正_4 ;
+    rdfs:comment "《方正》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_005 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "退人以礼；今之君子，进人若将加诸膝"@zh ;
+    rdfs:seeAlso ss:Entry_方正_16 ;
+    rdfs:comment "《方正》第 16 则品藻目题，正文原文直引。品评者：雄。"@zh .
+ss:Appraisal_006 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "进人若将加诸膝，退人若将坠诸渊"@zh ;
+    rdfs:seeAlso ss:Entry_方正_16 ;
+    rdfs:comment "《方正》第 16 则品藻目题，正文原文直引。品评者：雄。"@zh .
+ss:Appraisal_007 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "而君臣之义绝，何如"@zh ;
+    rdfs:seeAlso ss:Entry_方正_16 ;
+    rdfs:comment "《方正》第 16 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_008 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "进人若将加诸膝"@zh ;
+    rdfs:seeAlso ss:Entry_方正_16 ;
+    rdfs:comment "《方正》第 16 则品藻目题，正文原文直引。品评者：雄。"@zh .
+ss:Appraisal_009 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "退人若将坠诸渊"@zh ;
+    rdfs:seeAlso ss:Entry_方正_16 ;
+    rdfs:comment "《方正》第 16 则品藻目题，正文原文直引。品评者：雄。"@zh .
+ss:Appraisal_010 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "今始知不如也"@zh ;
+    rdfs:seeAlso ss:Entry_方正_23 ;
+    rdfs:comment "《方正》第 23 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_011 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "充晏然，神意自若"@zh ;
+    rdfs:seeAlso ss:Entry_方正_28 ;
+    rdfs:comment "《方正》第 28 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_012 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "王手尝不如两道许，而欲敌道戏"@zh ;
+    rdfs:seeAlso ss:Entry_方正_42 ;
+    rdfs:comment "《方正》第 42 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_013 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "人言汝胜我，定不如我"@zh ;
+    rdfs:seeAlso ss:Entry_方正_47 ;
+    rdfs:comment "《方正》第 47 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_014 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "直答语王脩龄若饥，自当就谢仁祖索食"@zh ;
+    rdfs:seeAlso ss:Entry_方正_52 ;
+    rdfs:comment "《方正》第 52 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_015 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "臣不如恭，忠孝亦何可以假人"@zh ;
+    rdfs:seeAlso ss:Entry_方正_64 ;
+    rdfs:comment "《方正》第 64 则品藻目题，正文原文直引。品评者：王答。"@zh .
+ss:Appraisal_016 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "南郡鹅每不如，甚以为忿"@zh ;
+    rdfs:seeAlso ss:Entry_忿狷_8 ;
+    rdfs:comment "《忿狷》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_017 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "欲申其怀，因如醉跪帝前"@zh ;
+    rdfs:seeAlso ss:Entry_规箴_7 ;
+    rdfs:comment "《规箴》第 7 则品藻目题，正文原文直引。品评者：帝尝在陵。"@zh .
+ss:Appraisal_018 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "驰击若飞，双甄所指"@zh ;
+    rdfs:seeAlso ss:Entry_规箴_25 ;
+    rdfs:comment "《规箴》第 25 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_019 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "骋良马，驰击若飞"@zh ;
+    rdfs:seeAlso ss:Entry_规箴_25 ;
+    rdfs:comment "《规箴》第 25 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_020 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "神气豪上，傍若无人"@zh ;
+    rdfs:seeAlso ss:Entry_豪爽_1 ;
+    rdfs:comment "《豪爽》第 1 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_021 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "陈以如意拄颊，望鸡笼山叹曰：孙伯符志业不遂"@zh ;
+    rdfs:seeAlso ss:Entry_豪爽_11 ;
+    rdfs:comment "《豪爽》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_022 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "唯东北角如有人迹"@zh ;
+    rdfs:seeAlso ss:Entry_惑溺_5 ;
+    rdfs:comment "《惑溺》第 5 则品藻目题，正文原文直引。品评者：使反。"@zh .
+ss:Appraisal_023 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "无为遂负如来也"@zh ;
+    rdfs:seeAlso ss:Entry_假谲_11 ;
+    rdfs:comment "《假谲》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_024 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "殊不如人所传，那得至今未有婚处"@zh ;
+    rdfs:seeAlso ss:Entry_假谲_12 ;
+    rdfs:comment "《假谲》第 12 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_025 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "便阳言：此定可，殊不如人所传"@zh ;
+    rdfs:seeAlso ss:Entry_假谲_12 ;
+    rdfs:comment "《假谲》第 12 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_026 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "箕踞啸歌，酣放自若"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_1 ;
+    rdfs:comment "《简傲》第 1 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_027 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "不得不与饮酒；不如公荣者，不可不与饮酒；唯公荣"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_2 ;
+    rdfs:comment "《简傲》第 2 则品藻目题，正文原文直引。品评者：或有。"@zh .
+ss:Appraisal_028 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "康扬槌不辍，傍若无人"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_3 ;
+    rdfs:comment "《简傲》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_029 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "神色自若，傍若无人"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_6 ;
+    rdfs:comment "《简傲》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_030 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "下弄，神色自若"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_6 ;
+    rdfs:comment "《简傲》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_031 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "都无所说，直以如意指四坐云：诸君皆是劲卒"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_14 ;
+    rdfs:comment "《简傲》第 14 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_032 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "指麾好恶，傍若无人"@zh ;
+    rdfs:seeAlso ss:Entry_简傲_17 ;
+    rdfs:comment "《简傲》第 17 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_033 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "或讙哗少智谞，或口如含胶饴"@zh ;
+    rdfs:seeAlso ss:Entry_排调_7 ;
+    rdfs:comment "《排调》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_034 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "或口如含胶饴，或头如巾虀杵"@zh ;
+    rdfs:seeAlso ss:Entry_排调_7 ;
+    rdfs:comment "《排调》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_035 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "或头如巾虀杵"@zh ;
+    rdfs:seeAlso ss:Entry_排调_7 ;
+    rdfs:comment "《排调》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_036 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "殷豫章与书，送一折角如意以调之"@zh ;
+    rdfs:seeAlso ss:Entry_排调_23 ;
+    rdfs:comment "《排调》第 23 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_037 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "诸人每相与言：安石不肯出，将如苍生何"@zh ;
+    rdfs:seeAlso ss:Entry_排调_26 ;
+    rdfs:comment "《排调》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_038 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "因倚如醉，戏曰：卿屡违朝旨"@zh ;
+    rdfs:seeAlso ss:Entry_排调_26 ;
+    rdfs:comment "《排调》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_039 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "多少饮酒，因倚如醉"@zh ;
+    rdfs:seeAlso ss:Entry_排调_26 ;
+    rdfs:comment "《排调》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_040 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "今亦苍生将如卿何"@zh ;
+    rdfs:seeAlso ss:Entry_排调_26 ;
+    rdfs:comment "《排调》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_041 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "因倚如醉"@zh ;
+    rdfs:seeAlso ss:Entry_排调_26 ;
+    rdfs:comment "《排调》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_042 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "泛泛若水中之凫"@zh ;
+    rdfs:seeAlso ss:Entry_排调_45 ;
+    rdfs:comment "《排调》第 45 则品藻目题，正文原文直引。品评者：子猷承。"@zh .
+ss:Appraisal_043 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "且小如意，亦好豫人家事"@zh ;
+    rdfs:seeAlso ss:Entry_排调_60 ;
+    rdfs:comment "《排调》第 60 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_044 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "既不可复得，且小如意"@zh ;
+    rdfs:seeAlso ss:Entry_排调_60 ;
+    rdfs:comment "《排调》第 60 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_045 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "祖参军如从屋漏中来"@zh ;
+    rdfs:seeAlso ss:Entry_排调_64 ;
+    rdfs:comment "《排调》第 64 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_046 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "肃慎贡其楛矢；如其不尔，篱壁闲物"@zh ;
+    rdfs:seeAlso ss:Entry_排调_65 ;
+    rdfs:comment "《排调》第 65 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_047 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "王敦初尚主，如厕"@zh ;
+    rdfs:seeAlso ss:Entry_纰漏_1 ;
+    rdfs:comment "《纰漏》第 1 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_048 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "吾不如子；论王霸之余策，览倚仗之要害"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_3 ;
+    rdfs:comment "《品藻》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_049 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "与时浮沉，吾不如子；论王霸之余策"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_3 ;
+    rdfs:comment "《品藻》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_050 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "能以天下声教为己任者，不如也"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_5 ;
+    rdfs:comment "《品藻》第 5 则品藻目题，正文原文直引。品评者：陔。"@zh .
+ss:Appraisal_051 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "使百僚准则，臣不如亮"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_17 ;
+    rdfs:comment "《品藻》第 17 则品藻目题，正文原文直引。品评者：答。"@zh .
+ss:Appraisal_052 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "亮不如臣；从容廊庙，臣不如亮"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_22 ;
+    rdfs:comment "《品藻》第 22 则品藻目题，正文原文直引。品评者：对。"@zh .
+ss:Appraisal_053 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "臣不如亮"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_22 ;
+    rdfs:comment "《品藻》第 22 则品藻目题，正文原文直引。品评者：对。"@zh .
+ss:Appraisal_054 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "不减父祖；然旷澹处，故当不如尔"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_23 ;
+    rdfs:comment "《品藻》第 23 则品藻目题，正文原文直引。品评者：王。"@zh .
+ss:Appraisal_055 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "时人道阮思旷：骨气不及右军，简秀不如真长"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_056 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "思致不如渊源，而兼有诸人之美"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_057 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "简秀不如真长，韶润不如仲祖"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_058 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "韶润不如仲祖，思致不如渊源"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_059 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "简秀不如真长"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_060 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "韶润不如仲祖"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_061 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "思致不如渊源"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_30 ;
+    rdfs:comment "《品藻》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_062 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "悉不如诸贤；至于斟酌时宜，笼罩当世"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_063 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "王仲祖何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_064 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "谢仁祖何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_065 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "阮思旷何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_066 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "殷洪远何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_067 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "桓温何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_068 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "袁羊何如"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_36 ;
+    rdfs:comment "《品藻》第 36 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_069 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "汝兄自不如伊"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_64 ;
+    rdfs:comment "《品藻》第 64 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_070 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "曹蜍、李志虽见在，厌厌如九泉下人"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_68 ;
+    rdfs:comment "《品藻》第 68 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_071 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "懔懔恒如有生气"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_68 ;
+    rdfs:comment "《品藻》第 68 则品藻目题，正文原文直引。品评者：庾道季。"@zh .
+ss:Appraisal_072 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "厌厌如九泉下人"@zh ;
+    rdfs:seeAlso ss:Entry_品藻_68 ;
+    rdfs:comment "《品藻》第 68 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_073 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "闻上(口酋)然有声，如数部鼓吹"@zh ;
+    rdfs:seeAlso ss:Entry_栖逸_1 ;
+    rdfs:comment "《栖逸》第 1 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_074 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "值己匮乏，村人亦如之"@zh ;
+    rdfs:seeAlso ss:Entry_栖逸_8 ;
+    rdfs:comment "《栖逸》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_075 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "作太傅形象，衣冠状貌如平生"@zh ;
+    rdfs:seeAlso ss:Entry_巧艺_4 ;
+    rdfs:comment "《巧艺》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_076 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "看画者寻之，定觉益三毛如有神明"@zh ;
+    rdfs:seeAlso ss:Entry_巧艺_9 ;
+    rdfs:comment "《巧艺》第 9 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_077 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "定觉益三毛如有神明，殊胜未安时"@zh ;
+    rdfs:seeAlso ss:Entry_巧艺_9 ;
+    rdfs:comment "《巧艺》第 9 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_078 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "飞白拂其上，使如轻云之蔽日"@zh ;
+    rdfs:seeAlso ss:Entry_巧艺_11 ;
+    rdfs:comment "《巧艺》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_079 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "还其所如"@zh ;
+    rdfs:seeAlso ss:Entry_轻诋_8 ;
+    rdfs:comment "《轻诋》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_080 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "负重致远，曾不若一羸牸"@zh ;
+    rdfs:seeAlso ss:Entry_轻诋_11 ;
+    rdfs:comment "《轻诋》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_081 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "与伏滔比肩，亦何辱如之"@zh ;
+    rdfs:seeAlso ss:Entry_轻诋_12 ;
+    rdfs:comment "《轻诋》第 12 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_082 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "籍饮啖不辍，神色自若"@zh ;
+    rdfs:seeAlso ss:Entry_任诞_2 ;
+    rdfs:comment "《任诞》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_083 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "不可不与饮；不如公荣者，亦不可不与饮；是公荣辈者"@zh ;
+    rdfs:seeAlso ss:Entry_任诞_4 ;
+    rdfs:comment "《任诞》第 4 则品藻目题，正文原文直引。品评者：答。"@zh .
+ss:Appraisal_084 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "投马绝叫，傍若无人"@zh ;
+    rdfs:seeAlso ss:Entry_任诞_34 ;
+    rdfs:comment "《任诞》第 34 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_085 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "宣武验以蜀城阙簿，皆如其言"@zh ;
+    rdfs:seeAlso ss:Entry_任诞_41 ;
+    rdfs:comment "《任诞》第 41 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_086 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "时人目夏侯太初朗朗如日月之入怀"@zh ;
+    rdfs:seeAlso ss:Entry_容止_4 ;
+    rdfs:comment "《容止》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_087 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "李安国颓唐如玉山之将崩"@zh ;
+    rdfs:seeAlso ss:Entry_容止_4 ;
+    rdfs:comment "《容止》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_088 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "岩岩若孤松之独立；其醉也，傀俄若玉山之将崩"@zh ;
+    rdfs:seeAlso ss:Entry_容止_5 ;
+    rdfs:comment "《容止》第 5 则品藻目题，正文原文直引。品评者：山公。"@zh .
+ss:Appraisal_089 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "傀俄若玉山之将崩"@zh ;
+    rdfs:seeAlso ss:Entry_容止_5 ;
+    rdfs:comment "《容止》第 5 则品藻目题，正文原文直引。品评者：山公。"@zh .
+ss:Appraisal_090 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "裴令公目：王安丰眼烂烂如岩下电"@zh ;
+    rdfs:seeAlso ss:Entry_容止_6 ;
+    rdfs:comment "《容止》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_091 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "虽复终日调畅，若不堪罗绮"@zh ;
+    rdfs:seeAlso ss:Entry_容止_16 ;
+    rdfs:comment "《容止》第 16 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_092 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "人久闻其名，观者如堵墙"@zh ;
+    rdfs:seeAlso ss:Entry_容止_19 ;
+    rdfs:comment "《容止》第 19 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_093 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "刘尹道桓公：鬓如反猬皮，眉如紫石棱"@zh ;
+    rdfs:seeAlso ss:Entry_容止_27 ;
+    rdfs:comment "《容止》第 27 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_094 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "时人目王右军：飘如游云，矫若惊龙"@zh ;
+    rdfs:seeAlso ss:Entry_容止_30 ;
+    rdfs:comment "《容止》第 30 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_095 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "自然湛若神君，公亦万夫之望"@zh ;
+    rdfs:seeAlso ss:Entry_容止_34 ;
+    rdfs:comment "《容止》第 34 则品藻目题，正文原文直引。品评者：王。"@zh .
+ss:Appraisal_096 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "朝堂犹暗；唯会稽王来，轩轩如朝霞举"@zh ;
+    rdfs:seeAlso ss:Entry_容止_35 ;
+    rdfs:comment "《容止》第 35 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_097 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "今日视此虽近，邈若山河"@zh ;
+    rdfs:seeAlso ss:Entry_伤逝_2 ;
+    rdfs:comment "《伤逝》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_098 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "感念亡儿，若在初没"@zh ;
+    rdfs:seeAlso ss:Entry_伤逝_8 ;
+    rdfs:comment "《伤逝》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_099 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "世目李元礼：谡谡如劲松下风"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_2 ;
+    rdfs:comment "《赏誉》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_100 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "裴令公目夏侯太初：肃肃如入廊庙中，不修敬而人自敬"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_8 ;
+    rdfs:comment "《赏誉》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_101 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "见山巨源，如登山临下"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_8 ;
+    rdfs:comment "《赏誉》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_102 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "见钟士季，如观武库"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_8 ;
+    rdfs:comment "《赏誉》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_103 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "王戎目山巨源：如璞玉浑金，人皆钦其宝"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_10 ;
+    rdfs:comment "《赏誉》第 10 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_104 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "见长和哀容举止，宛若成人"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_11 ;
+    rdfs:comment "《赏誉》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_105 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "庾子嵩目和峤：森森如千丈松，虽磊砢有节目"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_15 ;
+    rdfs:comment "《赏誉》第 15 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_106 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "回策如萦，名骑无以过之"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_17 ;
+    rdfs:comment "《赏誉》第 17 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_107 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "叔姿形既妙，回策如萦"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_17 ;
+    rdfs:comment "《赏誉》第 17 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_108 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "人之水镜也，见之若披云雾睹青天"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_23 ;
+    rdfs:comment "《赏誉》第 23 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_109 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "闲习礼度，不如式瞻仪形"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_34 ;
+    rdfs:comment "《赏誉》第 34 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_110 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "讽味遗言，不如亲承音旨"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_34 ;
+    rdfs:comment "《赏誉》第 34 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_111 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "庾公目中郎：神气融散，差如得上"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_42 ;
+    rdfs:comment "《赏誉》第 42 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_112 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "卞令目叔向：朗朗如百间屋"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_50 ;
+    rdfs:comment "《赏誉》第 50 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_113 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "阿平若在，当复绝倒"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_51 ;
+    rdfs:comment "《赏誉》第 51 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_114 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "胡毋彦国吐佳言如屑，后进领袖"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_53 ;
+    rdfs:comment "《赏誉》第 53 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_115 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "世目周侯：嶷如断山"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_56 ;
+    rdfs:comment "《赏誉》第 56 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_116 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "无非德音，如恨不苦"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_92 ;
+    rdfs:comment "《赏誉》第 92 则品藻目题，正文原文直引。品评者：林公。"@zh .
+ss:Appraisal_117 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "谢公道豫章：若遇七贤，必自把臂入林"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_97 ;
+    rdfs:comment "《赏誉》第 97 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_118 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "天锡见其风神清令，言话如流"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_152 ;
+    rdfs:comment "《赏誉》第 152 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_119 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "言话如流，陈说古今"@zh ;
+    rdfs:seeAlso ss:Entry_赏誉_152 ;
+    rdfs:comment "《赏誉》第 152 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_120 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "二贤若穆，则国之休"@zh ;
+    rdfs:seeAlso ss:Entry_识鉴_3 ;
+    rdfs:comment "《识鉴》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_121 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "后皆如其言"@zh ;
+    rdfs:seeAlso ss:Entry_识鉴_3 ;
+    rdfs:comment "《识鉴》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_122 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "二贤若穆"@zh ;
+    rdfs:seeAlso ss:Entry_识鉴_3 ;
+    rdfs:comment "《识鉴》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_123 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "遂渐炽盛，皆如公言"@zh ;
+    rdfs:seeAlso ss:Entry_识鉴_4 ;
+    rdfs:comment "《识鉴》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_124 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "终乖爱好，果如其言"@zh ;
+    rdfs:seeAlso ss:Entry_识鉴_26 ;
+    rdfs:comment "《识鉴》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_125 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "俄而大将军作乱，如其所言"@zh ;
+    rdfs:seeAlso ss:Entry_术解_5 ;
+    rdfs:comment "《术解》第 5 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_126 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "截断如公长，置床上常寝处"@zh ;
+    rdfs:seeAlso ss:Entry_术解_8 ;
+    rdfs:comment "《术解》第 8 则品藻目题，正文原文直引。品评者：郭。"@zh .
+ss:Appraisal_127 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "得一柏树，截断如公长"@zh ;
+    rdfs:seeAlso ss:Entry_术解_8 ;
+    rdfs:comment "《术解》第 8 则品藻目题，正文原文直引。品评者：郭。"@zh .
+ss:Appraisal_128 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "去数段许纸如拳大；剖看，乃先所服符也"@zh ;
+    rdfs:seeAlso ss:Entry_术解_10 ;
+    rdfs:comment "《术解》第 10 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_129 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "即大下，去数段许纸如拳大；剖看"@zh ;
+    rdfs:seeAlso ss:Entry_术解_10 ;
+    rdfs:comment "《术解》第 10 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_130 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "抱疾来久，若蒙官一脉"@zh ;
+    rdfs:seeAlso ss:Entry_术解_11 ;
+    rdfs:comment "《术解》第 11 则品藻目题，正文原文直引。品评者：诘。"@zh .
+ss:Appraisal_131 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "明惠若神，魏武奇爱之"@zh ;
+    rdfs:seeAlso ss:Entry_夙惠_2 ;
+    rdfs:comment "《夙惠》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_132 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "何晏七岁，明惠若神"@zh ;
+    rdfs:seeAlso ss:Entry_夙惠_2 ;
+    rdfs:comment "《夙惠》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_133 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "于时闻语，神情如不相属"@zh ;
+    rdfs:seeAlso ss:Entry_夙惠_4 ;
+    rdfs:comment "《夙惠》第 4 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_134 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "又与新衣箸令出，客多羞不能如厕"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_2 ;
+    rdfs:comment "《汰侈》第 2 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_135 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "崇牛数十步后，迅若飞禽"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_5 ;
+    rdfs:comment "《汰侈》第 5 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_136 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "王武子语君夫：我射不如卿，今指赌卿牛"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_6 ;
+    rdfs:comment "《汰侈》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_137 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "光彩溢目者六七枚，如恺许比甚众"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_8 ;
+    rdfs:comment "《汰侈》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_138 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "以铁如意击之，应手而碎"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_8 ;
+    rdfs:comment "《汰侈》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_139 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "崇视讫，以铁如意击之"@zh ;
+    rdfs:seeAlso ss:Entry_汰侈_8 ;
+    rdfs:comment "《汰侈》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_140 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "唯王夷甫来，如小屈"@zh ;
+    rdfs:seeAlso ss:Entry_文学_12 ;
+    rdfs:comment "《文学》第 12 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_141 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "顾看两王掾，辄翣如生母狗馨"@zh ;
+    rdfs:seeAlso ss:Entry_文学_22 ;
+    rdfs:comment "《文学》第 22 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_142 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "北人看书，如显处视月；南人学问"@zh ;
+    rdfs:seeAlso ss:Entry_文学_25 ;
+    rdfs:comment "《文学》第 25 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_143 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "刘真长与殷渊源谈，刘理如小屈"@zh ;
+    rdfs:seeAlso ss:Entry_文学_26 ;
+    rdfs:comment "《文学》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_144 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "刘理如小屈，殷曰：恶"@zh ;
+    rdfs:seeAlso ss:Entry_文学_26 ;
+    rdfs:comment "《文学》第 26 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_145 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "初视维摩诘，疑般若波罗密太多"@zh ;
+    rdfs:seeAlso ss:Entry_文学_50 ;
+    rdfs:comment "《文学》第 50 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_146 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "疑般若波罗密太多，后见小品"@zh ;
+    rdfs:seeAlso ss:Entry_文学_50 ;
+    rdfs:comment "《文学》第 50 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_147 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "既迎真长，孙意己不如"@zh ;
+    rdfs:seeAlso ss:Entry_文学_56 ;
+    rdfs:comment "《文学》第 56 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_148 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "非赋之所尽；若无意邪"@zh ;
+    rdfs:seeAlso ss:Entry_文学_75 ;
+    rdfs:comment "《文学》第 75 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_149 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "无处不善；陆文若排沙简金，往往见宝"@zh ;
+    rdfs:seeAlso ss:Entry_文学_84 ;
+    rdfs:comment "《文学》第 84 则品藻目题，正文原文直引。品评者：孙兴公。"@zh .
+ss:Appraisal_150 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "孙兴公道：曹辅佐才如白地明光锦，裁为负版裤"@zh ;
+    rdfs:seeAlso ss:Entry_文学_93 ;
+    rdfs:comment "《文学》第 93 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_151 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "不受邪佞之诉；若其无知，诉之何益"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_3 ;
+    rdfs:comment "《贤媛》第 3 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_152 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "许允妇是阮卫尉女，德如妹"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_6 ;
+    rdfs:comment "《贤媛》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_153 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "阮新妇自若云：勿忧，寻还"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_7 ;
+    rdfs:comment "《贤媛》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_154 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "景王遣钟会看之，若才流及父"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_8 ;
+    rdfs:comment "《贤媛》第 8 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_155 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "山公与嵇、阮一面，契若金兰"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_11 ;
+    rdfs:comment "《贤媛》第 11 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_156 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "卿往不如不去"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_13 ;
+    rdfs:comment "《贤媛》第 13 则品藻目题，正文原文直引。品评者：充。"@zh .
+ss:Appraisal_157 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "于时冰雪积日，侃室如悬磬"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_19 ;
+    rdfs:comment "《贤媛》第 19 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_158 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "侃室如悬磬，而逵马仆甚多"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_19 ;
+    rdfs:comment "《贤媛》第 19 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_159 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "今日若能见杀，乃是本怀"@zh ;
+    rdfs:seeAlso ss:Entry_贤媛_21 ;
+    rdfs:comment "《贤媛》第 21 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_160 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "于是豁情散哀，颜色自若"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_1 ;
+    rdfs:comment "《雅量》第 1 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_161 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "神气无变，举止自若"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_7 ;
+    rdfs:comment "《雅量》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_162 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "言色无异，状如不觉"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_18 ;
+    rdfs:comment "《雅量》第 18 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_163 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "在床上坦腹卧，如不闻"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_19 ;
+    rdfs:comment "《雅量》第 19 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_164 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "时论以固之丰华，不如曼之真率"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_20 ;
+    rdfs:comment "《雅量》第 20 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_165 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "坠马堕地，意色自若"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_24 ;
+    rdfs:comment "《雅量》第 24 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_166 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "见谢失仪，而神色自若"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_39 ;
+    rdfs:comment "《雅量》第 39 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_167 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "亦不言好恶，但以如意帖之而已"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_41 ;
+    rdfs:comment "《雅量》第 41 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_168 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "唯脚委几上，咏瞩自若"@zh ;
+    rdfs:seeAlso ss:Entry_雅量_42 ;
+    rdfs:comment "《雅量》第 42 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_169 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "其利断金；同心之言，其臭如兰"@zh ;
+    rdfs:seeAlso ss:Entry_言语_6 ;
+    rdfs:comment "《言语》第 6 则品藻目题，正文原文直引。品评者：客。"@zh .
+ss:Appraisal_170 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "足下家君何如"@zh ;
+    rdfs:seeAlso ss:Entry_言语_6 ;
+    rdfs:comment "《言语》第 6 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_171 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "其臭如兰"@zh ;
+    rdfs:seeAlso ss:Entry_言语_6 ;
+    rdfs:comment "《言语》第 6 则品藻目题，正文原文直引。品评者：客。"@zh .
+ss:Appraisal_172 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "汗出如浆"@zh ;
+    rdfs:seeAlso ss:Entry_言语_11 ;
+    rdfs:comment "《言语》第 11 则品藻目题，正文原文直引。品评者：毓对。"@zh .
+ss:Appraisal_173 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "乐令神色自若，徐答曰：岂以五男易一女"@zh ;
+    rdfs:seeAlso ss:Entry_言语_25 ;
+    rdfs:comment "《言语》第 25 则品藻目题，正文原文直引。品评者：长沙尝。"@zh .
+ss:Appraisal_174 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "群下不宁，不审尊体起居何如"@zh ;
+    rdfs:seeAlso ss:Entry_言语_37 ;
+    rdfs:comment "《言语》第 37 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_175 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "贫道如游蓬户"@zh ;
+    rdfs:seeAlso ss:Entry_言语_48 ;
+    rdfs:comment "《言语》第 48 则品藻目题，正文原文直引。品评者：答。"@zh .
+ss:Appraisal_176 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "内镇社稷，必无若此之虑"@zh ;
+    rdfs:seeAlso ss:Entry_言语_59 ;
+    rdfs:comment "《言语》第 59 则品藻目题，正文原文直引。品评者：超。"@zh .
+ss:Appraisal_177 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "夏侯孝若为之叙，极相赞悼"@zh ;
+    rdfs:seeAlso ss:Entry_言语_65 ;
+    rdfs:comment "《言语》第 65 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_178 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "垂头视之，如有懊丧意"@zh ;
+    rdfs:seeAlso ss:Entry_言语_76 ;
+    rdfs:comment "《言语》第 76 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_179 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "丹楼如霞"@zh ;
+    rdfs:seeAlso ss:Entry_言语_85 ;
+    rdfs:comment "《言语》第 85 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_180 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "故不如铜雀台上妓"@zh ;
+    rdfs:seeAlso ss:Entry_言语_86 ;
+    rdfs:comment "《言语》第 86 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_181 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "草木蒙笼其上，若云兴霞蔚"@zh ;
+    rdfs:seeAlso ss:Entry_言语_88 ;
+    rdfs:comment "《言语》第 88 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_182 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "后来之彦，复何如中原"@zh ;
+    rdfs:seeAlso ss:Entry_言语_99 ;
+    rdfs:comment "《言语》第 99 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_183 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "江左地促，不如中国；若使阡陌条畅"@zh ;
+    rdfs:seeAlso ss:Entry_言语_102 ;
+    rdfs:comment "《言语》第 102 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_184 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "故纡余委曲，若不可测"@zh ;
+    rdfs:seeAlso ss:Entry_言语_102 ;
+    rdfs:comment "《言语》第 102 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_185 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "当取金印如斗大系肘后"@zh ;
+    rdfs:seeAlso ss:Entry_尤悔_6 ;
+    rdfs:comment "《尤悔》第 6 则品藻目题，正文原文直引。品评者：周。"@zh .
+ss:Appraisal_186 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "周旋动静，万里如一"@zh ;
+    rdfs:seeAlso ss:Entry_政事_3 ;
+    rdfs:comment "《政事》第 3 则品藻目题，正文原文直引。品评者：元方。"@zh .
+ss:Appraisal_187 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "贵胜年少，若和、裴、王之徒"@zh ;
+    rdfs:seeAlso ss:Entry_政事_5 ;
+    rdfs:comment "《政事》第 5 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_188 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "凡所题目，皆如其言"@zh ;
+    rdfs:seeAlso ss:Entry_政事_7 ;
+    rdfs:comment "《政事》第 7 则品藻目题，正文原文直引。"@zh .
+ss:Appraisal_189 a ss:AppraisalPhrase, owl:NamedIndividual ;
+    rdfs:label "官用竹皆令录厚头，积之如山"@zh ;
+    rdfs:seeAlso ss:Entry_政事_16 ;
+    rdfs:comment "《政事》第 16 则品藻目题，正文原文直引。"@zh .
+
+# 5.10.5 条目与名物／地名的关联（featuresArtifact / occursAtPlace）
+# 每门每则一条，仅列出该则命中的名物与地名，保证 A6 属性可机器查询。
+ss:Entry_言语_12 a ss:Entry ; ss:featuresArtifact ss:Artifact_01_酒 .
+ss:Entry_德行_3 a ss:Entry ; ss:featuresArtifact ss:Artifact_02_车 .
+ss:Entry_言语_52 a ss:Entry ; ss:featuresArtifact ss:Artifact_03_麈尾 .
+ss:Entry_方正_42 a ss:Entry ; ss:featuresArtifact ss:Artifact_04_围棋 .
+ss:Entry_自新_2 a ss:Entry ; ss:featuresArtifact ss:Artifact_05_船 .
+ss:Entry_方正_22 a ss:Entry ; ss:featuresArtifact ss:Artifact_06_衣 .
+ss:Entry_赏誉_20 a ss:Entry ; ss:featuresArtifact ss:Artifact_07_琴 .
+ss:Entry_言语_96 a ss:Entry ; ss:featuresArtifact ss:Artifact_08_兰 .
+ss:Entry_言语_62 a ss:Entry ; ss:featuresArtifact ss:Artifact_09_桑 .
+ss:Entry_德行_1 a ss:Entry ; ss:featuresArtifact ss:Artifact_10_席 .
+ss:Entry_文学_69 a ss:Entry ; ss:featuresArtifact ss:Artifact_11_枕 .
+ss:Entry_言语_95 a ss:Entry ; ss:featuresArtifact ss:Artifact_12_鱼 .
+ss:Entry_言语_76 a ss:Entry ; ss:featuresArtifact ss:Artifact_13_鹤 .
+ss:Entry_言语_57 a ss:Entry ; ss:featuresArtifact ss:Artifact_14_松 .
+ss:Entry_言语_14 a ss:Entry ; ss:featuresArtifact ss:Artifact_15_寒食散 .
+ss:Entry_容止_24 a ss:Entry ; ss:featuresArtifact ss:Artifact_16_屐 .
+ss:Entry_言语_8 a ss:Entry ; ss:featuresArtifact ss:Artifact_17_鼓 .
+ss:Entry_贤媛_19 a ss:Entry ; ss:featuresArtifact ss:Artifact_18_马 .
+ss:Entry_假谲_5 a ss:Entry ; ss:featuresArtifact ss:Artifact_19_剑 .
+ss:Entry_德行_4 a ss:Entry ; ss:featuresArtifact ss:Artifact_20_堂 .
+ss:Entry_言语_14 a ss:Entry ; ss:featuresArtifact ss:Artifact_21_五石散 .
+ss:Entry_文学_98 a ss:Entry ; ss:featuresArtifact ss:Artifact_22_筝 .
+ss:Entry_排调_12 a ss:Entry ; ss:featuresArtifact ss:Artifact_23_驴 .
+ss:Entry_言语_53 a ss:Entry ; ss:featuresArtifact ss:Artifact_24_柏 .
+ss:Entry_轻诋_4 a ss:Entry ; ss:featuresArtifact ss:Artifact_25_扇 .
+ss:Entry_假谲_1 a ss:Entry ; ss:featuresArtifact ss:Artifact_26_园 .
+ss:Entry_德行_14 a ss:Entry ; ss:occursAtPlace ss:PlaceX_01_琅邪 .
+ss:Entry_德行_27 a ss:Entry ; ss:occursAtPlace ss:PlaceX_02_吴 .
+ss:Entry_德行_1 a ss:Entry ; ss:occursAtPlace ss:PlaceX_03_豫章 .
+ss:Entry_德行_40 a ss:Entry ; ss:occursAtPlace ss:PlaceX_04_荆州 .
+ss:Entry_德行_3 a ss:Entry ; ss:occursAtPlace ss:PlaceX_05_太原 .
+ss:Entry_德行_1 a ss:Entry ; ss:occursAtPlace ss:PlaceX_06_汝南 .
+ss:Entry_言语_9 a ss:Entry ; ss:occursAtPlace ss:PlaceX_07_齐 .
+ss:Entry_德行_44 a ss:Entry ; ss:occursAtPlace ss:PlaceX_08_会稽 .
+ss:Entry_德行_34 a ss:Entry ; ss:occursAtPlace ss:PlaceX_09_武昌 .
+ss:Entry_德行_17 a ss:Entry ; ss:occursAtPlace ss:PlaceX_10_豫州 .
+ss:Entry_言语_25 a ss:Entry ; ss:occursAtPlace ss:PlaceX_11_成都 .
+ss:Entry_德行_10 a ss:Entry ; ss:occursAtPlace ss:PlaceX_12_平原 .
+ss:Entry_言语_37 a ss:Entry ; ss:occursAtPlace ss:PlaceX_13_扬州 .
+ss:Entry_言语_18 a ss:Entry ; ss:occursAtPlace ss:PlaceX_14_河内 .
+ss:Entry_德行_47 a ss:Entry ; ss:occursAtPlace ss:PlaceX_15_丹阳 .
+ss:Entry_政事_16 a ss:Entry ; ss:occursAtPlace ss:PlaceX_16_蜀 .
+ss:Entry_德行_18 a ss:Entry ; ss:occursAtPlace ss:PlaceX_17_梁 .
+ss:Entry_德行_18 a ss:Entry ; ss:occursAtPlace ss:PlaceX_18_赵 .
+ss:Entry_德行_7 a ss:Entry ; ss:occursAtPlace ss:PlaceX_19_泰山 .
+ss:Entry_德行_27 a ss:Entry ; ss:occursAtPlace ss:PlaceX_20_淮南 .
+ss:Entry_雅量_8 a ss:Entry ; ss:occursAtPlace ss:PlaceX_21_燕 .
+ss:Entry_政事_21 a ss:Entry ; ss:occursAtPlace ss:PlaceX_22_武陵 .
+ss:Entry_政事_9 a ss:Entry ; ss:occursAtPlace ss:PlaceX_23_东海 .
+ss:Entry_德行_45 a ss:Entry ; ss:occursAtPlace ss:PlaceX_24_吴郡 .
+ss:Entry_言语_22 a ss:Entry ; ss:occursAtPlace ss:PlaceX_25_楚 .
+ss:Entry_文学_13 a ss:Entry ; ss:occursAtPlace ss:PlaceX_26_雍州 .
+ss:Entry_言语_74 a ss:Entry ; ss:occursAtPlace ss:PlaceX_27_京口 .
+ss:Entry_言语_25 a ss:Entry ; ss:occursAtPlace ss:PlaceX_28_长沙 .
+ss:Entry_品藻_57 a ss:Entry ; ss:occursAtPlace ss:PlaceX_29_金谷 .
+ss:Entry_言语_31 a ss:Entry ; ss:occursAtPlace ss:PlaceX_30_新亭 .
+ss:Entry_言语_77 a ss:Entry ; ss:occursAtPlace ss:PlaceX_31_曲阿 .
+ss:Entry_赏誉_20 a ss:Entry ; ss:occursAtPlace ss:PlaceX_32_清河 .
+ss:Entry_言语_85 a ss:Entry ; ss:occursAtPlace ss:PlaceX_33_江陵 .
+ss:Entry_言语_6 a ss:Entry ; ss:occursAtPlace ss:PlaceX_34_颍川 .
+ss:Entry_赏誉_67 a ss:Entry ; ss:occursAtPlace ss:PlaceX_35_新安 .
+ss:Entry_言语_91 a ss:Entry ; ss:occursAtPlace ss:PlaceX_36_山阴 .
+ss:Entry_豪爽_7 a ss:Entry ; ss:occursAtPlace ss:PlaceX_37_襄阳 .
+ss:Entry_言语_102 a ss:Entry ; ss:occursAtPlace ss:PlaceX_38_建康 .
+ss:Entry_德行_25 a ss:Entry ; ss:occursAtPlace ss:PlaceX_39_洛阳 .
+ss:Entry_夙惠_3 a ss:Entry ; ss:occursAtPlace ss:PlaceX_40_长安 .
+ss:Entry_文学_34 a ss:Entry ; ss:occursAtPlace ss:PlaceX_41_石城 .
+ss:Entry_方正_2 a ss:Entry ; ss:occursAtPlace ss:PlaceX_42_南阳 .
+ss:Entry_方正_28 a ss:Entry ; ss:occursAtPlace ss:PlaceX_43_庐江 .
+ss:Entry_方正_7 a ss:Entry ; ss:occursAtPlace ss:PlaceX_44_广陵 .
+ss:Entry_言语_35 a ss:Entry ; ss:occursAtPlace ss:PlaceX_45_中山 .
+ss:Entry_文学_88 a ss:Entry ; ss:occursAtPlace ss:PlaceX_46_牛渚 .
+ss:Entry_轻诋_32 a ss:Entry ; ss:occursAtPlace ss:PlaceX_47_琅琊 .
+ss:Entry_企羡_3 a ss:Entry ; ss:occursAtPlace ss:PlaceX_48_兰亭 .
+ss:Entry_规箴_24 a ss:Entry ; ss:occursAtPlace ss:PlaceX_49_庐山 .
+ss:Entry_任诞_34 a ss:Entry ; ss:occursAtPlace ss:PlaceX_50_陈郡 .
+ss:Entry_言语_72 a ss:Entry ; ss:occursAtPlace ss:PlaceX_51_零陵 .
+ss:Entry_言语_65 a ss:Entry ; ss:occursAtPlace ss:PlaceX_52_魏郡 .
+
+# 5.10 完（CorpusMetric 8 条 + ArtifactInstance 26 + PlaceInstance 52 + AppraisalPhrase 189 + 关联 78 条）

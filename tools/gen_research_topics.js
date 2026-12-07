@@ -23,31 +23,64 @@ for (const ch of U) for (const it of ch.items) {
 console.log('语料条目:', entries.length);
 
 // ---------- 1. 名物意象（ArtifactInstance）----------
-// 候选词表仅作检索用，命中为 0 者自动剔除；统计值全部来自真实文本。
+// 候选词表仅作检索种子，命中为 0 者自动剔除；统计值全部来自真实文本。
+// 已剔除的词（依据逐字抽样验证）：
+//   · 单字姓氏：阮、羊、鹿（仅「鉅鹿太守」官地名）、梅（仅「杨梅」「梅仲真」人名）、蝉（「蝉连」叠音）、
+//     龟/菊/杏/莲（命中为 0 或仅注中孤例）
+//   · 动词/抽象义：被（「被收/被害」）、带（「带金佩紫/带晋陵郡」）、竹（多为「竹林七贤」人名）
+//   · 歧义高：雀（孔雀/铜雀/燕雀）、镜（水镜）、冠（弱冠/冠军）、巾（角巾/手巾，保留但要求前字为虚词）、
+//     履（履屐之间）、茶（仅 1 例）、瓜（阿瓜人称作谓）、犬（虎犬屯）、鹰（季鹰为人名）
 const ARTIFACT_WORDS = [
-  '麈尾', '五石散', '寒食散', '东床', '屐', '屏风', '榻', '枕', '棋', '围棋', '笛', '筝', '瑟', '笙', '鼓', '琴', '阮',
-  '酒', '茶', '瓜', '笋', '鸡', '鱼', '羊', '鹿', '鹤', '驴', '马', '犬', '龟', '雀', '鹰', '蝉',
-  '松', '柏', '梅', '桃', '竹', '兰', '菊', '莲', '桑', '杏',
-  '冠', '巾', '扇', '履', '剑', '刀', '镜', '被', '席', '衣', '带', '车', '船', '庐', '园', '堂'
+  '麈尾', '五石散', '寒食散', '东床', '屐', '屏风', '榻', '枕', '棋', '围棋', '笛', '筝', '瑟', '笙', '鼓', '琴',
+  '酒', '鱼', '鹤', '驴', '马',
+  '松', '柏', '桃', '兰', '桑',
+  '扇', '剑', '刀', '席', '衣', '车', '船', '园', '堂'
 ];
-// 单字词在古文中歧义大（如「琴」亦作人名、「马」泛指），只在正文检索；多字词（麈尾/五石散/兰亭等）歧义低，正文+刘注皆检索。
-const SHORT_WORDS = new Set(['棋', '笛', '筝', '瑟', '笙', '鼓', '琴', '阮', '酒', '茶', '瓜', '笋', '鸡', '鱼', '羊', '鹿', '鹤', '驴', '马', '犬', '龟', '雀', '鹰', '蝉', '松', '柏', '梅', '桃', '竹', '兰', '菊', '莲', '桑', '杏', '冠', '巾', '扇', '履', '剑', '刀', '镜', '被', '席', '衣', '带', '车', '船', '庐', '园', '堂']);
+// 单字词在古文中歧义大，只在正文检索；多字词（麈尾/五石散等）歧义低，正文+刘注皆检索。
+const SHORT_WORDS = new Set(['棋', '笛', '筝', '瑟', '笙', '鼓', '琴', '酒', '鱼', '鹤', '驴', '马', '松', '柏', '桃', '兰', '桑', '扇', '剑', '刀', '席', '衣', '车', '船', '园', '堂']);
+// 命中时其前一字符必须在白名单内，否则视为跨词误命中（如「司马德操」中的「马」、「弱冠」中的「冠」）。
+// 白名单以「前字为标点/语气/虚词/动词尾」为判据；姓氏类前字（王/谢/阮/羊/司/裴/崔等）不列入。
+const PREV_OK = /[。！？，、；：「」“”'’\s不有之与于是以而及或为在从将便即更又亦皆其此余吾汝尔彼人君卿公卿士何谁]$/;
+// 命中字符的后一字符黑名单：这些组合中目标词是人名/官称的一部分，非名物。
+// 车骑＝车骑将军简称（官称）、车武子／车胤＝人名；马援／马融＝人名、马曹＝官职。
+const NEXT_BAD = { '车': /[骑武胤]/, '马': /[援融曹]/ };
+const countHits = (text, w) => hitPositions(text, w).length;
+// 单字词返回通过过滤的命中位置；多字词直接定位全部出现处。
+const hitPositions = (text, w) => {
+  if (w.length > 1) {
+    const out = [];
+    let p = -1;
+    while ((p = text.indexOf(w, p + 1)) >= 0) out.push(p);
+    return out;
+  }
+  const out = [];
+  let p = -1;
+  while ((p = text.indexOf(w, p + 1)) >= 0) {
+    if (p === 0) { out.push(p); continue; }
+    const prev = text[p - 1], next = text[p + w.length];
+    if (w === '马' && prev === '司') continue; // 「司马」为姓氏，非名物
+    if (!PREV_OK.test(prev)) continue;
+    if (NEXT_BAD[w] && next && NEXT_BAD[w].test(next)) continue;
+    out.push(p);
+  }
+  return out;
+};
 const artifactAgg = {};
-for (const w of ARTIFACT_WORDS) artifactAgg[w] = { name: w, count: 0, hits: 0, chapters: {}, samples: [] };
+for (const w of ARTIFACT_WORDS) artifactAgg[w] = { name: w, count: 0, chapters: {}, samples: [] };
 for (const e of entries) {
   for (const w of ARTIFACT_WORDS) {
     const text = SHORT_WORDS.has(w) ? e.body : e.all;
-    const re = new RegExp(w, 'g');
-    const n = (text.match(re) || []).length;
+    const n = countHits(text, w);
     if (n > 0) {
       const a = artifactAgg[w];
       a.count += n;
       a.chapters[e.ch] = (a.chapters[e.ch] || 0) + n;
+      (e.artSet = e.artSet || new Set()).add(w);
       if (a.samples.length < 3) {
-        const i = e.body.indexOf(w);
-        const s = i >= 0 ? e.body : e.anno;
-        const p = s.indexOf(w);
-        a.samples.push({ ch: e.ch, seq: e.seq, quote: s.slice(Math.max(0, p - 12), p + w.length + 12) });
+        const src = e.body.includes(w) ? e.body : e.anno;
+        const ps = hitPositions(src, w);
+        const p = ps.length ? ps[0] : src.indexOf(w);
+        a.samples.push({ ch: e.ch, seq: e.seq, quote: src.slice(Math.max(0, p - 12), p + w.length + 12) });
       }
     }
   }
@@ -57,27 +90,44 @@ const artifacts = Object.values(artifactAgg)
   .sort((a, b) => b.count - a.count);
 
 // ---------- 2. 地理空间（PlaceInstance）----------
+// 「竹林」已剔除：经逐条核验，28 次命中全为书名《竹林七贤论》（刘注引），非地理名词。
 const PLACE_WORDS = [
   '会稽', '山阴', '建康', '京口', '武昌', '襄阳', '洛阳', '长安', '成都', '江陵', '武陵', '长沙', '建业', '石头城',
-  '金谷', '兰亭', '新亭', '竹林', '虎丘', '庐山', '衡山', '泰山', '东海', '虎林', '牛渚', '石城', '曲阿', '历阳',
+  '金谷', '兰亭', '新亭', '虎丘', '庐山', '衡山', '泰山', '东海', '虎林', '牛渚', '石城', '曲阿', '历阳',
   '颖川', '颍川', '陈郡', '琅邪', '琅琊', '太原', '清河', '河东', '河内', '汝南', '南阳', '吴郡', '丹阳', '淮南', '豫章', '庐江', '新安', '武陵', '零陵', '广陵', '平原', '中山', '魏郡', '颍昌',
-  '吴', '蜀', '秦', '魏', '楚', '齐', '鲁', '梁', '燕', '赵', '荆州', '扬州', '豫州', '雍州', '梁州', '徐'
+  '吴', '蜀', '楚', '齐', '鲁', '梁', '燕', '赵', '荆州', '扬州', '豫州', '雍州', '梁州'
 ];
-const PLACE_SHORT = new Set(['吴', '蜀', '秦', '魏', '楚', '齐', '鲁', '梁', '燕', '赵', '徐']);
+const PLACE_SHORT = new Set(['吴', '蜀', '楚', '齐', '鲁', '梁', '燕', '赵']);
+// 单字地名的后字黑名单：这些组合中目标字实为人名、谥号称谓或书名的一部分，非地名。
+// 逐字核验后剔除的整体词：徐（31 次全为人名「徐孺子」）、秦（6 次全为「秦丞相」人名官称）。
+const PLACE_NEXT_BAD = { '魏': /[武志略书元]/, '鲁': /[哀子褒]/, '燕': /[饮]/ };
+// 地名计数：单字地名套用后字黑名单，剔除人名/谥号称谓/书名内的同名汉字。
+const countPlaceHits = (text, w) => {
+  const bad = PLACE_NEXT_BAD[w];
+  if (!bad) return text.split(w).length - 1;
+  let n = 0, p = -1;
+  while ((p = text.indexOf(w, p + 1)) >= 0) {
+    const next = text[p + w.length];
+    if (next && bad.test(next)) continue;
+    n++;
+  }
+  return n;
+};
 const placeAgg = {};
 for (const w of PLACE_WORDS) placeAgg[w] = { name: w, count: 0, chapters: {}, samples: [] };
 for (const e of entries) {
   for (const w of PLACE_WORDS) {
     const text = PLACE_SHORT.has(w) ? e.body : e.all;
-    const n = (text.match(new RegExp(w, 'g')) || []).length;
+    const n = countPlaceHits(text, w);
     if (n > 0) {
       const a = placeAgg[w];
       a.count += n;
       a.chapters[e.ch] = (a.chapters[e.ch] || 0) + n;
+      (e.placeSet = e.placeSet || new Set()).add(w);
       if (a.samples.length < 3) {
-        const s = e.body.includes(w) ? e.body : e.anno;
-        const p = s.indexOf(w);
-        a.samples.push({ ch: e.ch, seq: e.seq, quote: s.slice(Math.max(0, p - 12), p + w.length + 12) });
+        const src = e.body.includes(w) ? e.body : e.anno;
+        const p = src.indexOf(w);
+        a.samples.push({ ch: e.ch, seq: e.seq, quote: src.slice(Math.max(0, p - 12), p + w.length + 12) });
       }
     }
   }
@@ -177,6 +227,43 @@ for (const p of P.persons) {
 const clans = Object.values(clanAgg).map(c => ({ name: c.name, size: c.size, entrySum: c.entrySum, top: c.members.sort((a, b) => b.n - a.n).slice(0, 5) }))
   .sort((a, b) => b.entrySum - a.entrySum);
 
+// ---------- 6b. 门阀 × 名物 × 地域 交叉统计（基于每则文本真实检索）----------
+// 方法：逐则文本直接检索门阀成员姓名、名物词与地名，统计共现则数（一条则同时含「谢安」与「麈尾」即记 1 次）。
+// 说明：persons 的 entryCount 由建边规则统计，与子串检索口径不同，故此处统一以本则文本检索为准，二者不混用。
+const clanMemberNames = {};
+for (const p of P.persons) {
+  if (!p.clan) continue;
+  (clanMemberNames[p.clan] = clanMemberNames[p.clan] || []).push(p.name);
+}
+const cross = [];
+for (const clan of clans.slice(0, 12)) {
+  const names = clanMemberNames[clan.name] || [];
+  const hasClan = (e) => names.some(n => e.all.includes(n));
+  const byArtifact = {}, byPlace = {};
+  let entryHit = 0;
+  for (const e of entries) {
+    if (!hasClan(e)) continue;
+    entryHit++;
+    for (const w of e.artSet || []) byArtifact[w] = (byArtifact[w] || 0) + 1;
+    for (const w of e.placeSet || []) byPlace[w] = (byPlace[w] || 0) + 1;
+  }
+  const topArt = Object.entries(byArtifact).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ name: k, n: v }));
+  const topPl = Object.entries(byPlace).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ name: k, n: v }));
+  cross.push({ clan: clan.name, size: clan.size, entryHit, topArtifacts: topArt, topPlaces: topPl });
+}
+// 单则同时含名物+地名的配对（体现「雅集」式共现，如兰亭+麈尾）
+const pairAgg = {};
+for (const e of entries) {
+  for (const a of e.artSet || []) for (const p of e.placeSet || []) {
+    const k = a + '+' + p;
+    pairAgg[k] = (pairAgg[k] || 0) + 1;
+  }
+}
+const topPairs = Object.entries(pairAgg).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, n]) => {
+  const [a, p] = k.split('+');
+  return { artifact: a, place: p, n };
+});
+
 // ---------- 7. 语料宏观指标（CorpusMetric）----------
 const corpus = {
   chapters: C.corpusSummary.totalChapters,
@@ -195,15 +282,16 @@ const corpus = {
 };
 
 const out = {
-  meta: { generatedAt: '2026-12-07', axis: 'A6 主题研究轴', source: '由 1,130 则正文与 3,186 段刘注真实检索/计数产出，未引入外部臆造数值', note: '名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；品藻目题取自正文含「如」「若」的短句原文。' },
+  meta: { generatedAt: '2026-12-07', axis: 'A6 主题研究轴', source: '由 1,130 则正文与 3,186 段刘注真实检索/计数产出，未引入外部臆造数值', note: '名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；单字词经前字白名单过滤姓氏与虚化用法（如「司马」中的「马」不计）；品藻目题取自正文含「如」「若」的短句原文，已剔除「如何/如此/如初」等虚化；门阀×名物×地域交叉统计以每则文本直接检索为准。' },
   corpus,
   citedBooks: C.citedBooks,
   artifacts,
   places,
   density: { overall: corpus.overallDensity, byChapter, topDense },
-  appraisals: { total: appraisalUniq.length, byChapter: Object.keys(appraisalByCh).map(k => ({ ch: k, n: appraisalByCh[k].length, items: appraisalByCh[k].slice(0, 8) })), all: appraisalUniq.slice(0, 60) },
+  appraisals: { total: appraisalUniq.length, byChapter: Object.keys(appraisalByCh).map(k => ({ ch: k, n: appraisalByCh[k].length, items: appraisalByCh[k].slice(0, 8) })), all: appraisalUniq },
   network,
-  clans
+  clans,
+  cross: { byClan: cross, pairs: topPairs }
 };
 fs.writeFileSync('data/shishuo-research.js', '// 《世说新语》主题研究统计（A6 主题研究轴）\n// 由 tools/gen_research_topics.js 从 1,130 则正文 + 3,186 段刘注真实检索产出\nwindow.SHISHUO_RESEARCH = ' + JSON.stringify(out, null, 1) + ';\n');
 console.log('名物:', artifacts.length, '| 地名:', places.length, '| 品藻:', appraisalUniq.length, '| 士族:', clans.length);
