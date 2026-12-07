@@ -7,9 +7,9 @@ const SHISHUO_ONTOLOGY = {
     prefix: "ss",
     title: "《世说新语》深度本体论",
     enTitle: "A New Account of Tales of the World Ontology",
-    version: "2.0.0",
-    dateModified: "2026-12-06",
-    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。"
+    version: "3.0.0",
+    dateModified: "2026-12-07",
+    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize）六类数据型属性支撑专题深研的统计式研究。"
   },
 
   axes: [
@@ -47,6 +47,13 @@ const SHISHUO_ONTOLOGY = {
       name: "阐释考辨轴",
       en: "Interpretation & Criticism Axis",
       desc: "回答“历代如何解读、此则虚实如何”：以单则（Entry）为锚点，自下而上分四层堆叠——L1 通行文本（刘宋原本、余嘉锡校订）、L2 刘孝标注（旁征汉魏六朝佚书）、L3 余嘉锡《世说新语笺疏》（笺、疏、校记分栏）、L4 现代学者解读（刘勃《世说俗谈》）。四层以 hasLayer 关联、以 belowLayer 表达叠压次序，供学术研究逐层比对。"
+    },
+    {
+      id: "A6",
+      iri: "ss:Axis_A6",
+      name: "主题研究轴",
+      en: "Thematic Research Axis",
+      desc: "回答“从文本能统计出什么”：不引入任何外部预设，全部指标由 1,130 则正文、3,186 段刘注、366 位人物实例的真实字符串直接计数产出。覆盖名物意象分布、地理空间频次、刘注疏密（注／正文比）、品藻目题、人物共现网络、门阀士族势力六大专题，每一项均可回溯到具体条目与原文片段。"
     }
   ],
 
@@ -67,7 +74,7 @@ const SHISHUO_ONTOLOGY = {
     { id: "Chapter", label: "门类（三十六门）", axis: "A1", layer: "L4", estCount: 36, desc: "按德行、言语、政事、文学等三十六目分门别类的核心编纂单元。" },
     { id: "Entry", label: "条目（则）", axis: "A1", layer: "L4", estCount: 1130, desc: "《世说新语》最小独立叙事单元，全书共约 1130 则。" },
     { id: "Annotation", label: "刘孝标注", axis: "A1", layer: "L4", estCount: 1000, desc: "南朝梁刘孝标所作注文，旁征博引汉魏六朝典籍四百余种，多所补正与辨伪。" },
-    { id: "CitedBook", label: "刘注引书", axis: "A1", layer: "L6", estCount: 400, desc: "刘孝标注引用的古籍（如《晋阳秋》《竹林七贤论》《语林》《王氏谱》等），今多亡佚。" },
+    { id: "CitedBook", label: "刘注引书", axis: "A1", layer: "L6", estCount: 28, desc: "刘孝标注引用的古籍，本书由 3,186 段刘注实际抽检出 28 种带书名号典籍（如《晋阳秋》155 次、《语林》等），今多亡佚；历代考订总数达四百余种。" },
 
     // A2 门类玄理轴
     { id: "EthosConcept", label: "魏晋精神/玄理概念", axis: "A2", layer: "L1", estCount: 18, desc: "名教与自然、越名教而任自然、雅量、风流、言不尽意、声无哀乐等核心思想命题。" },
@@ -95,8 +102,14 @@ const SHISHUO_ONTOLOGY = {
     { id: "AnnotationLayer", label: "L2 刘孝标注层", axis: "A5", layer: "L4", estCount: 1000, desc: "考辨堆叠第二层：刘孝标注文及其所引汉魏六朝典籍，承担补义与辨伪。" },
     { id: "JianshuLayer", label: "L3 余嘉锡笺疏层", axis: "A5", layer: "L4", estCount: 280, desc: "考辨堆叠第三层：余嘉锡《世说新语笺疏》的笺、疏与校分、小字按语，按条目索引与 L2 层叠。" },
     { id: "ModernLayer", label: "L4 现代学者解读层", axis: "A5", layer: "L6", estCount: 266, desc: "考辨堆叠顶层：现代学者（如刘勃《世说俗谈》）对条目史事、人物与风气的整篇解读，覆盖约 266 则。" },
-    { id: "PersonInstance", label: "人物志实例", axis: "A3", layer: "L5", estCount: 368, desc: "由正文与刘注回搜考订的人物实例：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。" },
-    { id: "TimelineTrack", label: "双轨时间轴", axis: "A4", layer: "L6", estCount: 64, desc: "人物志时间轴的两种轨道：上轨魏晋历史大事（31 件，166—420 年），下轨核心名士生卒年段（33 人）。" }
+    { id: "PersonInstance", label: "人物志实例", axis: "A3", layer: "L5", estCount: 366, desc: "由正文与刘注回搜考订的人物实例（当前实收 366 位、362 条同现边）：姓名、表字、小字、籍贯、门阀、首见条目、出场则数与门类分布，支撑人物志与关系图谱。" },
+    { id: "TimelineTrack", label: "双轨时间轴", axis: "A4", layer: "L6", estCount: 64, desc: "人物志时间轴的两种轨道：上轨魏晋历史大事（31 件，166—420 年），下轨核心名士生卒年段（33 人）。" },
+
+    // A6 主题研究轴（v3.0 新增：由真实文本统计产出，不设臆造数值）
+    { id: "ArtifactInstance", label: "名物意象实例", axis: "A6", layer: "L5", estCount: 100, desc: "由正文与刘注全文检索得到的魏晋名物（麈尾、五石散、东床、屐、围棋、酒、琴等），记录其出现次数与代表条目，构成名物意象分布研究。" },
+    { id: "PlaceInstance", label: "地理空间实例", axis: "A6", layer: "L5", estCount: 80, desc: "由正文与刘注检索得到的历史地名（会稽、京口、兰亭、新亭、金谷、武昌等），记录频次与门类分布，构成地理空间研究。" },
+    { id: "AppraisalPhrase", label: "品藻目题实例", axis: "A6", layer: "L2", estCount: 60, desc: "由正文与刘注中「如」「若」式比喻品评句检索得到的人物品藻目题（如「朗朗如日月之入怀」），附所属条目。" },
+    { id: "CorpusMetric", label: "语料统计指标", axis: "A6", layer: "L0", estCount: 12, desc: "对 1,130 则语料直接计数得到的宏观指标：总则数、正文总字数、刘注总字数、注／正文密度、门类数、引书种数。" }
   ],
 
   objectProperties: [
@@ -120,7 +133,11 @@ const SHISHUO_ONTOLOGY = {
     { id: "annotatedByScholar", label: "笺疏家批注", domain: "JianshuLayer", range: "Commentator", desc: "v2.0：笺疏层由哪位现代笺疏家（余嘉锡）所作。" },
     { id: "interpretedBy", label: "现代解读", domain: "ModernLayer", range: "Commentator", desc: "v2.0：现代学者解读层由哪位现代学者（刘勃）所作。" },
     { id: "coOccursWith", label: "同则共现", domain: "PersonInstance", range: "PersonInstance", desc: "v2.0：两人物在同一则条目中共现，带共现次数权重，构成人物关系图谱的边。" },
-    { id: "appearedInEntry", label: "出场于条目", domain: "PersonInstance", range: "Entry", desc: "v2.0：人物实例在条目正文、刘注或白话导读中出现，可回溯首见门类与则号。" }
+    { id: "appearedInEntry", label: "出场于条目", domain: "PersonInstance", range: "Entry", desc: "v2.0：人物实例在条目正文、刘注或白话导读中出现，可回溯首见门类与则号。" },
+    { id: "featuresArtifact", label: "涉及名物意象", domain: "Entry", range: "ArtifactInstance", desc: "v3.0：条目正文或刘注中出现的名物器用实例，按真实检索命中计数。" },
+    { id: "occursAtPlace", label: "发生于地理空间", domain: "Entry", range: "PlaceInstance", desc: "v3.0：条目文本中出现的真实地名，按检索命中计数并附门类分布。" },
+    { id: "appraisedAs", label: "品藻目题", domain: "Entry", range: "AppraisalPhrase", desc: "v3.0：条目中含「如」「若」式比喻品评的目题原句，直接引自正文或刘注。" },
+    { id: "measuredBy", label: "由指标度量", domain: "CorpusMetric", range: "Entry", desc: "v3.0：统计指标回溯到具体条目集合，保证每个数字可溯源。" }
   ],
 
   datatypeProperties: [
@@ -138,6 +155,12 @@ const SHISHUO_ONTOLOGY = {
     { id: "coOccurrenceWeight", label: "共现权重", domain: "TextLayer", range: "xsd:integer", desc: "v2.0：同则共现关系边的权重。" },
     { id: "layerOrder", label: "层序", domain: "TextLayer", range: "xsd:integer", desc: "v2.0：考辨堆叠的层序，1=文本、2=刘注、3=笺疏、4=现代解读。" },
     { id: "birthYear", label: "生年", domain: "Person", range: "xsd:integer", desc: "v2.0：人物生年（公元），供时间轴下轨绘制年段。" },
-    { id: "deathYear", label: "卒年", domain: "Person", range: "xsd:integer", desc: "v2.0：人物卒年（公元），存疑者以约数标示。" }
+    { id: "deathYear", label: "卒年", domain: "Person", range: "xsd:integer", desc: "v2.0：人物卒年（公元），存疑者以约数标示。" },
+    { id: "clanSize", label: "士族势力规模", domain: "Clan", range: "xsd:integer", desc: "v3.0：该门阀在人物实例中的在册人数（由 shishuo-persons 真实统计）。" },
+    { id: "artifactCount", label: "名物出现次数", domain: "ArtifactInstance", range: "xsd:integer", desc: "v3.0：该名物在正文与刘注中命中的条目数。" },
+    { id: "placeCount", label: "地名出现次数", domain: "PlaceInstance", range: "xsd:integer", desc: "v3.0：该地名在正文与刘注中命中的条目数。" },
+    { id: "annotationDensity", label: "注疏密度", domain: "Entry", range: "xsd:decimal", desc: "v3.0：刘注字数／正文字数，衡量刘孝标对该则的疏解强度。" },
+    { id: "artifactFrequency", label: "名物频次", domain: "Entry", range: "xsd:integer", desc: "v3.0：单则内名物命中的总次数。" },
+    { id: "placeFrequency", label: "地名频次", domain: "Entry", range: "xsd:integer", desc: "v3.0：单则内地名命中的总次数。" }
   ]
 };

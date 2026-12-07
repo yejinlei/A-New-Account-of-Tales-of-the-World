@@ -1289,6 +1289,133 @@ const SHISHUO_APP = (() => {
     }
   }
 
+  // ========== 6.0 主题研究面板 HTML（A6 主题研究轴，数据全部来自 SHISHUO_RESEARCH）==========
+  // 七个专题：① 语料宏观指标 ② 名物意象 ③ 地理空间 ④ 注疏密度 ⑤ 品藻目题 ⑥ 共现网络 ⑦ 门阀士族与引书。
+  // 面板初始隐藏，echarts 一律以 data-echarts 惰性初始化（见 initResearchTab）。
+  function renderResearchPanel(R) {
+    const c = R.corpus;
+    const chDist = (a) => Object.entries(a.chapters || {})
+      .sort((x, y) => y[1] - x[1]).slice(0, 8)
+      .map(([k, v]) => `<span class="badge badge-celadon">${esc(k)} ${v}</span>`).join('');
+    const sampleQ = (a) => (a.samples || []).map(s =>
+      `<div class="text-xs my-1" style="color:var(--ink-muted);">《${esc(s.ch)}》第 ${s.seq} 则：「${esc(s.quote)}」</div>`).join('');
+
+    const metricCard = (v, unit, label) => `
+      <div class="ancient-box text-center p-4">
+        <div class="text-2xl font-bold" style="color: var(--celadon);">${v}<span class="text-sm font-normal ml-1">${esc(unit)}</span></div>
+        <div class="text-xs mt-1 text-gray-600">${esc(label)}</div>
+      </div>`;
+
+    return `
+    <section class="ancient-box mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-lg font-bold m-0" style="color: var(--celadon);">七、主题研究 · 基于文本的统计式考据</h2>
+          <p class="text-xs text-gray-600 mt-1 mb-0">${esc(R.meta.source)}。共抽取 <strong>${c.artifacts}</strong> 种名物、<strong>${c.places}</strong> 个地名、<strong>${c.appraisals}</strong> 条品藻目题。</p>
+        </div>
+        <span class="badge badge-seal">${esc(R.meta.axis)}</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        ${metricCard(c.entries, '则', '条目（三卷三十六门）')}
+        ${metricCard(c.bodyChars.toLocaleString(), '字', '正文总字数')}
+        ${metricCard(c.annoChars.toLocaleString(), '字', '刘孝标注总字数')}
+        ${metricCard(c.annoSegments.toLocaleString(), '段', '刘注分段数')}
+        ${metricCard(c.overallDensity, '倍', '全书注正文比')}
+        ${metricCard(c.withAnnoRatio, '%', '有刘注条目占比')}
+        ${metricCard(c.persons, '人', '人物实例')}
+        ${metricCard(c.edges, '边', '同则共现关系')}
+      </div>
+      <p class="text-xs mt-3 mb-0" style="color:var(--ink-muted);">💡 全部数值由 <code>tools/gen_research_topics.js</code> 对全本 1,130 则正文与 3,186 段刘注逐字检索产出，可逐条回溯至具体门类与则号，不含任何预设或推算值。</p>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">八、名物意象分布（ArtifactInstance）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文（多字词含刘注）检索 <strong>${c.artifacts}</strong> 种魏晋名物，柱图为高频前 20 项；点击任一词条可展开其门类分布与原文例句。</div>
+      <div id="rs-artifact-chart" data-echarts style="width:100%; height:360px;"></div>
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${R.artifacts.slice(0, 12).map(a => `
+          <details class="p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+            <summary class="cursor-pointer text-sm font-semibold" style="color:var(--seal-red);">「${esc(a.name)}」 · ${a.count} 次</summary>
+            <div class="mt-2 flex flex-wrap gap-1">${chDist(a)}</div>
+            <div class="mt-2">${sampleQ(a)}</div>
+          </details>`).join('')}
+      </div>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">九、地理空间分布（PlaceInstance）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文与刘注检索 <strong>${c.places}</strong> 个地理与门阀郡望名号，柱图为高频前 20 项；点击词条展开其门类分布与原文例句。</div>
+      <div id="rs-place-chart" data-echarts style="width:100%; height:360px;"></div>
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${R.places.slice(0, 12).map(a => `
+          <details class="p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+            <summary class="cursor-pointer text-sm font-semibold" style="color:var(--seal-red);">「${esc(a.name)}」 · ${a.count} 次</summary>
+            <div class="mt-2 flex flex-wrap gap-1">${chDist(a)}</div>
+            <div class="mt-2">${sampleQ(a)}</div>
+          </details>`).join('')}
+      </div>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十、刘注疏密指数（annotationDensity）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">门类平均疏密 = 该门全部则「刘注字数 ÷ 正文字数」的均值。柱状为 36 门平均值，下方表格为单则疏密榜首（正文≥10 字，避免短则比率失真）。</div>
+      <div id="rs-density-chart" data-echarts style="width:100%; height:320px;"></div>
+      <table class="data-table mt-4">
+        <thead><tr><th>门类</th><th>则号</th><th>疏密比</th><th>正文字数</th><th>注文字数</th><th>正文起首</th></tr></thead>
+        <tbody>
+          ${R.density.topDense.map(d => `
+            <tr>
+              <td class="font-bold" style="color:var(--celadon);">${esc(d.ch)}</td>
+              <td><a href="read.html#${'entry-' + encodeURIComponent(d.ch)}-${d.seq}" class="text-seal underline">第 ${d.seq} 则</a></td>
+              <td class="font-bold" style="color:var(--seal-red);">${d.density}</td>
+              <td>${d.bodyLen}</td><td>${d.annoLen}</td>
+              <td class="text-xs">${esc(d.body)}……</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十一、人物品藻目题（AppraisalPhrase）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文抽取含「如」「若」且具比喻义的品评短句，共 <strong>${R.appraisals.total}</strong> 条（已剔除「如何」「如此」「如初」等虚化用法）。柱状为门类分布，下方为原文例句。</div>
+      <div id="rs-appr-chart" data-echarts style="width:100%; height:300px;"></div>
+      <div class="mt-4 space-y-2">
+        ${R.appraisals.all.map(a => `
+          <div class="p-3 rounded text-sm leading-7" style="background:#f5efe0; border-left:3px solid var(--celadon);">
+            <div class="text-xs mb-1" style="color:var(--seal-red);">
+              <a href="read.html#entry-${encodeURIComponent(a.ch)}-${a.seq}" class="underline"><strong>《${esc(a.ch)}》第 ${a.seq} 则</strong></a>
+              ${a.who ? `<span>· 品评者：${esc(a.who)}</span>` : ''}
+            </div>
+            <div>「${esc(a.phrase)}」</div>
+          </div>`).join('')}
+      </div>
+      <p class="text-xs mt-2 mb-0" style="color:var(--ink-muted);">注：仅展示前 ${R.appraisals.all.length} 条，全量 ${R.appraisals.total} 条见 <code>data/shishuo-research.js</code>。</p>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十二、人物共现网络核心枢纽（coOccursWith）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">全书 ${R.network.totalNodes} 位人物实例、${R.network.totalEdges} 条同则共现边；此处取度值最高的 ${R.network.nodes.length} 位枢纽与最强的 ${R.network.links.length} 条边绘为力导向图（节点大小 = 度值，色相区分门阀）。</div>
+      <div id="rs-network-chart" data-echarts style="width:100%; height:520px;"></div>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十三、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">左：${R.clans.length} 个门阀士族按成员出场总则数排序（柱为总则数，标签为门阀名）；右：刘孝标注实际引用的 ${R.citedBooks.length} 种典籍次数。</div>
+      <div id="rs-clan-chart" data-echarts style="width:100%; height:420px;"></div>
+      <div id="rs-book-chart" data-echarts style="width:100%; height:360px;"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+        ${R.clans.slice(0, 10).map(k => `
+          <div class="p-3 rounded" style="background:#fbf8f0; border:1px solid var(--border-wood);">
+            <div class="flex justify-between items-baseline mb-1">
+              <strong style="color:var(--celadon);">${esc(k.name)}</strong>
+              <span class="text-xs" style="color:var(--ink-muted);">${k.size} 人 · ${k.entrySum} 则</span>
+            </div>
+            <div class="text-xs" style="color:var(--ink-dark);">${k.top.map(m => `<span class="badge badge-default">${esc(m.name)} ${m.n}</span>`).join('')}</div>
+          </div>`).join('')}
+      </div>
+    </section>`;
+  }
+
   // ========== 6. 专题深研与真实主题分析 (topics.html) ==========
   function renderTopics(root) {
     const ta = typeof SHISHUO_THEME_ANALYSIS !== 'undefined' ? SHISHUO_THEME_ANALYSIS : null;
@@ -1300,6 +1427,7 @@ const SHISHUO_APP = (() => {
         <button class="subtab" data-tab="humanity">③ 人文专题</button>
         <button class="subtab" data-tab="figures">④ 人物图谱</button>
         <button class="subtab" data-tab="critical">⑤ 分层考辨</button>
+        <button class="subtab" data-tab="research">⑥ 主题研究</button>
       </div>
 
       <div id="tab-theme-main" class="subtab-panel active" data-tab-group="theme">
@@ -1425,6 +1553,10 @@ const SHISHUO_APP = (() => {
         <div class="mt-4" id="topic-fig-tl" data-echarts style="width:100%; height:300px;"></div>
         <div class="text-xs mt-2" style="color:var(--ink-muted);">💡 提示：图谱默认展示高频名士（出现≥5 则，共 111 人）；点击任意节点可聚焦该名士的共现关系与相关史事。时间轴默认全量，聚焦后仅保留相关史事与同世名士。</div>
       </section>
+      </div>
+
+      <div id="tab-research" class="subtab-panel">
+      ${typeof SHISHUO_RESEARCH !== 'undefined' ? renderResearchPanel(SHISHUO_RESEARCH) : ''}
       </div>
 
       <div id="tab-critical" class="subtab-panel"></div>
@@ -1591,12 +1723,83 @@ const SHISHUO_APP = (() => {
       } catch (e) { /* 忽略点击绑定失败 */ }
     }
 
-    // ===== 标签切换（仿三国演义：5 个标签对应面板，切到可见面板时 resize 图表）=====
+    // ===== 七、主题研究（A6）惰性初始化：面板初始隐藏，首次切到该标签时再画 echarts =====
+    let researchInited = false;
+    function initResearchTab() {
+      if (researchInited) return;
+      researchInited = true;
+      const R = window.SHISHUO_RESEARCH;
+      if (!R || !window.echarts) return;
+      const barOpt = (dom, cats, vals, color, unit) => {
+        if (!dom) return;
+        const ch = echarts.init(dom);
+        ch.setOption({
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+          grid: { left: 10, right: 46, top: 16, bottom: 28, containLabel: true },
+          xAxis: { type: 'value', name: unit || '次' },
+          yAxis: { type: 'category', inverse: true, data: cats,
+            axisLabel: { fontSize: 11, color: '#3d484d' },
+            axisLine: { lineStyle: { color: '#8a7a5f' } } },
+          series: [{ type: 'bar', data: vals, barWidth: '55%',
+            itemStyle: { color: color, borderRadius: [0, 3, 3, 0] },
+            label: { show: true, position: 'right', formatter: '{c}', fontSize: 10, color: '#5a4632' } }]
+        });
+        window.addEventListener('resize', () => ch.resize());
+      };
+      const top20 = (arr, n) => arr.slice(0, n);
+      // 名物 / 地名
+      barOpt(document.getElementById('rs-artifact-chart'),
+        top20(R.artifacts, 20).map(a => a.name), top20(R.artifacts, 20).map(a => a.count), '#1f4e5f');
+      barOpt(document.getElementById('rs-place-chart'),
+        top20(R.places, 20).map(a => a.name), top20(R.places, 20).map(a => a.count), '#8b261d');
+      // 注疏密度（36 门平均）
+      const dch = R.density.byChapter;
+      barOpt(document.getElementById('rs-density-chart'),
+        dch.map(d => d.ch), dch.map(d => d.avgDensity), '#5c7a6b', '倍');
+      // 品藻门类分布
+      barOpt(document.getElementById('rs-appr-chart'),
+        R.appraisals.byChapter.map(x => x.ch), R.appraisals.byChapter.map(x => x.n), '#8c6200', '条');
+      // 共现网络（力导向）
+      const netDom = document.getElementById('rs-network-chart');
+      if (netDom) {
+        const net = echarts.init(netDom);
+        const clans = [...new Set(R.network.nodes.map(n => n.clan || '门阀未详'))];
+        net.setOption({
+          tooltip: { formatter: p => p.dataType === 'node'
+            ? `<strong>${p.name}</strong><br/>${p.value}` : `${p.data.source} — ${p.data.target}` },
+          legend: [{ data: clans, top: 0, textStyle: { fontSize: 10 } }],
+          series: [{
+            type: 'graph', layout: 'force', roam: true, draggable: true,
+            label: { show: true, position: 'right', fontSize: 10 },
+            categories: clans.map(g => ({ name: g })),
+            data: R.network.nodes.map(n => ({
+              name: n.id,
+              category: Math.max(0, clans.indexOf(n.clan || '门阀未详')),
+              symbolSize: 12 + Math.min(38, Math.round(n.deg / 8)),
+              value: `${n.clan || '门阀未详'} · 度值 ${n.deg} · 出场 ${n.entryCount} 则`
+            })),
+            links: R.network.links.map(l => ({ source: l.s, target: l.t, value: l.w })),
+            force: { repulsion: 240, edgeLength: [40, 120] },
+            lineStyle: { curveness: 0.1, opacity: 0.45 },
+            color: ['#1f4e5f', '#8b261d', '#5c7a6b', '#8c6200', '#4a5568', '#7b4b94', '#a0522d', '#2f6f6a', '#7d5a3c', '#556b2f']
+          }]
+        });
+        window.addEventListener('resize', () => net.resize());
+      }
+      // 门阀（横条）与引书（横条）
+      barOpt(document.getElementById('rs-clan-chart'),
+        R.clans.map(k => k.name), R.clans.map(k => k.entrySum), '#1f4e5f', '则');
+      barOpt(document.getElementById('rs-book-chart'),
+        R.citedBooks.map(b => '《' + b.name + '》'), R.citedBooks.map(b => b.count), '#8b261d', '次');
+    }
+
+    // ===== 标签切换（仿三国演义：6 个标签对应面板，切到可见面板时 resize 图表）=====
     function switchTopicTab(key) {
       document.querySelectorAll('.subtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
       document.querySelectorAll('.subtab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + key || p.dataset.tabGroup === key));
       // 首次切换到「人物图谱」时惰性初始化（容器刚可见，尺寸已就绪）
       if (key === 'figures') initFiguresTab();
+      if (key === 'research') initResearchTab();
       // 刚可见面板内所有 echarts 实例 resize（修复隐藏容器初始化 0 尺寸）
       requestAnimationFrame(() => {
         document.querySelectorAll('.subtab-panel.active [data-echarts]').forEach(dom => {
