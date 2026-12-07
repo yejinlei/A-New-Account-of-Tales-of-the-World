@@ -1342,6 +1342,11 @@ const SHISHUO_APP = (() => {
       <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文（多字词含刘注）检索 <strong>${c.artifacts}</strong> 种魏晋名物，逐字抽样核验后剔除姓氏与官称误命中（如「车骑」「司马」「马援」不计）。输入关键词可即时筛选词条。</div>
       ${searchBox('rs-search-art', '筛选名物，如「麈尾」「酒」「任诞」…')}
       <div id="rs-artifact-chart" data-echarts style="width:100%; height:320px;"></div>
+      <div class="ancient-box p-3 mt-4" style="background:#fbf8f0;">
+        <div class="text-sm font-semibold mb-1" style="color:var(--seal-red);">名物 × 门类 交叉热力</div>
+        <div class="text-xs mb-2" style="color:var(--ink-muted);">纵轴为名物（按总次数降序），横轴为命中门类；格子颜色深浅 = 该名物在该门的命中则数。可直观看出「麈尾集中文学/赏誉」「酒集中任诞」「车集中德行」等分布特征。</div>
+        <div id="rs-artifact-heat" data-echarts style="width:100%; height:440px;"></div>
+      </div>
       <div class="rs-list mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" id="rs-art-list">
         ${R.artifacts.map(a => `
           <details class="p-3 rounded" data-rs-item="${esc((a.name + ' ' + Object.keys(a.chapters || {}).join(' ')).trim())}" style="background:#fbf8f0; border:1px solid var(--border-wood);">
@@ -1357,6 +1362,11 @@ const SHISHUO_APP = (() => {
       <div class="text-xs mb-3" style="color:var(--ink-muted);">从正文与刘注检索 <strong>${c.places}</strong> 个地理与门阀郡望名号。单字地名经后字黑名单过滤（如「徐孺子」不计、「魏武」不计）；书名《竹林七贤论》全数剔除。输入关键词可即时筛选。</div>
       ${searchBox('rs-search-place', '筛选地名，如「琅邪」「荆州」「兰亭」…')}
       <div id="rs-place-chart" data-echarts style="width:100%; height:320px;"></div>
+      <div class="ancient-box p-3 mt-4" style="background:#fbf8f0;">
+        <div class="text-sm font-semibold mb-1" style="color:var(--seal-red);">地名 × 卷次 分布</div>
+        <div class="text-xs mb-2" style="color:var(--ink-muted);">纵轴为地名（按总次数降序），横轴为上/中/下三卷；柱高 = 该地名在该卷的命中则数。可看出「琅邪·会稽（郡望）集中于上卷人物门」「荆州·京口（军事）横贯中下卷」等卷次差异。</div>
+        <div id="rs-place-vol" data-echarts style="width:100%; height:440px;"></div>
+      </div>
       <div class="rs-list mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" id="rs-place-list">
         ${R.places.map(a => `
           <details class="p-3 rounded" data-rs-item="${esc((a.name + ' ' + Object.keys(a.chapters || {}).join(' ')).trim())}" style="background:#fbf8f0; border:1px solid var(--border-wood);">
@@ -1855,6 +1865,66 @@ const SHISHUO_APP = (() => {
         top20(R.artifacts, 20).map(a => a.name), top20(R.artifacts, 20).map(a => a.count), '#1f4e5f');
       barOpt(document.getElementById('rs-place-chart'),
         top20(R.places, 20).map(a => a.name), top20(R.places, 20).map(a => a.count), '#8b261d');
+
+      // 门类 → 卷次 映射（36 门，上卷 1-12、中卷 13-24、下卷 25-36）
+      const volOf = Object.fromEntries(R.density.byChapter.map(d => [d.ch, d.volume]));
+      const VOL_ORDER = ['上卷', '中卷', '下卷'];
+      const volColor = { '上卷': '#1f4e5f', '中卷': '#8c6200', '下卷': '#8b261d' };
+
+      // 名物 × 门类 热力图（纵轴名物按总次数降序取前 18，横轴命中门类按总频降序取前 15）
+      const heatDom = document.getElementById('rs-artifact-heat');
+      if (heatDom) {
+        const artTops = R.artifacts.slice(0, 18);
+        const chFreq = {};
+        for (const a of artTops) for (const [k, v] of Object.entries(a.chapters || {})) chFreq[k] = (chFreq[k] || 0) + v;
+        const chTops = Object.entries(chFreq).sort((x, y) => y[1] - x[1]).slice(0, 15).map(x => x[0]);
+        const data = [];
+        artTops.forEach((a, i) => chTops.forEach((k, j) => {
+          data.push([j, i, a.chapters[k] || 0]);
+        }));
+        const hc = echarts.init(heatDom);
+        hc.setOption({
+          tooltip: { formatter: p => `${chTops[p.value[0]]} · ${artTops[p.value[1]].name}<br/>命中 <b>${p.value[2]}</b> 则` },
+          grid: { left: 70, right: 20, top: 8, bottom: 70, containLabel: true },
+          xAxis: { type: 'category', data: chTops, splitArea: { show: true },
+            axisLabel: { rotate: 55, fontSize: 9, color: '#3d484d' } },
+          yAxis: { type: 'category', data: artTops.map(a => a.name),
+            axisLabel: { fontSize: 10, color: '#3d484d' } },
+          visualMap: { min: 0, max: Math.max(2, ...data.map(d => d[2])), calculable: true, orient: 'horizontal',
+            left: 'center', bottom: 0, itemHeight: 90,
+            inRange: { color: ['#f5efe0', '#c9a86a', '#8b261d'] } },
+          series: [{ type: 'heatmap', data,
+            label: { show: false },
+            emphasis: { itemStyle: { borderColor: '#3d484d', borderWidth: 1 } } }]
+        });
+        window.addEventListener('resize', () => hc.resize());
+      }
+
+      // 地名 × 卷次 堆叠柱（纵轴地名取前 20，三卷堆叠）
+      const placeVolDom = document.getElementById('rs-place-vol');
+      if (placeVolDom) {
+        const pTops = R.places.slice(0, 20);
+        const pv = echarts.init(placeVolDom);
+        pv.setOption({
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+          legend: [{ data: VOL_ORDER, top: 0, textStyle: { fontSize: 10 } }],
+          grid: { left: 10, right: 20, top: 30, bottom: 28, containLabel: true },
+          xAxis: { type: 'value', name: '则', axisLabel: { fontSize: 10 } },
+          yAxis: { type: 'category', inverse: true, data: pTops.map(a => a.name),
+            axisLabel: { fontSize: 10, color: '#3d484d' } },
+          series: VOL_ORDER.map(v => ({
+            name: v, type: 'bar', stack: 'vol', barWidth: '62%',
+            data: pTops.map(a => {
+              let s = 0;
+              for (const [k, n] of Object.entries(a.chapters || {})) if (volOf[k] === v) s += n;
+              return s || '-';
+            }),
+            itemStyle: { color: volColor[v] }
+          }))
+        });
+        window.addEventListener('resize', () => pv.resize());
+      }
+
       // 注疏密度（36 门平均，按上/中/下三卷着色，可见注疏厚度的卷别差异）
       const dch = R.density.byChapter;
       const densDom = document.getElementById('rs-density-chart');
