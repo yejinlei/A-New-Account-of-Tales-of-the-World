@@ -1839,7 +1839,7 @@ const SHISHUO_APP = (() => {
             axisLine: { lineStyle: { color: '#8a7a5f' } }
           },
           visualMap: {
-            min: 1, max: 12,
+            min: 1, max: 12, dimension: 2,
             calculable: false, orient: 'horizontal', left: 'center', bottom: 8,
             inRange: { color: ['#e8e3d5', '#c9b98a', '#8b6f3e', '#5a4022', '#2c1c0d'] },
             textStyle: { fontSize: 10, color: '#3d484d' }
