@@ -1287,6 +1287,15 @@ const SHISHUO_APP = (() => {
     const ta = typeof SHISHUO_THEME_ANALYSIS !== 'undefined' ? SHISHUO_THEME_ANALYSIS : null;
     root.innerHTML = `
       <h1 class="ink-title text-2xl">本体论驱动的《世说新语》真实主题分析</h1>
+      <div class="subtabs mb-5">
+        <button class="subtab active" data-tab="theme">① 主题分析</button>
+        <button class="subtab" data-tab="timeline">② 历史年表</button>
+        <button class="subtab" data-tab="humanity">③ 人文专题</button>
+        <button class="subtab" data-tab="figures">④ 人物图谱</button>
+        <button class="subtab" data-tab="critical">⑤ 分层考辨</button>
+      </div>
+
+      <div id="tab-theme-main" class="subtab-panel active" data-tab-group="theme">
       ${ta ? `
       <section class="ancient-box mb-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1346,7 +1355,9 @@ const SHISHUO_APP = (() => {
         `).join('')}
       </section>
       ` : ''}
+      </div>
 
+      <div id="tab-timeline" class="subtab-panel">
       <h2 class="ink-title text-xl">三、魏晋关键历史大事件年表（《世说》时代坐标）</h2>
       <section class="ancient-box mb-8 overflow-x-auto">
         <table class="data-table">
@@ -1365,7 +1376,9 @@ const SHISHUO_APP = (() => {
           </tbody>
         </table>
       </section>
+      </div>
 
+      <div id="tab-humanity" class="subtab-panel">
       <h2 class="ink-title text-xl">四、魏晋风度人文专题导读</h2>
       <div class="space-y-5">
         ${SHISHUO_TOPICS.topics.map(t => `
@@ -1382,7 +1395,9 @@ const SHISHUO_APP = (() => {
           </article>
         `).join('')}
       </div>
+      </div>
 
+      <div id="tab-theme" class="subtab-panel active" data-tab-group="theme">
       <h2 class="ink-title text-xl">五、人物出场矩阵 · 名士 × 门类热力图</h2>
       <section class="ancient-box mb-6">
         <div class="text-xs mb-3" style="color:var(--ink-muted);">高频名士（出现≥20 则，共 ${(SHISHUO_MATRIX && SHISHUO_MATRIX.persons.filter(p => p.entryCount >= 20).length) || 0} 人）在 36 门中的出场次数矩阵。X 轴为门类（自《德行》至《仇隙》），Y 轴为名士（按出场总数降序），格点深浅 = 出现次数（深 = 出场多）。仿《三国演义》人物 × 回目矩阵样式；数据由全本 1,130 则回搜统计。</div>
@@ -1390,17 +1405,22 @@ const SHISHUO_APP = (() => {
           <button class="btn btn-sm" id="matrix-granularity-chapter">按门类（36）</button>
           <button class="btn btn-sm" id="matrix-granularity-seq">按则号（1,130）</button>
         </div>
-        <div id="topic-matrix-chart" style="width:100%; height:560px;"></div>
+        <div id="topic-matrix-chart" data-echarts style="width:100%; height:560px;"></div>
         <div class="text-xs mt-2" style="color:var(--ink-muted);">💡 提示：切换「按则号」可细看每位名士的具体出处分布；悬停格点显示「名士 · 门类（第N则）出现 X 次」。点击格点可跳转至对应条目阅读。</div>
       </section>
+      </div>
 
+      <div id="tab-figures" class="subtab-panel">
       <h2 class="ink-title text-xl">六、人物关系图谱 · 生卒双轨时间轴</h2>
       <section class="ancient-box mb-6">
         <div class="text-xs mb-3" style="color:var(--ink-muted);">名士同则共现关系图谱（366 人 · ${(window.SHISHUO_PERSONS && window.SHISHUO_PERSONS.meta.edgeCount) || 362} 边）与生卒双轨时间轴。数据源自人物志实例集与史事年代轴；点击谱中节点可在下方聚焦其共现关系与相关史事。</div>
-        <div id="topic-fig-graph" style="width:100%; height:420px;"></div>
-        <div class="mt-4" id="topic-fig-tl" style="width:100%; height:300px;"></div>
+        <div id="topic-fig-graph" data-echarts style="width:100%; height:420px;"></div>
+        <div class="mt-4" id="topic-fig-tl" data-echarts style="width:100%; height:300px;"></div>
         <div class="text-xs mt-2" style="color:var(--ink-muted);">💡 提示：图谱默认展示高频名士（出现≥5 则，共 111 人）；点击任意节点可聚焦该名士的共现关系与相关史事。时间轴默认全量，聚焦后仅保留相关史事与同世名士。</div>
       </section>
+      </div>
+
+      <div id="tab-critical" class="subtab-panel"></div>
     `;
 
     if (ta && window.echarts && document.getElementById('theme-dist-chart')) {
@@ -1542,14 +1562,19 @@ const SHISHUO_APP = (() => {
     // ===== 六、人物关系图谱 · 生卒双轨时间轴（专题深研页）=====
     const topicGraph = document.getElementById('topic-fig-graph');
     const topicTl = document.getElementById('topic-fig-tl');
-    if (topicGraph && window.SHISHUO_PERSONS && window.echarts) {
+    // 惰性初始化：初始面板隐藏（display:none）时 echarts init 会在 0 尺寸容器上失败，
+    // 故延迟到首次切换到「人物图谱」标签时再渲染（switchTopicTab 触发）。
+    let figsInited = false;
+    function initFiguresTab() {
+      if (figsInited) return;
+      figsInited = true;
+      if (!topicGraph || !window.SHISHUO_PERSONS || !window.echarts) return;
       const P = window.SHISHUO_PERSONS, D = window.SHISHUO_DATES;
       let focus = null;
       function draw() {
         renderPersonGraph(topicGraph, P, focus ? { focus: [focus] } : {});
         if (topicTl && D) renderPersonTimeline(topicTl, D, focus ? { focus: [focus] } : {});
       }
-      // 节点点击聚焦：先渲染全量图谱，再在 on 事件里绑定点击
       draw();
       try {
         const gi = echarts.getInstanceByDom(topicGraph);
@@ -1558,6 +1583,26 @@ const SHISHUO_APP = (() => {
         });
       } catch (e) { /* 忽略点击绑定失败 */ }
     }
+
+    // ===== 标签切换（仿三国演义：5 个标签对应面板，切到可见面板时 resize 图表）=====
+    function switchTopicTab(key) {
+      document.querySelectorAll('.subtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
+      document.querySelectorAll('.subtab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + key || p.dataset.tabGroup === key));
+      // 首次切换到「人物图谱」时惰性初始化（容器刚可见，尺寸已就绪）
+      if (key === 'figures') initFiguresTab();
+      // 刚可见面板内所有 echarts 实例 resize（修复隐藏容器初始化 0 尺寸）
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.subtab-panel.active [data-echarts]').forEach(dom => {
+          const i = echarts.getInstanceByDom(dom);
+          if (i) i.resize();
+        });
+      });
+    }
+    // 绑定标签按钮
+    document.querySelectorAll('.subtabs .subtab').forEach(btn => {
+      btn.addEventListener('click', () => switchTopicTab(btn.dataset.tab));
+    });
+    SHISHUO_APP.switchTopicTab = switchTopicTab;
 
     const allMeipi = typeof WANGSHIMAO_CURATED !== 'undefined' ? WANGSHIMAO_CURATED : [];
     const meipiGrid = document.getElementById('meipi-grid');
@@ -1587,11 +1632,17 @@ const SHISHUO_APP = (() => {
   }
 
   // ========== 专题深研 · 分层考辨卡（L1 文本 / L2 刘孝标注 / L3 余嘉锡笺疏 / L4 刘勃解读） ==========
-  function renderEntryCriticalCard(root) {
+  function renderEntryCriticalCard(container) {
+    container = container || document.getElementById('tab-critical');
+    if (!container) return;
     const unified = typeof SHISHUO_UNIFIED !== 'undefined' ? SHISHUO_UNIFIED : null;
     const yjs = typeof SHISHUO_YUJIASHU !== 'undefined' ? SHISHUO_YUJIASHU : null;
     const modern = typeof SHISHUO_MODERN !== 'undefined' ? SHISHUO_MODERN : null;
     if (!unified) return;
+
+    // 保留上一次选择的条目（onchange 重渲染时避免 select 重置）
+    const prevSel = container.querySelector('#entry-critical-select');
+    const prevVal = prevSel ? prevSel.value : '';
 
     const chapterNames = unified.map(c => c.title);
     const seqOptions = unified.map(c =>
@@ -1691,22 +1742,24 @@ const SHISHUO_APP = (() => {
       }
     }
 
-    root.insertAdjacentHTML('beforeend', `
-      <section class="mt-10 mb-6">
-        <h2 class="ink-title text-xl">五、分层考辨卡 · 逐则四层文本比对</h2>
+    container.innerHTML = `
+      <section>
+        <h2 class="ink-title text-xl">分层考辨卡 · 逐则四层文本比对</h2>
         <p class="text-sm leading-7" style="color: var(--ink-muted);">
           以单则为单元，自上而下分层呈现 <strong>L1 通行文本 → L2 刘孝标注 → L3 余嘉锡《世说新语笺疏》 → L4 刘勃《世说俗谈》</strong>，
           供学术研究比对历代注家异同与虚实判定。
         </p>
         <div class="ancient-box p-4 mb-3">
           <label class="block text-xs font-bold mb-1" style="color:var(--celadon);" for="entry-critical-select">选择条目（36 门 1,130 则）</label>
-          <select id="entry-critical-select" onchange="SHISHUO_APP.renderEntryCriticalCard(this.closest('#main-content') || document.getElementById('main-content'))" class="block w-full max-w-xl p-2 rounded border" style="border-color: var(--border-wood); background:#fffdf7; font-size:14px;">
+          <select id="entry-critical-select" onchange="SHISHUO_APP.renderEntryCriticalCard(document.getElementById('tab-critical'))" class="block w-full max-w-xl p-2 rounded border" style="border-color: var(--border-wood); background:#fffdf7; font-size:14px;">
             ${seqOptions}
           </select>
         </div>
         <div id="entry-critical-card"></div>
       </section>
-    `);
+    `;
+    const sel = container.querySelector('#entry-critical-select');
+    if (sel && prevVal) sel.value = prevVal;
     render();
   }
 
@@ -1934,7 +1987,7 @@ const SHISHUO_APP = (() => {
     else if (page === 'graph') renderGraph(root);
     else if (page === 'ontology') renderOntology(root);
     else if (page === 'research') renderResearch(root);
-    else if (page === 'topics') { renderTopics(root); renderEntryCriticalCard(root); }
+    else if (page === 'topics') { renderTopics(root); renderEntryCriticalCard(document.getElementById('tab-critical')); }
   else if (page === 'figures') renderFigures(root);
   }
 

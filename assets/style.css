@@ -66,6 +66,8 @@ html, body {
 }
 .subtab:hover { background: var(--celadon-light); border-color: var(--celadon); }
 .subtab.active { background: var(--celadon); color: #fffdf7; border-color: var(--celadon); }
+.subtab-panel { display: none; }
+.subtab-panel.active { display: block; }
 
 /* 古籍边框与标题 */
 .ancient-box {
