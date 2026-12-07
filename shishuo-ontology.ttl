@@ -97,7 +97,7 @@ ss:occursAtPlace a owl:ObjectProperty ; rdfs:label "发生于地理空间"@zh ; 
 ss:appraisedAs a owl:ObjectProperty ; rdfs:label "品藻目题"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:AppraisalPhrase .
 ss:measuredBy a owl:ObjectProperty ; rdfs:label "由指标度量"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range ss:Entry .
 
-# === 四、数据属性（Datatype Properties，29） ===
+# === 四、数据属性（Datatype Properties，32） ===
 ss:courtesyName a owl:DatatypeProperty ; rdfs:label "字"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:sobriquet a owl:DatatypeProperty ; rdfs:label "小字/号"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:lifespan a owl:DatatypeProperty ; rdfs:label "生卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
@@ -127,6 +127,9 @@ ss:personCount a owl:DatatypeProperty ; rdfs:label "人物实例数"@zh ; rdfs:d
 ss:cooccurrenceEdges a owl:DatatypeProperty ; rdfs:label "同则共现边数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
 ss:appraisalCount a owl:DatatypeProperty ; rdfs:label "品藻目题条数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
 ss:overallDensity a owl:DatatypeProperty ; rdfs:label "全书注正文比"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:decimal .
+ss:quotePairs a owl:DatatypeProperty ; rdfs:label "对话引语对数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:leadWords a owl:DatatypeProperty ; rdfs:label "引导词出现次数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:dialogueEntryRatio a owl:DatatypeProperty ; rdfs:label "含对话则占比"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:decimal .
 
 ################################################################
 # 五、本体实例（ABox Individuals）
@@ -10958,7 +10961,7 @@ ss:Entry_仇隙_8 a ss:Entry, owl:NamedIndividual ;
 # 全部数值来自 1,130 则正文与 3,186 段刘注的真实检索，不含臆造值。
 # ============================================================================
 
-# 5.10.1 语料宏观指标（CorpusMetric，8 条）
+# 5.10.1 语料宏观指标（CorpusMetric，11 条）
 ss:Metric_TotalEntries a ss:CorpusMetric, owl:NamedIndividual ;
     rdfs:label "条目总数"@zh ;
     rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
@@ -10991,6 +10994,18 @@ ss:Metric_AppraisalCount a ss:CorpusMetric, owl:NamedIndividual ;
     rdfs:label "品藻目题条数"@zh ;
     rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
     ss:appraisalCount "189"^^xsd:integer .
+ss:Metric_QuotePairs a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "对话引语对数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:quotePairs "1803"^^xsd:integer .
+ss:Metric_LeadWords a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "引导词出现次数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:leadWords "819"^^xsd:integer .
+ss:Metric_DialogueEntryRatio a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "含对话则占比"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:dialogueEntryRatio "88.1"^^xsd:decimal .
 
 # 5.10.2 名物意象（ArtifactInstance，26 种，经前字白名单与后字黑名单逐字核验）
 ss:Artifact_01_酒 a ss:ArtifactInstance, owl:NamedIndividual ;
@@ -12069,4 +12084,4 @@ ss:Entry_任诞_34 a ss:Entry ; ss:occursAtPlace ss:PlaceX_50_陈郡 .
 ss:Entry_言语_72 a ss:Entry ; ss:occursAtPlace ss:PlaceX_51_零陵 .
 ss:Entry_言语_65 a ss:Entry ; ss:occursAtPlace ss:PlaceX_52_魏郡 .
 
-# 5.10 完（CorpusMetric 8 条 + ArtifactInstance 26 + PlaceInstance 52 + AppraisalPhrase 189 + 关联 78 条）
+# 5.10 完（CorpusMetric 11 条 + ArtifactInstance 26 + PlaceInstance 52 + AppraisalPhrase 189 + 关联 78 条）

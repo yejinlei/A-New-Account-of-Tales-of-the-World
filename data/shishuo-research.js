@@ -5,7 +5,7 @@ window.SHISHUO_RESEARCH = {
   "generatedAt": "2026-12-07",
   "axis": "A6 主题研究轴",
   "source": "由 1,130 则正文与 3,186 段刘注真实检索/计数产出，未引入外部臆造数值",
-  "note": "名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；单字词经前字白名单过滤姓氏与虚化用法（如「司马」中的「马」不计）；品藻目题取自正文含「如」「若」的短句原文，已剔除「如何/如此/如初」等虚化；门阀×名物×地域交叉统计以每则文本直接检索为准。"
+  "note": "名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；单字词经前字白名单过滤姓氏与虚化用法（如「司马」中的「马」不计）；品藻目题取自正文含「如」「若」的短句原文，已剔除「如何/如此/如初」等虚化；门阀×名物×地域交叉统计以每则文本直接检索为准。对话体统计口径：对话引语对数＝正文成对引号「“…”」的对数，全书 3612 枚引号中有 6 则引号为奇数（悬空引号），按则向下取整后为 1803 对；引导词＝曰／云／谓／语／告／答六字经前字白名单＋后字黑名单过滤后的计数，已剔除「所谓／语言／云云／曰月」等固定搭配；密度＝每千字引语对数。"
  },
  "corpus": {
   "chapters": 36,
@@ -20,7 +20,10 @@ window.SHISHUO_RESEARCH = {
   "withAnnoRatio": 90.6,
   "appraisals": 189,
   "artifacts": 26,
-  "places": 52
+  "places": 52,
+  "quotePairs": 1803,
+  "leadWords": 819,
+  "dialogueEntryRatio": 88.1
  },
  "citedBooks": [
   {
@@ -6756,6 +6759,596 @@ window.SHISHUO_RESEARCH = {
     "artifact": "柏",
     "place": "荆州",
     "n": 1
+   }
+  ]
+ },
+ "discourse": {
+  "total": {
+   "entries": 1130,
+   "chars": 77047,
+   "quotePairs": 1803,
+   "lead": 819,
+   "withDialogue": 996,
+   "dialogueEntryRatio": 88.1,
+   "density": 23.4
+  },
+  "byVolume": [
+   {
+    "volume": "上卷",
+    "entries": 706,
+    "chars": 46114,
+    "quotePairs": 1149,
+    "lead": 493,
+    "dialogueEntryRatio": 89.7,
+    "density": 24.92
+   },
+   {
+    "volume": "中卷",
+    "entries": 230,
+    "chars": 16163,
+    "quotePairs": 315,
+    "lead": 146,
+    "dialogueEntryRatio": 83.5,
+    "density": 19.49
+   },
+   {
+    "volume": "下卷",
+    "entries": 194,
+    "chars": 14770,
+    "quotePairs": 339,
+    "lead": 180,
+    "dialogueEntryRatio": 88.1,
+    "density": 22.95
+   }
+  ],
+  "byChapter": [
+   {
+    "ch": "品藻",
+    "volume": "上卷",
+    "entries": 88,
+    "chars": 4414,
+    "quotePairs": 177,
+    "lead": 85,
+    "withDialogue": 83,
+    "dialogueEntryRatio": 94.3,
+    "density": 40.1
+   },
+   {
+    "ch": "排调",
+    "volume": "下卷",
+    "entries": 65,
+    "chars": 4383,
+    "quotePairs": 145,
+    "lead": 84,
+    "withDialogue": 65,
+    "dialogueEntryRatio": 100,
+    "density": 33.08
+   },
+   {
+    "ch": "赏誉",
+    "volume": "上卷",
+    "entries": 156,
+    "chars": 6419,
+    "quotePairs": 194,
+    "lead": 58,
+    "withDialogue": 142,
+    "dialogueEntryRatio": 91,
+    "density": 30.22
+   },
+   {
+    "ch": "言语",
+    "volume": "上卷",
+    "entries": 108,
+    "chars": 7539,
+    "quotePairs": 220,
+    "lead": 108,
+    "withDialogue": 107,
+    "dialogueEntryRatio": 99.1,
+    "density": 29.18
+   },
+   {
+    "ch": "轻诋",
+    "volume": "下卷",
+    "entries": 33,
+    "chars": 1960,
+    "quotePairs": 57,
+    "lead": 23,
+    "withDialogue": 31,
+    "dialogueEntryRatio": 93.9,
+    "density": 29.08
+   },
+   {
+    "ch": "夙惠",
+    "volume": "上卷",
+    "entries": 7,
+    "chars": 731,
+    "quotePairs": 20,
+    "lead": 14,
+    "withDialogue": 7,
+    "dialogueEntryRatio": 100,
+    "density": 27.36
+   },
+   {
+    "ch": "术解",
+    "volume": "中卷",
+    "entries": 11,
+    "chars": 906,
+    "quotePairs": 23,
+    "lead": 9,
+    "withDialogue": 10,
+    "dialogueEntryRatio": 90.9,
+    "density": 25.39
+   },
+   {
+    "ch": "容止",
+    "volume": "中卷",
+    "entries": 39,
+    "chars": 1776,
+    "quotePairs": 45,
+    "lead": 20,
+    "withDialogue": 31,
+    "dialogueEntryRatio": 79.5,
+    "density": 25.34
+   },
+   {
+    "ch": "方正",
+    "volume": "上卷",
+    "entries": 66,
+    "chars": 5587,
+    "quotePairs": 126,
+    "lead": 43,
+    "withDialogue": 61,
+    "dialogueEntryRatio": 92.4,
+    "density": 22.55
+   },
+   {
+    "ch": "纰漏",
+    "volume": "下卷",
+    "entries": 8,
+    "chars": 767,
+    "quotePairs": 17,
+    "lead": 12,
+    "withDialogue": 7,
+    "dialogueEntryRatio": 87.5,
+    "density": 22.16
+   },
+   {
+    "ch": "伤逝",
+    "volume": "中卷",
+    "entries": 19,
+    "chars": 1138,
+    "quotePairs": 25,
+    "lead": 10,
+    "withDialogue": 19,
+    "dialogueEntryRatio": 100,
+    "density": 21.97
+   },
+   {
+    "ch": "黜免",
+    "volume": "下卷",
+    "entries": 9,
+    "chars": 595,
+    "quotePairs": 13,
+    "lead": 4,
+    "withDialogue": 8,
+    "dialogueEntryRatio": 88.9,
+    "density": 21.85
+   },
+   {
+    "ch": "规箴",
+    "volume": "上卷",
+    "entries": 27,
+    "chars": 2343,
+    "quotePairs": 51,
+    "lead": 25,
+    "withDialogue": 26,
+    "dialogueEntryRatio": 96.3,
+    "density": 21.77
+   },
+   {
+    "ch": "文学",
+    "volume": "上卷",
+    "entries": 104,
+    "chars": 7288,
+    "quotePairs": 152,
+    "lead": 63,
+    "withDialogue": 83,
+    "dialogueEntryRatio": 79.8,
+    "density": 20.86
+   },
+   {
+    "ch": "政事",
+    "volume": "上卷",
+    "entries": 26,
+    "chars": 1896,
+    "quotePairs": 39,
+    "lead": 18,
+    "withDialogue": 23,
+    "dialogueEntryRatio": 88.5,
+    "density": 20.57
+   },
+   {
+    "ch": "识鉴",
+    "volume": "上卷",
+    "entries": 28,
+    "chars": 2295,
+    "quotePairs": 47,
+    "lead": 18,
+    "withDialogue": 27,
+    "dialogueEntryRatio": 96.4,
+    "density": 20.48
+   },
+   {
+    "ch": "贤媛",
+    "volume": "中卷",
+    "entries": 32,
+    "chars": 3169,
+    "quotePairs": 64,
+    "lead": 34,
+    "withDialogue": 29,
+    "dialogueEntryRatio": 90.6,
+    "density": 20.2
+   },
+   {
+    "ch": "简傲",
+    "volume": "中卷",
+    "entries": 17,
+    "chars": 1522,
+    "quotePairs": 30,
+    "lead": 12,
+    "withDialogue": 14,
+    "dialogueEntryRatio": 82.4,
+    "density": 19.71
+   },
+   {
+    "ch": "任诞",
+    "volume": "中卷",
+    "entries": 54,
+    "chars": 3906,
+    "quotePairs": 76,
+    "lead": 35,
+    "withDialogue": 47,
+    "dialogueEntryRatio": 87,
+    "density": 19.46
+   },
+   {
+    "ch": "宠礼",
+    "volume": "中卷",
+    "entries": 6,
+    "chars": 363,
+    "quotePairs": 7,
+    "lead": 7,
+    "withDialogue": 6,
+    "dialogueEntryRatio": 100,
+    "density": 19.28
+   },
+   {
+    "ch": "企羡",
+    "volume": "中卷",
+    "entries": 6,
+    "chars": 267,
+    "quotePairs": 5,
+    "lead": 0,
+    "withDialogue": 4,
+    "dialogueEntryRatio": 66.7,
+    "density": 18.73
+   },
+   {
+    "ch": "捷悟",
+    "volume": "上卷",
+    "entries": 7,
+    "chars": 703,
+    "quotePairs": 13,
+    "lead": 7,
+    "withDialogue": 5,
+    "dialogueEntryRatio": 71.4,
+    "density": 18.49
+   },
+   {
+    "ch": "假谲",
+    "volume": "下卷",
+    "entries": 14,
+    "chars": 1737,
+    "quotePairs": 29,
+    "lead": 15,
+    "withDialogue": 12,
+    "dialogueEntryRatio": 85.7,
+    "density": 16.7
+   },
+   {
+    "ch": "德行",
+    "volume": "上卷",
+    "entries": 47,
+    "chars": 3421,
+    "quotePairs": 55,
+    "lead": 25,
+    "withDialogue": 35,
+    "dialogueEntryRatio": 74.5,
+    "density": 16.08
+   },
+   {
+    "ch": "尤悔",
+    "volume": "下卷",
+    "entries": 17,
+    "chars": 1315,
+    "quotePairs": 21,
+    "lead": 12,
+    "withDialogue": 12,
+    "dialogueEntryRatio": 70.6,
+    "density": 15.97
+   },
+   {
+    "ch": "仇隙",
+    "volume": "下卷",
+    "entries": 8,
+    "chars": 817,
+    "quotePairs": 13,
+    "lead": 9,
+    "withDialogue": 7,
+    "dialogueEntryRatio": 87.5,
+    "density": 15.91
+   },
+   {
+    "ch": "雅量",
+    "volume": "上卷",
+    "entries": 42,
+    "chars": 3478,
+    "quotePairs": 55,
+    "lead": 29,
+    "withDialogue": 34,
+    "dialogueEntryRatio": 81,
+    "density": 15.81
+   },
+   {
+    "ch": "豪爽",
+    "volume": "中卷",
+    "entries": 13,
+    "chars": 873,
+    "quotePairs": 13,
+    "lead": 6,
+    "withDialogue": 11,
+    "dialogueEntryRatio": 84.6,
+    "density": 14.89
+   },
+   {
+    "ch": "惑溺",
+    "volume": "下卷",
+    "entries": 7,
+    "chars": 678,
+    "quotePairs": 10,
+    "lead": 5,
+    "withDialogue": 6,
+    "dialogueEntryRatio": 85.7,
+    "density": 14.75
+   },
+   {
+    "ch": "俭啬",
+    "volume": "下卷",
+    "entries": 9,
+    "chars": 476,
+    "quotePairs": 7,
+    "lead": 3,
+    "withDialogue": 5,
+    "dialogueEntryRatio": 55.6,
+    "density": 14.71
+   },
+   {
+    "ch": "谗险",
+    "volume": "下卷",
+    "entries": 4,
+    "chars": 356,
+    "quotePairs": 5,
+    "lead": 4,
+    "withDialogue": 3,
+    "dialogueEntryRatio": 75,
+    "density": 14.04
+   },
+   {
+    "ch": "巧艺",
+    "volume": "中卷",
+    "entries": 14,
+    "chars": 747,
+    "quotePairs": 10,
+    "lead": 4,
+    "withDialogue": 8,
+    "dialogueEntryRatio": 57.1,
+    "density": 13.39
+   },
+   {
+    "ch": "汰侈",
+    "volume": "下卷",
+    "entries": 12,
+    "chars": 1063,
+    "quotePairs": 14,
+    "lead": 5,
+    "withDialogue": 9,
+    "dialogueEntryRatio": 75,
+    "density": 13.17
+   },
+   {
+    "ch": "忿狷",
+    "volume": "下卷",
+    "entries": 8,
+    "chars": 623,
+    "quotePairs": 8,
+    "lead": 4,
+    "withDialogue": 6,
+    "dialogueEntryRatio": 75,
+    "density": 12.84
+   },
+   {
+    "ch": "栖逸",
+    "volume": "中卷",
+    "entries": 17,
+    "chars": 1125,
+    "quotePairs": 14,
+    "lead": 7,
+    "withDialogue": 11,
+    "dialogueEntryRatio": 64.7,
+    "density": 12.44
+   },
+   {
+    "ch": "自新",
+    "volume": "中卷",
+    "entries": 2,
+    "chars": 371,
+    "quotePairs": 3,
+    "lead": 2,
+    "withDialogue": 2,
+    "dialogueEntryRatio": 100,
+    "density": 8.09
+   }
+  ],
+  "topEntries": [
+   {
+    "ch": "品藻",
+    "seq": 36,
+    "volume": "上卷",
+    "quotePairs": 16,
+    "lead": 10,
+    "chars": 207,
+    "density": 77.29,
+    "text": "抚军问孙兴公：“刘真长何如？”曰：“清蔚简令。”“王仲祖何如？”曰：“温润恬和。”“桓温何如？”曰：“高爽迈出。”“谢仁祖何如？”曰：“清易令达。”“阮思旷何如？”曰：“弘润通长。”“袁羊何如？”曰：“洮洮清便。”“殷洪远何如？”曰：“远有致思。”“卿自谓何如？”曰：“下官才能所经，悉不如诸贤；至于斟酌时宜，笼罩当世，亦多所不及。然以不才，时复托怀玄胜，远咏老、庄，萧条高寄，不与时务经怀，自谓此心无所与让也。”"
+   },
+   {
+    "ch": "赏誉",
+    "seq": 17,
+    "volume": "上卷",
+    "quotePairs": 11,
+    "lead": 5,
+    "chars": 371,
+    "density": 29.65,
+    "text": "王汝南既除所生服，遂停墓所。兄子济每来拜墓，略不过叔，叔亦不候。济脱时过，止寒温而已。后聊试问近事，答对甚有音辞，出济意外，济极惋愕。仍与语，转造清微。济先略无子侄之敬，既闻其言，不觉懔然，心形俱肃。遂留共语，弥日累夜。济虽俊爽，自视缺然，乃喟然叹曰：“家有名士，三十年而不知！”济去，叔送至门。济从骑有一马，绝难乘，少能骑者。济聊问叔：“好骑乘不？”曰：“亦好尔。”济又使骑难乘马，叔姿形既妙，回策如萦，名骑无以过之。济益叹其难测，非复一"
+   },
+   {
+    "ch": "言语",
+    "seq": 50,
+    "volume": "上卷",
+    "quotePairs": 10,
+    "lead": 10,
+    "chars": 122,
+    "density": 81.97,
+    "text": "孙齐由、齐庄二人小时诣庾公，公问：“齐由何字？”答曰：“字齐由。”公曰：“欲何齐邪？”曰：“齐许由。”“齐庄何字？”答曰：“字齐庄。”公曰：“欲何齐？”曰：“齐庄周。”公曰：“何不慕仲尼而慕庄周？”对曰：“圣人生知，故难企慕。”庾公大喜小儿对。"
+   },
+   {
+    "ch": "言语",
+    "seq": 6,
+    "volume": "上卷",
+    "quotePairs": 8,
+    "lead": 1,
+    "chars": 190,
+    "density": 42.11,
+    "text": "颍川太守髡陈仲弓。客有问元方：“府君何如？”元方曰：“高明之君也。”“足下家君何如？”曰：“忠臣孝子也。”客曰：“易称‘二人同心，其利断金；同心之言，其臭如兰。’何有高明之君而刑忠臣孝子者乎？”元方曰：“足下言何其谬也！故不相答。”客曰：“足下但因伛为恭不能答。”元方曰：“昔高宗放孝子孝己，尹吉甫放孝子伯奇，董仲舒放孝子符起。唯此三君，高明之君；唯此三子，忠臣孝子。”客惭而退。"
+   },
+   {
+    "ch": "排调",
+    "seq": 61,
+    "volume": "下卷",
+    "quotePairs": 8,
+    "lead": 2,
+    "chars": 143,
+    "density": 55.94,
+    "text": "桓南郡与殷荆州语次，因共作了语。顾恺之曰：“火烧平原无遗燎。”桓曰：“白布缠棺竖旒旐。”殷曰：“投鱼深渊放飞鸟。”次复作危语。桓曰：“矛头淅米剑头炊。”殷曰：“百岁老翁攀枯枝。”顾曰：“井上辘轳卧婴儿。”殷有一参军在坐，云：“盲人骑瞎马，夜半临深池。”殷曰：“咄咄逼人！”仲堪眇目故也。"
+   },
+   {
+    "ch": "贤媛",
+    "seq": 6,
+    "volume": "中卷",
+    "quotePairs": 7,
+    "lead": 4,
+    "chars": 218,
+    "density": 32.11,
+    "text": "许允妇是阮卫尉女，德如妹，奇丑。交礼竟，允无复入理，家人深以为忧。会允有客至，妇令婢视之，还答曰：“是桓郎。”桓郎者，桓范也。妇云：“无忧，桓必劝入。”桓果语许云：“阮家既嫁丑女与卿，故当有意，卿宜察之。”许便回入内。既见妇，即欲出。妇料其此出，无复入理，便捉裾停之。”许因谓曰：“妇有四德，卿有其几？”妇曰：“新妇所乏唯容尔。然士有百行，君有几？”许云：“皆备。”妇曰：“夫百行以德为首，君好色不好德，何谓皆备？”允有惭色，遂相敬重。"
+   },
+   {
+    "ch": "捷悟",
+    "seq": 3,
+    "volume": "上卷",
+    "quotePairs": 7,
+    "lead": 3,
+    "chars": 181,
+    "density": 38.67,
+    "text": "魏武尝过曹娥碑下，杨脩从，碑背上见题作“黄绢幼妇，外孙虀臼”八字。魏武谓脩曰：“解不？”答曰：“解。”魏武曰：“卿未可言，待我思之。”行三十里，魏武乃曰：“吾已得。”令脩别记所知。脩曰：“黄绢，色丝也，于字为绝。幼妇，少女也，于字为妙。外孙，女子也，于字为好。虀臼，受辛也，于字为辞。所谓‘绝妙好辞’也。”魏武亦记之，与脩同，乃叹曰：“我才不及卿，乃觉三十里。”"
+   },
+   {
+    "ch": "品藻",
+    "seq": 15,
+    "volume": "上卷",
+    "quotePairs": 7,
+    "lead": 2,
+    "chars": 113,
+    "density": 61.95,
+    "text": "王大将军下，庾公问：“卿有四友，何者是？”答曰：“君家中郎，我家太尉、阿平、胡毋彦国。阿平故当最劣。”庾曰：“似未肯劣。”庾又问：“何者居其右？”王曰：“自有人。”又问：“何者是？”王曰：“噫！其自有公论。”左右蹑公，公乃止。"
+   },
+   {
+    "ch": "尤悔",
+    "seq": 6,
+    "volume": "下卷",
+    "quotePairs": 6,
+    "lead": 2,
+    "chars": 201,
+    "density": 29.85,
+    "text": "王大将军起事，丞相兄弟诣阙谢。周侯深忧诸王，始入，甚有忧色。丞相呼周侯曰：“百口委卿！”周直过不应。既入，苦相存救。既释，周大说，饮酒。及出，诸王故在门。周曰：“今年杀诸贼奴，当取金印如斗大系肘后。”大将军至石头，问丞相曰：“周侯可为三公不？”丞相不答。又问：“可为尚书令不？”又不应。因云：“如此，唯当杀之耳！”复默然。逮周侯被害，丞相后知周侯救己，叹曰：“我不杀周侯，周侯由我而死。幽冥中负此人！”"
+   },
+   {
+    "ch": "识鉴",
+    "seq": 28,
+    "volume": "上卷",
+    "quotePairs": 6,
+    "lead": 0,
+    "chars": 170,
+    "density": 35.29,
+    "text": "王忱死，西镇未定，朝贵人人有望。时殷仲堪在门下，虽居机要，资名轻小，人情未以方岳相许。晋孝武欲拔亲近腹心，遂以殷为荆州。事定，诏未出。王珣问殷曰：“陕西何故未有处分？”殷曰：“已有人。”王历问公卿，咸云“非”。王自计才地必应在己，复问：“非我邪？”殷曰：“亦似非。”其夜诏出用殷。王语所亲曰：“岂有黄门郎而受如此任？仲堪此举迺是国之亡徵。”"
+   },
+   {
+    "ch": "排调",
+    "seq": 1,
+    "volume": "下卷",
+    "quotePairs": 6,
+    "lead": 8,
+    "chars": 133,
+    "density": 45.11,
+    "text": "诸葛瑾为豫州，遣别驾到台，语云：“小儿知谈，卿可与语。”连往诣恪，恪不与相见。后于张辅吴坐中相遇，别驾唤恪：“咄咄郎君。”恪因嘲之曰：“豫州乱矣，何咄咄之有？”答曰：“君明臣贤，未闻其乱。”恪曰：“昔唐尧在上，四凶在下。”答曰：“非唯四凶，亦有丹朱。”于是一坐大笑。"
+   },
+   {
+    "ch": "文学",
+    "seq": 14,
+    "volume": "上卷",
+    "quotePairs": 6,
+    "lead": 0,
+    "chars": 117,
+    "density": 51.28,
+    "text": "卫玠总角时问乐令“梦”，乐云“是想”。卫曰：“形神所不接而梦，岂是想邪？”乐云：“因也。未尝梦乘车入鼠穴，捣齑啖铁杵，皆无想无因故也。”卫思“因”，经日不得，遂成病。乐闻，故命驾为剖析之。卫既小差。乐叹曰：“此儿胸中当必无膏肓之疾！”"
+   },
+   {
+    "ch": "简傲",
+    "seq": 11,
+    "volume": "中卷",
+    "quotePairs": 6,
+    "lead": 6,
+    "chars": 93,
+    "density": 64.52,
+    "text": "王子猷作桓车骑骑兵参军，桓问曰：“卿何署？”答曰：“不知何署，时见牵马来，似是马曹。”桓又问：“官有几马？”答曰：“不问马，何由知其数？”又问：“马比死多少？”答曰：“未知生，焉知死？”"
+   },
+   {
+    "ch": "品藻",
+    "seq": 76,
+    "volume": "上卷",
+    "quotePairs": 6,
+    "lead": 2,
+    "chars": 77,
+    "density": 77.92,
+    "text": "王孝伯问谢太傅：“林公何如长史？”太傅曰：“长史韶兴。”问：“何如刘尹？”谢曰：“噫！刘尹秀。”王曰：“若如公言，并不如此二人邪？”谢云：“身意正尔也。”"
+   },
+   {
+    "ch": "术解",
+    "seq": 9,
+    "volume": "中卷",
+    "quotePairs": 6,
+    "lead": 0,
+    "chars": 70,
+    "density": 85.71,
+    "text": "桓公有主簿善别酒，有酒辄令先尝。好者谓“青州从事”，恶者谓“平原督邮”。青州有齐郡，平原有鬲县。“从事”言“到脐”，“督邮”言在“鬲上住”。"
    }
   ]
  }

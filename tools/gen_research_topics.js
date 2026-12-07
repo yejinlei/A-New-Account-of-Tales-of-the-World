@@ -264,6 +264,94 @@ const topPairs = Object.entries(pairAgg).sort((a, b) => b[1] - a[1]).slice(0, 15
   return { artifact: a, place: p, n };
 });
 
+// ---------- 6c. 对话体 vs 叙述体（DiscourseType）----------
+// 口径全部为正文（正文 = 刘义庆原文，非刘注）内的可计数事实：
+//   · 对话引语对数 = 正文中成对引号「“…”」的对数。全书引号 3612 枚，其中 6 则引号为奇数
+//     （如言语_86 以悬空引号结尾），按则向下取整后得 1803 对；悬空引号不构成引语对，故不计入。
+//   · 引导词 = 曰／云／谓／语／告／答 等动词在正文中出现次数（经前字白名单 + 后字黑名单过滤）
+//   · 密度 = 每千字引语对数（分母为该则正文字符数），反映「清谈驱动」与「描写驱动」之别
+const QUOTE_RE = /[“”]/g;
+// 引导词：单字用白名单过滤，多字词直接计数。
+// 前字白名单：人物性成分（姓氏/人称/官称尾/虚词/连词/动词尾）+ 标点。
+// 与名物白名单不同——引导词前字恰恰「应当」是人名或虚词，故不做姓氏黑名单。
+const LEAD_OK = /[。！？，、；：「」“”'’\s云谓语气告答谢对曰言或人君卿公卿公士何谁之与于以而及乃因则遂即便不未尝每尝自今昔尝]$/;
+// 后字黑名单：逐字抽样证实的误命中组合。
+// 「谓人曰」「谓左右曰」「告左右曰」均为合法引导词，故谓/告不做后字过滤；
+// 「所谓」「语言」等固定搭配由 LEAD_PHRASE_BAD 整体剔除。
+const LEAD_NEXT_BAD = {
+  '云': /[雾芸]/,
+  '曰': /[月]/,
+  '语': /[言]/,
+  '答': /[谢]/
+};
+// 「所谓」等固定搭配不是引导词，需整体剔除后再计数。
+const LEAD_PHRASE_BAD = /所谓|语言|成语|云云|曰月|答谢|告诉/;
+const LEAD_WORDS = ['曰', '云', '谓', '语', '告', '答'];
+const countLead = (text) => {
+  const clean = text.replace(LEAD_PHRASE_BAD, (s) => '□'.repeat(s.length));
+  let n = 0;
+  for (const w of LEAD_WORDS) {
+    let p = -1;
+    while ((p = clean.indexOf(w, p + 1)) >= 0) {
+      if (p === 0) { n++; continue; }
+      const prev = clean[p - 1], next = clean[p + w.length];
+      if (!LEAD_OK.test(prev)) continue;
+      if (LEAD_NEXT_BAD[w] && next && LEAD_NEXT_BAD[w].test(next)) continue;
+      n++;
+    }
+  }
+  return n;
+};
+const discPerEntry = entries.map(e => {
+  const body = e.body || '';
+  const q = (body.match(QUOTE_RE) || []).length;
+  const quotePairs = Math.floor(q / 2);
+  const lead = countLead(body);
+  const chars = body.replace(/\s/g, '').length;
+  return { ch: e.ch, seq: e.seq, volume: e.volume, chars, quotePairs, lead,
+    density: chars ? +(quotePairs / chars * 1000).toFixed(2) : 0, hasDialogue: quotePairs > 0 };
+});
+const volAgg = {};
+for (const d of discPerEntry) {
+  const v = volAgg[d.volume] = volAgg[d.volume] || { entries: 0, quotePairs: 0, lead: 0, chars: 0, withDialogue: 0 };
+  v.entries++; v.quotePairs += d.quotePairs; v.lead += d.lead; v.chars += d.chars;
+  if (d.hasDialogue) v.withDialogue++;
+}
+const byChapDisc = {};
+for (const d of discPerEntry) {
+  const c = byChapDisc[d.ch] = byChapDisc[d.ch] || { ch: d.ch, volume: d.volume, entries: 0, quotePairs: 0, lead: 0, chars: 0, withDialogue: 0 };
+  c.entries++; c.quotePairs += d.quotePairs; c.lead += d.lead; c.chars += d.chars;
+  if (d.hasDialogue) c.withDialogue++;
+}
+const discourseChapters = Object.values(byChapDisc).map(c => ({
+  ch: c.ch, volume: c.volume, entries: c.entries, chars: c.chars,
+  quotePairs: c.quotePairs, lead: c.lead, withDialogue: c.withDialogue,
+  dialogueEntryRatio: +(c.withDialogue / c.entries * 100).toFixed(1),
+  density: +(c.quotePairs / c.chars * 1000).toFixed(2)
+})).sort((a, b) => b.density - a.density);
+const discourseVolumes = Object.entries(volAgg).map(([vol, v]) => ({
+  volume: vol, entries: v.entries, chars: v.chars, quotePairs: v.quotePairs, lead: v.lead,
+  dialogueEntryRatio: +(v.withDialogue / v.entries * 100).toFixed(1),
+  density: +(v.quotePairs / v.chars * 1000).toFixed(2)
+}));
+// 引语最长的 15 则（「清谈实录」样本），供前端展示原文
+const topDialogue = [...discPerEntry].sort((a, b) => b.quotePairs - a.quotePairs || b.chars - a.chars).slice(0, 15).map(d => {
+  const e = entries.find(x => x.ch === d.ch && x.seq === d.seq);
+  return { ch: d.ch, seq: d.seq, volume: d.volume, quotePairs: d.quotePairs, lead: d.lead,
+    chars: d.chars, density: d.density, text: (e && e.body || '').slice(0, 220) };
+});
+const discTotal = {
+  entries: discPerEntry.length,
+  chars: discPerEntry.reduce((s, d) => s + d.chars, 0),
+  quotePairs: discPerEntry.reduce((s, d) => s + d.quotePairs, 0),
+  lead: discPerEntry.reduce((s, d) => s + d.lead, 0),
+  withDialogue: discPerEntry.filter(d => d.hasDialogue).length
+};
+discTotal.dialogueEntryRatio = +(discTotal.withDialogue / discTotal.entries * 100).toFixed(1);
+discTotal.density = +(discTotal.quotePairs / discTotal.chars * 1000).toFixed(2);
+console.log('对话体: 引语对', discTotal.quotePairs, '| 引导词', discTotal.lead, '| 含对话则', discTotal.withDialogue + '/' + discTotal.entries, '| 密度', discTotal.density);
+console.log('门类密度前 5:', discourseChapters.slice(0, 5).map(d => d.ch + d.density).join(' '));
+
 // ---------- 7. 语料宏观指标（CorpusMetric）----------
 const corpus = {
   chapters: C.corpusSummary.totalChapters,
@@ -278,11 +366,14 @@ const corpus = {
   withAnnoRatio: +(dens.filter(d => d.hasAnno).length / entries.length * 100).toFixed(1),
   appraisals: appraisalUniq.length,
   artifacts: artifacts.length,
-  places: places.length
+  places: places.length,
+  quotePairs: discTotal.quotePairs,
+  leadWords: discTotal.lead,
+  dialogueEntryRatio: discTotal.dialogueEntryRatio
 };
 
 const out = {
-  meta: { generatedAt: '2026-12-07', axis: 'A6 主题研究轴', source: '由 1,130 则正文与 3,186 段刘注真实检索/计数产出，未引入外部臆造数值', note: '名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；单字词经前字白名单过滤姓氏与虚化用法（如「司马」中的「马」不计）；品藻目题取自正文含「如」「若」的短句原文，已剔除「如何/如此/如初」等虚化；门阀×名物×地域交叉统计以每则文本直接检索为准。' },
+  meta: { generatedAt: '2026-12-07', axis: 'A6 主题研究轴', source: '由 1,130 则正文与 3,186 段刘注真实检索/计数产出，未引入外部臆造数值', note: '名物与地名候选词表仅作检索种子，命中为 0 者已自动剔除；单字词经前字白名单过滤姓氏与虚化用法（如「司马」中的「马」不计）；品藻目题取自正文含「如」「若」的短句原文，已剔除「如何/如此/如初」等虚化；门阀×名物×地域交叉统计以每则文本直接检索为准。对话体统计口径：对话引语对数＝正文成对引号「“…”」的对数，全书 3612 枚引号中有 6 则引号为奇数（悬空引号），按则向下取整后为 1803 对；引导词＝曰／云／谓／语／告／答六字经前字白名单＋后字黑名单过滤后的计数，已剔除「所谓／语言／云云／曰月」等固定搭配；密度＝每千字引语对数。' },
   corpus,
   citedBooks: C.citedBooks,
   artifacts,
@@ -291,7 +382,8 @@ const out = {
   appraisals: { total: appraisalUniq.length, byChapter: Object.keys(appraisalByCh).map(k => ({ ch: k, n: appraisalByCh[k].length, items: appraisalByCh[k].slice(0, 8) })), all: appraisalUniq },
   network,
   clans,
-  cross: { byClan: cross, pairs: topPairs }
+  cross: { byClan: cross, pairs: topPairs },
+discourse: { total: discTotal, byVolume: discourseVolumes, byChapter: discourseChapters, topEntries: topDialogue }
 };
 fs.writeFileSync('data/shishuo-research.js', '// 《世说新语》主题研究统计（A6 主题研究轴）\n// 由 tools/gen_research_topics.js 从 1,130 则正文 + 3,186 段刘注真实检索产出\nwindow.SHISHUO_RESEARCH = ' + JSON.stringify(out, null, 1) + ';\n');
 console.log('名物:', artifacts.length, '| 地名:', places.length, '| 品藻:', appraisalUniq.length, '| 士族:', clans.length);

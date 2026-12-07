@@ -1442,13 +1442,71 @@ const SHISHUO_APP = (() => {
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十三、人物共现网络核心枢纽（coOccursWith）</h2>
+      <h2 class="ink-title text-xl">十三、对话体 vs 叙述体（DiscourseType）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">《世说新语》本质是语录体，故以正文成对引号「“…”」计对话引语对数（全书 ${R.discourse ? R.discourse.total.quotePairs : 0} 对；正文共 3612 枚引号，其中 6 则以悬空引号结尾，按则向下取整后不计入），引导词取「曰／云／谓／语／告／答」六字经前字白名单与后字黑名单过滤后的计数（已剔除「所谓」「语言」等固定搭配），密度＝每千字引语对数。据此可区分「清谈驱动」（引语密）与「描写驱动」（引语疏）两类门。</div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.discourse ? R.discourse.total.quotePairs : 0}</div><div class="text-xs" style="color:var(--ink-muted);">全书对话引语对</div></div>
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.discourse ? R.discourse.total.withDialogue + ' / ' + R.discourse.total.entries : '—'}</div><div class="text-xs" style="color:var(--ink-muted);">含对话引语的则数</div></div>
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.discourse ? R.discourse.total.density : 0}</div><div class="text-xs" style="color:var(--ink-muted);">全书密度（对／千字）</div></div>
+      </div>
+      <h3 class="ink-title text-base mb-2">门类对话密度（每千字引语对）</h3>
+      <div id="rs-discourse-chap" data-echarts style="width:100%; height:440px;"></div>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <h3 class="ink-title text-base mb-2">上／中／下三卷对照</h3>
+          <table class="data-table">
+            <thead><tr><th>卷次</th><th>条目</th><th>引语对</th><th>含对话则占比</th><th>密度</th></tr></thead>
+            <tbody>
+              ${(R.discourse ? R.discourse.byVolume : []).map(v => `
+                <tr>
+                  <td class="font-bold" style="color:var(--celadon);">${esc(v.volume)}</td>
+                  <td>${v.entries}</td>
+                  <td>${v.quotePairs}</td>
+                  <td>${v.dialogueEntryRatio}%</td>
+                  <td>${v.density}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="ink-title text-base mb-2">对话最密门类</h3>
+          <div class="flex flex-wrap gap-2">
+            ${(R.discourse ? R.discourse.byChapter.slice(0, 10) : []).map(d => `<span class="badge badge-celadon">${esc(d.ch)} ${d.density}</span>`).join('')}
+          </div>
+          <h3 class="ink-title text-base mt-4 mb-2">对话最疏门类</h3>
+          <div class="flex flex-wrap gap-2">
+            ${(R.discourse ? R.discourse.byChapter.slice(-10).reverse() : []).map(d => `<span class="badge badge-seal">${esc(d.ch)} ${d.density}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      ${R.discourse && R.discourse.topEntries.length ? `
+      <h3 class="ink-title text-base mt-4 mb-2">清谈实录：引语对数最多的 ${R.discourse.topEntries.length} 则</h3>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead><tr><th>条目</th><th>引语对</th><th>引导词</th><th>字长</th><th>密度</th><th>原文节选</th></tr></thead>
+          <tbody>
+            ${R.discourse.topEntries.map(t => `
+              <tr>
+                <td class="font-bold" style="color:var(--celadon);">${esc(t.ch)}·${t.seq}</td>
+                <td>${t.quotePairs}</td>
+                <td>${t.lead}</td>
+                <td>${t.chars}</td>
+                <td>${t.density}</td>
+                <td class="text-xs" style="color:var(--ink-soft);">${esc(t.text)}${t.text.length >= 220 ? '…' : ''}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>` : ''}
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十四、人物共现网络核心枢纽（coOccursWith）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">全书 ${R.network.totalNodes} 位人物实例、${R.network.totalEdges} 条同则共现边；此处取度值最高的 ${R.network.nodes.length} 位枢纽与最强的 ${R.network.links.length} 条边绘为力导向图（节点大小 = 度值，色相区分门阀）。</div>
       <div id="rs-network-chart" data-echarts style="width:100%; height:520px;"></div>
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十四、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
+      <h2 class="ink-title text-xl">十五、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">左：${R.clans.length} 个门阀士族按成员出场总则数排序（柱为总则数，标签为门阀名）；右：刘孝标注实际引用的 ${R.citedBooks.length} 种典籍次数。</div>
       <div id="rs-clan-chart" data-echarts style="width:100%; height:420px;"></div>
       <div id="rs-book-chart" data-echarts style="width:100%; height:360px;"></div>
@@ -1946,6 +2004,36 @@ const SHISHUO_APP = (() => {
         });
         window.addEventListener('resize', () => dc.resize());
       }
+
+      // 门类对话密度横向条形（对话体 vs 叙述体）
+      const discDom = document.getElementById('rs-discourse-chap');
+      if (discDom) {
+        const dsc = echarts.init(discDom);
+        const disc = R.discourse || {};
+        const drows = (disc.byChapter || []).slice().reverse();
+        dsc.setOption({
+          grid: { left: 58, right: 68, top: 26, bottom: 26 },
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => {
+            const r = drows[ps[0].dataIndex];
+            return `${r.ch}（${r.volume}）　${r.density} 对/千字<br/>引语对 ${r.quotePairs}｜条目 ${r.entries}｜含对话则 ${r.withDialogue}（${r.dialogueEntryRatio}%）`;
+          } },
+          xAxis: { type: 'value', name: '对／千字', nameTextStyle: { color: '#8b7355' }, splitLine: { lineStyle: { color: '#e8dfc9' } } },
+          yAxis: { type: 'category', data: drows.map(r => r.ch),
+            axisLine: { lineStyle: { color: '#d8ccb4' } },
+            axisLabel: { color: '#4a3f33', fontSize: 11 } },
+          series: [{ type: 'bar', barWidth: '62%', data: drows.map(r => ({
+            value: r.density,
+            itemStyle: { color: r.volume === '上卷' ? '#1f4e5f' : r.volume === '中卷' ? '#8c6200' : '#8b261d' }
+          })),
+            label: { show: true, position: 'right', fontSize: 10, color: '#5c4a32', formatter: '{c}' },
+            markLine: { silent: true, symbol: 'none',
+              data: [{ xAxis: +(disc.total ? disc.total.density : 0),
+                lineStyle: { color: '#8b261d', type: 'dashed' },
+                label: { formatter: '全书均值', color: '#8b261d', fontSize: 10 } }] } }]
+        });
+        window.addEventListener('resize', () => dsc.resize());
+      }
+
       // 品藻门类分布
       barOpt(document.getElementById('rs-appr-chart'),
         R.appraisals.byChapter.map(x => x.ch), R.appraisals.byChapter.map(x => x.n), '#8c6200', '条');

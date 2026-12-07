@@ -169,6 +169,9 @@ const SHISHUO_ONTOLOGY = {
     { id: "personCount", label: "人物实例数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：由正文与刘注回搜考订得到的人物实例总数。" },
     { id: "cooccurrenceEdges", label: "同则共现边数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：人物在同一则条目中共现形成的关系边总数。" },
     { id: "appraisalCount", label: "品藻目题条数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：含「如」「若」式比喻品评的目题原句总数。" },
-    { id: "overallDensity", label: "全书注正文比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：刘注总字数／正文总字数，全书尺度的注疏密度。" }
+    { id: "overallDensity", label: "全书注正文比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：刘注总字数／正文总字数，全书尺度的注疏密度。" },
+    { id: "quotePairs", label: "对话引语对数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：正文成对引号「“…”」的对数。全书 3612 枚引号中 6 则为悬空奇数引号，按则向下取整后得 1803 对。" },
+    { id: "leadWords", label: "引导词出现次数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：曰／云／谓／语／告／答六字经前字白名单与后字黑名单过滤后的计数，已剔除「所谓」「语言」等固定搭配。" },
+    { id: "dialogueEntryRatio", label: "含对话则占比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：至少含一对对话引语的条目数占条目总数的百分比。" }
   ]
 };

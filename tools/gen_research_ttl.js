@@ -38,7 +38,10 @@ const metrics = [
   ['ss:Metric_OverallDensity', 'ss:overallDensity', '全书注正文比', '^^xsd:decimal', c.overallDensity],
   ['ss:Metric_PersonCount', 'ss:personCount', '人物实例数', '^^xsd:integer', c.persons],
   ['ss:Metric_CooccurrenceEdges', 'ss:cooccurrenceEdges', '同则共现边数', '^^xsd:integer', c.edges],
-  ['ss:Metric_AppraisalCount', 'ss:appraisalCount', '品藻目题条数', '^^xsd:integer', c.appraisals]
+  ['ss:Metric_AppraisalCount', 'ss:appraisalCount', '品藻目题条数', '^^xsd:integer', c.appraisals],
+  ['ss:Metric_QuotePairs', 'ss:quotePairs', '对话引语对数', '^^xsd:integer', c.quotePairs],
+  ['ss:Metric_LeadWords', 'ss:leadWords', '引导词出现次数', '^^xsd:integer', c.leadWords],
+  ['ss:Metric_DialogueEntryRatio', 'ss:dialogueEntryRatio', '含对话则占比', '^^xsd:decimal', c.dialogueEntryRatio]
 ];
 lines.push(`# 5.10.1 语料宏观指标（CorpusMetric，${metrics.length} 条）`);
 for (const [iri, prop, label, lit, val] of metrics) {
