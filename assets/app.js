@@ -3,6 +3,13 @@ const SHISHUO_APP = (() => {
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+  // 刘勃篇目标题：数据源标题自带书名号（如「《世说》亮相第一人」），不再外裹《》，避免书名号重复
+  const essayTitle = (t) => {
+    const s = String(t || '').trim();
+    if (s.indexOf('《') >= 0) return s;
+    return '《' + s + '》';
+  };
+
   function renderVerdictBadge(v, label) {
     if (v === 'fact') return `<span class="badge badge-fact">${esc(label || '信史实录')}</span>`;
     return `<span class="badge badge-embellished">${esc(label || '清流润色/传闻')}</span>`;
@@ -380,19 +387,19 @@ const SHISHUO_APP = (() => {
         const excerptBox = xr && xr.paras && xr.paras.length
           ? `<div class="modern-excerpt mt-3">
               <details class="modern-fig-details" open>
-                <summary class="modern-fig-summary">📖 刘勃《世说俗谈》原文节选 · 第 ${essay.id} 篇《${esc(xr.title.replace(/^《|》$/g, ''))}》（${xr.paras.length} 段，${xr.paras.join('').length} 字）</summary>
+                <summary class="modern-fig-summary">📖 刘勃《世说俗谈》原文节选<span class="excerpt-badge">第 ${essay.id} 篇</span><span class="excerpt-book">${esc(essayTitle(xr.title))} · ${xr.paras.length} 段 ${xr.paras.join('').length} 字</span></summary>
                 <div class="modern-excerpt-body">
                   ${xr.paras.map(p => `<p class="modern-excerpt-p">${esc(p)}</p>`).join('')}
-                  <div class="modern-excerpt-src">— 节选自刘勃《世说俗谈》第 ${essay.id} 篇《${esc(xr.title.replace(/^《|》$/g, ''))}》（浙江文艺出版社，2023）</div>
+                  <div class="modern-excerpt-src">— 节选自刘勃《世说俗谈》第 ${essay.id} 篇${esc(essayTitle(xr.title))}（浙江文艺出版社，2023）</div>
                 </div>
               </details>
             </div>`
           : '';
         return `<div class="layer-block layer-modern">${head}
-          <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇《${esc(essay.title.replace(/^《|》$/g, ''))}》</div>
+          <div class="modern-ref">${esc(M.meta.source)} · 第 ${essay.id === 0 ? '序' : essay.id} 篇${esc(essayTitle(essay.title))}</div>
           <div class="modern-row"><span class="modern-k">中心人物</span><span class="modern-v">${esc(essay.figure)}</span></div>
           <div class="modern-row"><span class="modern-k">所属单元</span><span class="modern-v">${esc(essay.part)}</span></div>
-          <div class="modern-gist">${esc(essay.gist)}</div>
+          <div class="modern-gist"><span class="modern-gist-label">【刘勃论点】</span>${esc(essay.gist)}</div>
           ${excerptBox}
           <div class="modern-tip">本站据其论点撰述一句概括（非原书引录）；下方为刘勃原书关于该主人公的详细论述节选，可展开查看。篇目相关的人物关系图谱与生卒双轨时间轴已移入「专题深研」页。</div>
           <a class="layer-link" href="topics.html#figures">→ 查看本篇相关人物图谱与生卒时间轴 ↗</a>
@@ -1678,11 +1685,23 @@ const SHISHUO_APP = (() => {
       if (!hit) return '';
       const e = modern.essays[hit.eid];
       if (!e) return '';
-      return `<div class="p-3 rounded text-sm leading-7" style="background:#e8eff0; border-left:3px solid #8b261d;">
-        <div class="text-xs mb-1" style="color:var(--seal-red);">L4 · 今人解读 · 刘勃《世说俗谈》</div>
-        <div class="font-bold" style="color:var(--seal-red);">${esc(e.title)} <span class="text-xs" style="color:var(--ink-muted);">（${esc(e.part)}）</span></div>
-        ${e.figure && e.figure !== '—' ? `<div class="text-xs mt-1">中心人物：${esc(e.figure)}</div>` : ''}
-        <div class="mt-1" style="color:var(--ink-dark);">${esc(e.gist || '')}</div>
+      const X = window.SHISHUO_MODERN_EXCERPTS;
+      const xr = X && X.excerpts ? X.excerpts.find(x => x.eid === e.id) : null;
+      const exBox = xr && xr.paras && xr.paras.length
+        ? `<details class="modern-fig-details mt-2" open>
+            <summary class="modern-fig-summary">📖 刘勃原文节选<span class="excerpt-badge">第 ${e.id} 篇</span><span class="excerpt-book">${esc(essayTitle(xr.title))} · ${xr.paras.length} 段 ${xr.paras.join('').length} 字</span></summary>
+            <div class="modern-excerpt-body" style="max-height:360px;">
+              ${xr.paras.map(p => `<p class="modern-excerpt-p">${esc(p)}</p>`).join('')}
+              <div class="modern-excerpt-src">— 节选自刘勃《世说俗谈》第 ${e.id} 篇（浙江文艺出版社，2023）</div>
+            </div>
+          </details>`
+        : '';
+      return `<div class="modern-excerpt" style="margin-top:0; box-shadow:none;">
+        <div class="text-xs mb-1" style="color:#2f4b6e; font-weight:700;">L4 · 今人解读 · 刘勃《世说俗谈》</div>
+        <div class="font-bold" style="color:#2f4b6e;">${esc(e.title)} <span class="text-xs" style="color:#7b8aa0;">（${esc(e.part)}）</span></div>
+        ${e.figure && e.figure !== '—' ? `<div class="text-xs mt-1" style="color:#33465e;">中心人物：${esc(e.figure)}</div>` : ''}
+        <div class="modern-gist" style="margin-top:8px;"><span class="modern-gist-label">【刘勃论点】</span>${esc(e.gist || '')}</div>
+        ${exBox}
       </div>`;
     }
 
