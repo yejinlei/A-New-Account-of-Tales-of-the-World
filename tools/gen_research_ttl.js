@@ -41,7 +41,10 @@ const metrics = [
   ['ss:Metric_AppraisalCount', 'ss:appraisalCount', '品藻目题条数', '^^xsd:integer', c.appraisals],
   ['ss:Metric_QuotePairs', 'ss:quotePairs', '对话引语对数', '^^xsd:integer', c.quotePairs],
   ['ss:Metric_LeadWords', 'ss:leadWords', '引导词出现次数', '^^xsd:integer', c.leadWords],
-  ['ss:Metric_DialogueEntryRatio', 'ss:dialogueEntryRatio', '含对话则占比', '^^xsd:decimal', c.dialogueEntryRatio]
+  ['ss:Metric_DialogueEntryRatio', 'ss:dialogueEntryRatio', '含对话则占比', '^^xsd:decimal', c.dialogueEntryRatio],
+  ['ss:Metric_AddressName', 'ss:addressName', '称名（姓名原样）命中次数', '^^xsd:integer', c.addressName],
+  ['ss:Metric_AddressCourtesy', 'ss:addressCourtesy', '称字（姓＋表字）命中次数', '^^xsd:integer', c.addressCourtesy],
+  ['ss:Metric_AddressTitle', 'ss:addressTitle', '称官爵（字号／小字）命中次数', '^^xsd:integer', c.addressTitle]
 ];
 lines.push(`# 5.10.1 语料宏观指标（CorpusMetric，${metrics.length} 条）`);
 for (const [iri, prop, label, lit, val] of metrics) {

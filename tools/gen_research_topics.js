@@ -352,6 +352,87 @@ discTotal.density = +(discTotal.quotePairs / discTotal.chars * 1000).toFixed(2);
 console.log('对话体: 引语对', discTotal.quotePairs, '| 引导词', discTotal.lead, '| 含对话则', discTotal.withDialogue + '/' + discTotal.entries, '| 密度', discTotal.density);
 console.log('门类密度前 5:', discourseChapters.slice(0, 5).map(d => d.ch + d.density).join(' '));
 
+// ---------- 6d. 称谓体系（AddressForm）----------
+// 口径：在《世说新语》正文（不含刘注）中对 366 位人物实例的称呼形态逐串计数，
+//   · 称名（name）＝姓名原样，如「王戎」「桓玄」；
+//   · 称字（courtesy）＝姓＋表字，如「王夷甫」「桓元子」；
+//   · 称官爵（title）＝官爵／字号／小字等其他别名，如「谢太傅」「刘尹」「王大」。
+// 关键处理：
+//   · 表字在数据源中存为繁体（如「處仲」「弘遠」「敬倫」），须转简体后再匹配简体系正文；
+//   · 正文本身繁简并存（如「王濟」/「王济」分属不同条目），故各形态的繁、简两种写法
+//     分别检索后合并计入同一形态，避免漏计；
+//   · 各形态串先并入一个 Set 去重——aliases 里常已含「姓＋字」形式（如「王仲祖」「王夷甫」），
+//     去重前会把这类串双计（王衍 28→56 的错误由此而来）；
+//   · 小字（sobriquet）字段在数据源中为同一错值「也」，不可使用。
+const TRAD2SIMP = { '處': '处', '遠': '远', '倫': '伦', '規': '规', '簡': '简', '髙': '高', '脩': '修', '齡': '龄',
+  '輔': '辅', '國': '国', '揚': '扬', '將': '将', '軍': '军', '勝': '胜', '榮': '荣', '喬': '乔', '護': '护',
+  '驥': '骥', '淵': '渊', '義': '义', '範': '范', '穉': '稚', '禮': '礼', '產': '产', '師': '师', '達': '达',
+  '龍': '龙', '風': '风', '純': '纯', '無': '无' };
+const toSimp = (s) => [...s].map(ch => TRAD2SIMP[ch] || ch).join('');
+// 全书正文（仅刘义庆原文，不含刘注），以 \n 分隔各则避免跨则连缀造成误命中
+const fullBody = entries.map(e => e.body).join('\n');
+const occCount = (str, text) => {
+  if (!str) return 0;
+  let n = 0, p = -1;
+  while ((p = text.indexOf(str, p + 1)) >= 0) n++;
+  return n;
+};
+// 按门类建立正文索引（供分门类交叉观察）
+const chapBody = {};
+for (const e of entries) (chapBody[e.ch] = chapBody[e.ch] || []).push(e.body);
+for (const k of Object.keys(chapBody)) chapBody[k] = chapBody[k].join('\n');
+// 每人的形态集合：本名 + 姓＋表字(简) + aliases(繁+简两种写法)，全部去重
+const addrPerPerson = P.persons.map(p => {
+  const surn = p.name.slice(0, 1);
+  const ziSimp = p.courtesy ? toSimp(surn + p.courtesy) : '';
+  const rawAliases = p.aliases || [];
+  const forms = new Set([p.name]);
+  if (ziSimp) forms.add(ziSimp);
+  for (const a of rawAliases) { forms.add(a); const s = toSimp(a); if (s !== a) forms.add(s); }
+  const byForm = [];
+  for (const f of forms) {
+    const kind = f === p.name ? 'name' : (ziSimp && f === ziSimp ? 'courtesy' : 'title');
+    const n = occCount(f, fullBody);
+    const raw = rawAliases.find(a => a === f || toSimp(a) === f) || '';
+    byForm.push({ form: f, kind, n, raw: (raw && raw !== f) ? raw : '' });
+  }
+  const chapters = {};
+  for (const [k, txt] of Object.entries(chapBody)) {
+    const row = { name: 0, courtesy: 0, title: 0 };
+    for (const b of byForm) if (b.n) row[b.kind] += occCount(b.form, txt);
+    if (row.name + row.courtesy + row.title > 0) chapters[k] = row;
+  }
+  return { name: p.name, entryCount: p.entryCount, clan: p.clan || '', byForm, chapters,
+    total: byForm.reduce((s, b) => s + b.n, 0) };
+});
+// 三类合计（按类求和，而非取每个类首形态）
+const sumKind = (kind) => addrPerPerson.reduce((s, p) => s + p.byForm.filter(b => b.kind === kind).reduce((x, b) => x + b.n, 0), 0);
+const addrTotals = { name: sumKind('name'), courtesy: sumKind('courtesy'), title: sumKind('title'), persons: P.persons.length };
+addrTotals.total = addrTotals.name + addrTotals.courtesy + addrTotals.title;
+// 称呼命中前 20 位人物
+const addrTop = [...addrPerPerson].sort((a, b) => b.total - a.total || b.entryCount - a.entryCount).slice(0, 20);
+// 三类形态分门类分布（仅计 Top20 人物，控制体量）
+const addrByChap = Object.keys(chapBody).map(k => {
+  const row = { ch: k, name: 0, courtesy: 0, title: 0 };
+  for (const p of addrTop) { const c = p.chapters[k]; if (!c) continue; row.name += c.name; row.courtesy += c.courtesy; row.title += c.title; }
+  return { ...row, total: row.name + row.courtesy + row.title };
+}).filter(r => r.total > 0).sort((a, b) => b.total - a.total);
+// 官爵型 / 称字型形态频次（同形态繁简合并，form 取简体、raw 记繁体原形）
+const aggForm = (kind) => {
+  const m = new Map();
+  for (const p of addrPerPerson) for (const b of p.byForm) {
+    if (b.kind !== kind || !b.n) continue;
+    const cur = m.get(b.form) || { person: p.name, form: b.form, raw: b.raw, n: 0 };
+    cur.n += b.n; if (!cur.raw && b.raw) cur.raw = b.raw; m.set(b.form, cur);
+  }
+  return [...m.values()].sort((a, b) => b.n - a.n);
+};
+const titleForms = aggForm('title');
+const courtesyForms = aggForm('courtesy');
+console.log('称谓: 称名', addrTotals.name, '| 称字', addrTotals.courtesy, '| 称官爵', addrTotals.title, '| 合计', addrTotals.total);
+console.log('官爵型前 6:', titleForms.slice(0, 6).map(t => t.form + t.n).join(' '));
+console.log('称字型前 6:', courtesyForms.slice(0, 6).map(t => t.form + t.n).join(' '));
+
 // ---------- 7. 语料宏观指标（CorpusMetric）----------
 const corpus = {
   chapters: C.corpusSummary.totalChapters,
@@ -369,7 +450,10 @@ const corpus = {
   places: places.length,
   quotePairs: discTotal.quotePairs,
   leadWords: discTotal.lead,
-  dialogueEntryRatio: discTotal.dialogueEntryRatio
+  dialogueEntryRatio: discTotal.dialogueEntryRatio,
+  addressName: addrTotals.name,
+  addressCourtesy: addrTotals.courtesy,
+  addressTitle: addrTotals.title
 };
 
 const out = {
@@ -383,7 +467,8 @@ const out = {
   network,
   clans,
   cross: { byClan: cross, pairs: topPairs },
-discourse: { total: discTotal, byVolume: discourseVolumes, byChapter: discourseChapters, topEntries: topDialogue }
+discourse: { total: discTotal, byVolume: discourseVolumes, byChapter: discourseChapters, topEntries: topDialogue },
+  address: { totals: addrTotals, topPersons: addrTop, byChapter: addrByChap, titleForms, courtesyForms }
 };
 fs.writeFileSync('data/shishuo-research.js', '// 《世说新语》主题研究统计（A6 主题研究轴）\n// 由 tools/gen_research_topics.js 从 1,130 则正文 + 3,186 段刘注真实检索产出\nwindow.SHISHUO_RESEARCH = ' + JSON.stringify(out, null, 1) + ';\n');
 console.log('名物:', artifacts.length, '| 地名:', places.length, '| 品藻:', appraisalUniq.length, '| 士族:', clans.length);

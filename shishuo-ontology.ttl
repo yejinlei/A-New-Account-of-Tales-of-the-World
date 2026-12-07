@@ -18,7 +18,7 @@
     schema:dateModified "2026-12-07" ;
     owl:versionInfo "3.0.0" ;
     rdfs:label "《世说新语》深度本体论"@zh , "A New Account of Tales of the World Ontology"@en ;
-    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize）六类数据型属性支撑专题深研的统计式研究。"@zh .
+    rdfs:comment "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize），以及对话体（quotePairs／leadWords／dialogueEntryRatio）与称谓体系（addressName／addressCourtesy／addressTitle）八类数据型属性支撑专题深研的统计式研究。"@zh .
 
 # === 〇、四轴（Axes） ===
 ss:Axis_A1 a owl:Class, skos:Concept ; rdfs:label "版本注疏轴"@zh ; rdfs:comment "回答“哪一卷、哪一版、谁作注”：刘义庆原著 → 刘孝标注（引魏晋佚书 400 余种）→ 宋元明清刊本（宋淳熙本、明袁褧嘉趣堂本、王世懋批点本）→ 现代校笺本（余嘉锡《笺疏》、徐震堮《校笺》）。"@zh ; ss:axisId "A1" ; ss:axisEn "Edition & Commentary Axis" .
@@ -97,7 +97,7 @@ ss:occursAtPlace a owl:ObjectProperty ; rdfs:label "发生于地理空间"@zh ; 
 ss:appraisedAs a owl:ObjectProperty ; rdfs:label "品藻目题"@zh ; rdfs:domain ss:Entry ; rdfs:range ss:AppraisalPhrase .
 ss:measuredBy a owl:ObjectProperty ; rdfs:label "由指标度量"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range ss:Entry .
 
-# === 四、数据属性（Datatype Properties，32） ===
+# === 四、数据属性（Datatype Properties，35） ===
 ss:courtesyName a owl:DatatypeProperty ; rdfs:label "字"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:sobriquet a owl:DatatypeProperty ; rdfs:label "小字/号"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
 ss:lifespan a owl:DatatypeProperty ; rdfs:label "生卒年"@zh ; rdfs:domain ss:Person ; rdfs:range xsd:string .
@@ -130,6 +130,9 @@ ss:overallDensity a owl:DatatypeProperty ; rdfs:label "全书注正文比"@zh ; 
 ss:quotePairs a owl:DatatypeProperty ; rdfs:label "对话引语对数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
 ss:leadWords a owl:DatatypeProperty ; rdfs:label "引导词出现次数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
 ss:dialogueEntryRatio a owl:DatatypeProperty ; rdfs:label "含对话则占比"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:decimal .
+ss:addressName a owl:DatatypeProperty ; rdfs:label "称名命中次数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:addressCourtesy a owl:DatatypeProperty ; rdfs:label "称字命中次数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
+ss:addressTitle a owl:DatatypeProperty ; rdfs:label "称官爵命中次数"@zh ; rdfs:domain ss:CorpusMetric ; rdfs:range xsd:integer .
 
 ################################################################
 # 五、本体实例（ABox Individuals）
@@ -10961,7 +10964,7 @@ ss:Entry_仇隙_8 a ss:Entry, owl:NamedIndividual ;
 # 全部数值来自 1,130 则正文与 3,186 段刘注的真实检索，不含臆造值。
 # ============================================================================
 
-# 5.10.1 语料宏观指标（CorpusMetric，11 条）
+# 5.10.1 语料宏观指标（CorpusMetric，14 条）
 ss:Metric_TotalEntries a ss:CorpusMetric, owl:NamedIndividual ;
     rdfs:label "条目总数"@zh ;
     rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
@@ -11006,6 +11009,18 @@ ss:Metric_DialogueEntryRatio a ss:CorpusMetric, owl:NamedIndividual ;
     rdfs:label "含对话则占比"@zh ;
     rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
     ss:dialogueEntryRatio "88.1"^^xsd:decimal .
+ss:Metric_AddressName a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "称名（姓名原样）命中次数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:addressName "480"^^xsd:integer .
+ss:Metric_AddressCourtesy a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "称字（姓＋表字）命中次数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:addressCourtesy "459"^^xsd:integer .
+ss:Metric_AddressTitle a ss:CorpusMetric, owl:NamedIndividual ;
+    rdfs:label "称官爵（字号／小字）命中次数"@zh ;
+    rdfs:comment "由 tools/gen_research_topics.js 对全本语料逐字检索产出。"@zh ;
+    ss:addressTitle "200"^^xsd:integer .
 
 # 5.10.2 名物意象（ArtifactInstance，26 种，经前字白名单与后字黑名单逐字核验）
 ss:Artifact_01_酒 a ss:ArtifactInstance, owl:NamedIndividual ;
@@ -12084,4 +12099,4 @@ ss:Entry_任诞_34 a ss:Entry ; ss:occursAtPlace ss:PlaceX_50_陈郡 .
 ss:Entry_言语_72 a ss:Entry ; ss:occursAtPlace ss:PlaceX_51_零陵 .
 ss:Entry_言语_65 a ss:Entry ; ss:occursAtPlace ss:PlaceX_52_魏郡 .
 
-# 5.10 完（CorpusMetric 11 条 + ArtifactInstance 26 + PlaceInstance 52 + AppraisalPhrase 189 + 关联 78 条）
+# 5.10 完（CorpusMetric 14 条 + ArtifactInstance 26 + PlaceInstance 52 + AppraisalPhrase 189 + 关联 78 条）

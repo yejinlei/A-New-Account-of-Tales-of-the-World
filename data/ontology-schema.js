@@ -9,7 +9,7 @@ const SHISHUO_ONTOLOGY = {
     enTitle: "A New Account of Tales of the World Ontology",
     version: "3.0.0",
     dateModified: "2026-12-07",
-    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize）六类数据型属性支撑专题深研的统计式研究。"
+    description: "以南朝宋刘义庆撰、梁刘孝标注《世说新语》三卷三十六门为底本，融合余嘉锡《世说新语笺疏》等历代校注成果，构建覆盖版本注疏、门类玄理、士族人物、时代风物的 4 轴 × 7 层正交知识本体。v2.0 新增 A5 阐释考辨轴：以单则为单元，建立 L1 通行文本 → L2 刘孝标注 → L3 余嘉锡笺疏 → L4 现代学者解读的四层可追溯考辨模型，并为人物志补充门阀、字号、生卒与关系边实例属性。v3.0 新增 A6 主题研究轴：全部指标由 1,130 则正文、3,186 段刘注与 366 位人物实例的真实文本直接统计产出，不设臆造数值——名物意象（ArtifactInstance）、地理空间（PlaceInstance）、注疏密度（annotationDensity）、目题品藻（Appraisal）、共现网络（coOccursWith）、门阀势力（clanSize），以及对话体（quotePairs／leadWords／dialogueEntryRatio）与称谓体系（addressName／addressCourtesy／addressTitle）八类数据型属性支撑专题深研的统计式研究。"
   },
 
   axes: [
@@ -172,6 +172,9 @@ const SHISHUO_ONTOLOGY = {
     { id: "overallDensity", label: "全书注正文比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：刘注总字数／正文总字数，全书尺度的注疏密度。" },
     { id: "quotePairs", label: "对话引语对数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：正文成对引号「“…”」的对数。全书 3612 枚引号中 6 则为悬空奇数引号，按则向下取整后得 1803 对。" },
     { id: "leadWords", label: "引导词出现次数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：曰／云／谓／语／告／答六字经前字白名单与后字黑名单过滤后的计数，已剔除「所谓」「语言」等固定搭配。" },
-    { id: "dialogueEntryRatio", label: "含对话则占比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：至少含一对对话引语的条目数占条目总数的百分比。" }
+    { id: "dialogueEntryRatio", label: "含对话则占比", domain: "CorpusMetric", range: "xsd:decimal", desc: "v3.0：至少含一对对话引语的条目数占条目总数的百分比。" },
+    { id: "addressName", label: "称名命中次数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：以姓名原样出现的称呼次数（如「王戎」「桓玄」）。" },
+    { id: "addressCourtesy", label: "称字命中次数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：以「姓＋表字」出现的称呼次数（如「王夷甫」「孙兴公」）；表字在源数据中存为繁体，已转简体后匹配。" },
+    { id: "addressTitle", label: "称官爵命中次数", domain: "CorpusMetric", range: "xsd:integer", desc: "v3.0：以官爵、字号、小字等其他别名出现的称呼次数（如「谢太傅」「刘尹」「王大」）。" }
   ]
 };

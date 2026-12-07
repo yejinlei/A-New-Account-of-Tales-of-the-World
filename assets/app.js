@@ -1500,13 +1500,85 @@ const SHISHUO_APP = (() => {
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十四、人物共现网络核心枢纽（coOccursWith）</h2>
+      <h2 class="ink-title text-xl">十四、称谓体系：称名／称字／称官爵（AddressForm）</h2>
+      <div class="text-xs mb-3" style="color:var(--ink-muted);">对 ${R.address ? R.address.totals.persons : 0} 位人物实例，按既有字段（本名、表字、别名）逐串检索正文（不含刘注），把每人出现的称呼形态分为三类：称名＝姓名原样（如「王戎」），称字＝姓＋表字（如「王夷甫」），称官爵＝官爵／字号／小字等其他别名（如「谢太傅」「刘尹」「王大」）。表字在数据源中存为繁体（如「處仲」「敬倫」），已转简体后匹配；正文繁简并存（如「王濟」「王济」），各形态繁简两种写法分别检索后合并计数；各类形态串先按字面去重，故 aliases 中已含的「姓＋字」形式不会被双计。三类合计 ${R.address ? R.address.totals.total : 0} 次。</div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.address ? R.address.totals.name : 0}</div><div class="text-xs" style="color:var(--ink-muted);">称名（姓名原样）</div></div>
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.address ? R.address.totals.courtesy : 0}</div><div class="text-xs" style="color:var(--ink-muted);">称字（姓＋表字）</div></div>
+        <div class="metric-card"><div class="text-2xl font-bold" style="color:var(--ink);">${R.address ? R.address.totals.title : 0}</div><div class="text-xs" style="color:var(--ink-muted);">称官爵（字号／小字）</div></div>
+      </div>
+      <h3 class="ink-title text-base mb-2">三类形态分门类分布（取称呼命中前 ${R.address ? R.address.topPersons.length : 0} 位人物）</h3>
+      <div id="rs-addr-chap" data-echarts style="width:100%; height:420px;"></div>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <h3 class="ink-title text-base mb-2">典型官爵／字号型称谓</h3>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead><tr><th>称谓</th><th>原形</th><th>所指</th><th>正文命中</th></tr></thead>
+              <tbody>
+                ${(R.address ? R.address.titleForms.slice(0, 15) : []).map(t => `
+                  <tr>
+                    <td class="font-bold" style="color:var(--seal);">${esc(t.form)}</td>
+                    <td>${t.raw ? esc(t.raw) : '—'}</td>
+                    <td>${esc(t.person)}</td>
+                    <td>${t.n}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="ink-title text-base mb-2">典型称字型（姓＋表字）称谓</h3>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead><tr><th>称谓</th><th>所指</th><th>正文命中</th></tr></thead>
+              <tbody>
+                ${(R.address ? R.address.courtesyForms.slice(0, 15) : []).map(t => `
+                  <tr>
+                    <td class="font-bold" style="color:var(--celadon);">${esc(t.form)}</td>
+                    <td>${esc(t.person)}</td>
+                    <td>${t.n}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3 class="ink-title text-base mt-4 mb-2">称呼形态命中前 ${R.address ? R.address.topPersons.length : 0} 位人物</h3>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead><tr><th>人物</th><th>出场条目</th><th>称名</th><th>称字</th><th>称官爵</th><th>三类合计</th></tr></thead>
+          <tbody>
+            ${(R.address ? R.address.topPersons : []).map(p => {
+              const show = (k) => {
+                const list = p.byForm.filter(b => b.kind === k);
+                if (!list.length) return '—';
+                const hit = list.filter(b => b.n);
+                return (hit.length ? hit : list).map(b => `${esc(b.form)} ${b.n}`).join('、');
+              };
+              return `
+              <tr>
+                <td class="font-bold" style="color:var(--ink);">${esc(p.name)}</td>
+                <td>${p.entryCount}</td>
+                <td>${show('name')}</td>
+                <td>${show('courtesy')}</td>
+                <td>${show('title')}</td>
+                <td class="font-bold">${p.total}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ancient-box mb-6">
+      <h2 class="ink-title text-xl">十五、人物共现网络核心枢纽（coOccursWith）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">全书 ${R.network.totalNodes} 位人物实例、${R.network.totalEdges} 条同则共现边；此处取度值最高的 ${R.network.nodes.length} 位枢纽与最强的 ${R.network.links.length} 条边绘为力导向图（节点大小 = 度值，色相区分门阀）。</div>
       <div id="rs-network-chart" data-echarts style="width:100%; height:520px;"></div>
     </section>
 
     <section class="ancient-box mb-6">
-      <h2 class="ink-title text-xl">十五、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
+      <h2 class="ink-title text-xl">十六、门阀士族势力与刘注引书（Clan · CitedBook）</h2>
       <div class="text-xs mb-3" style="color:var(--ink-muted);">左：${R.clans.length} 个门阀士族按成员出场总则数排序（柱为总则数，标签为门阀名）；右：刘孝标注实际引用的 ${R.citedBooks.length} 种典籍次数。</div>
       <div id="rs-clan-chart" data-echarts style="width:100%; height:420px;"></div>
       <div id="rs-book-chart" data-echarts style="width:100%; height:360px;"></div>
@@ -2032,6 +2104,36 @@ const SHISHUO_APP = (() => {
                 label: { formatter: '全书均值', color: '#8b261d', fontSize: 10 } }] } }]
         });
         window.addEventListener('resize', () => dsc.resize());
+      }
+
+      // 称谓体系：三类形态分门类堆叠条形（横向，36 门）
+      const addrDom = document.getElementById('rs-addr-chap');
+      if (addrDom) {
+        const adc = echarts.init(addrDom);
+        const arows = (R.address ? R.address.byChapter : []).slice().reverse();
+        adc.setOption({
+          grid: { left: 58, right: 76, top: 30, bottom: 26 },
+          legend: { data: ['称名', '称字', '称官爵'], textStyle: { color: '#4a3f33', fontSize: 11 }, top: 2 },
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => {
+            const r = arows[ps[0].dataIndex];
+            return `${r.ch}<br/>称名 ${r.name}｜称字 ${r.courtesy}｜称官爵 ${r.title}<br/>合计 ${r.total}`;
+          } },
+          xAxis: { type: 'value', name: '命中次数', nameTextStyle: { color: '#8b7355' }, splitLine: { lineStyle: { color: '#e8dfc9' } } },
+          yAxis: { type: 'category', data: arows.map(r => r.ch),
+            axisLine: { lineStyle: { color: '#d8ccb4' } },
+            axisLabel: { color: '#4a3f33', fontSize: 11 } },
+          series: [
+            { name: '称名', type: 'bar', stack: 'a', barWidth: '62%', data: arows.map(r => r.name),
+              itemStyle: { color: '#1f4e5f' } },
+            { name: '称字', type: 'bar', stack: 'a', data: arows.map(r => r.courtesy),
+              itemStyle: { color: '#8c6200' } },
+            { name: '称官爵', type: 'bar', stack: 'a', data: arows.map(r => r.title),
+              itemStyle: { color: '#8b261d', borderRadius: [0, 3, 3, 0] },
+              label: { show: true, position: 'right', fontSize: 10, color: '#5c4a32',
+                formatter: (p) => arows[p.dataIndex].total } }
+          ]
+        });
+        window.addEventListener('resize', () => adc.resize());
       }
 
       // 品藻门类分布
