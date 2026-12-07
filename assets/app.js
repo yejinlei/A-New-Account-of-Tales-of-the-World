@@ -1996,7 +1996,7 @@ const SHISHUO_APP = (() => {
       barOpt(document.getElementById('rs-place-chart'),
         top20(R.places, 20).map(a => a.name), top20(R.places, 20).map(a => a.count), '#8b261d');
 
-      // 门类 → 卷次 映射（36 门，上卷 1-12、中卷 13-24、下卷 25-36）
+      // 门类 → 卷次 映射（三卷形制：上卷德行—文学 id1-4、中卷方正—豪爽 id5-13、下卷容止—仇隙 id14-36）
       const volOf = Object.fromEntries(R.density.byChapter.map(d => [d.ch, d.volume]));
       const VOL_ORDER = ['上卷', '中卷', '下卷'];
       const volColor = { '上卷': '#1f4e5f', '中卷': '#8c6200', '下卷': '#8b261d' };

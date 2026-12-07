@@ -15,7 +15,8 @@ const C = window.SHISHUO_CORPUS_STATS;
 // 语料索引：每条 = { ch, seq, body(正文), anno(刘注) }
 const VOL_OF = {};
 let vol = '上卷';
-for (const ch of U) { VOL_OF[ch.title] = vol; if (ch.id === 12) vol = '中卷'; if (ch.id === 24) vol = '下卷'; }
+// 三卷形制按版本学（上卷德行—文学 id1-4、中卷方正—豪爽 id5-13、下卷容止—仇隙 id14-36）
+for (const ch of U) { VOL_OF[ch.title] = vol; if (ch.id === 4) vol = '中卷'; if (ch.id === 13) vol = '下卷'; }
 const entries = [];
 for (const ch of U) for (const it of ch.items) {
   entries.push({ ch: ch.title, volume: VOL_OF[ch.title], seq: it.seq, body: it.simp || '', anno: it.anno || '', all: (it.simp || '') + (it.anno || '') });
@@ -413,7 +414,7 @@ addrTotals.total = addrTotals.name + addrTotals.courtesy + addrTotals.title;
 const addrTop = [...addrPerPerson].sort((a, b) => b.total - a.total || b.entryCount - a.entryCount).slice(0, 20);
 // 三类形态分门类分布（仅计 Top20 人物，控制体量）
 const addrByChap = Object.keys(chapBody).map(k => {
-  const row = { ch: k, name: 0, courtesy: 0, title: 0 };
+  const row = { ch: k, volume: VOL_OF[k] || '', name: 0, courtesy: 0, title: 0 };
   for (const p of addrTop) { const c = p.chapters[k]; if (!c) continue; row.name += c.name; row.courtesy += c.courtesy; row.title += c.title; }
   return { ...row, total: row.name + row.courtesy + row.title };
 }).filter(r => r.total > 0).sort((a, b) => b.total - a.total);

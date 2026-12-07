@@ -2181,7 +2181,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "方正",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 5,
     "n": 66,
     "withAnno": 66,
@@ -2197,7 +2197,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "雅量",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 6,
     "n": 42,
     "withAnno": 41,
@@ -2213,7 +2213,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "识鉴",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 7,
     "n": 28,
     "withAnno": 28,
@@ -2229,7 +2229,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "赏誉",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 8,
     "n": 156,
     "withAnno": 149,
@@ -2245,7 +2245,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "品藻",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 9,
     "n": 88,
     "withAnno": 79,
@@ -2261,7 +2261,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "规箴",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 10,
     "n": 27,
     "withAnno": 25,
@@ -2277,7 +2277,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "捷悟",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 11,
     "n": 7,
     "withAnno": 5,
@@ -2293,7 +2293,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "夙惠",
-    "volume": "上卷",
+    "volume": "中卷",
     "id": 12,
     "n": 7,
     "withAnno": 4,
@@ -2325,7 +2325,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "容止",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 14,
     "n": 39,
     "withAnno": 28,
@@ -2341,7 +2341,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "自新",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 15,
     "n": 2,
     "withAnno": 2,
@@ -2357,7 +2357,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "企羡",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 16,
     "n": 6,
     "withAnno": 0,
@@ -2373,7 +2373,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "伤逝",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 17,
     "n": 19,
     "withAnno": 17,
@@ -2389,7 +2389,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "栖逸",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 18,
     "n": 17,
     "withAnno": 16,
@@ -2405,7 +2405,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "贤媛",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 19,
     "n": 32,
     "withAnno": 31,
@@ -2421,7 +2421,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "术解",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 20,
     "n": 11,
     "withAnno": 8,
@@ -2437,7 +2437,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "巧艺",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 21,
     "n": 14,
     "withAnno": 0,
@@ -2453,7 +2453,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "宠礼",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 22,
     "n": 6,
     "withAnno": 5,
@@ -2469,7 +2469,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "任诞",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 23,
     "n": 54,
     "withAnno": 49,
@@ -2485,7 +2485,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "简傲",
-    "volume": "中卷",
+    "volume": "下卷",
     "id": 24,
     "n": 17,
     "withAnno": 13,
@@ -6778,36 +6778,36 @@ window.SHISHUO_RESEARCH = {
   "byVolume": [
    {
     "volume": "上卷",
-    "entries": 706,
-    "chars": 46114,
-    "quotePairs": 1149,
-    "lead": 493,
-    "dialogueEntryRatio": 89.7,
-    "density": 24.92
+    "entries": 285,
+    "chars": 20144,
+    "quotePairs": 466,
+    "lead": 214,
+    "dialogueEntryRatio": 87,
+    "density": 23.13
    },
    {
     "volume": "中卷",
-    "entries": 230,
-    "chars": 16163,
-    "quotePairs": 315,
-    "lead": 146,
-    "dialogueEntryRatio": 83.5,
-    "density": 19.49
+    "entries": 434,
+    "chars": 26843,
+    "quotePairs": 696,
+    "lead": 285,
+    "dialogueEntryRatio": 91.2,
+    "density": 25.93
    },
    {
     "volume": "下卷",
-    "entries": 194,
-    "chars": 14770,
-    "quotePairs": 339,
-    "lead": 180,
-    "dialogueEntryRatio": 88.1,
-    "density": 22.95
+    "entries": 411,
+    "chars": 30060,
+    "quotePairs": 641,
+    "lead": 320,
+    "dialogueEntryRatio": 85.6,
+    "density": 21.32
    }
   ],
   "byChapter": [
    {
     "ch": "品藻",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 88,
     "chars": 4414,
     "quotePairs": 177,
@@ -6829,7 +6829,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "赏誉",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 156,
     "chars": 6419,
     "quotePairs": 194,
@@ -6862,7 +6862,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "夙惠",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 7,
     "chars": 731,
     "quotePairs": 20,
@@ -6873,7 +6873,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "术解",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 11,
     "chars": 906,
     "quotePairs": 23,
@@ -6884,7 +6884,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "容止",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 39,
     "chars": 1776,
     "quotePairs": 45,
@@ -6895,7 +6895,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "方正",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 66,
     "chars": 5587,
     "quotePairs": 126,
@@ -6917,7 +6917,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "伤逝",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 19,
     "chars": 1138,
     "quotePairs": 25,
@@ -6939,7 +6939,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "规箴",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 27,
     "chars": 2343,
     "quotePairs": 51,
@@ -6972,7 +6972,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "识鉴",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 28,
     "chars": 2295,
     "quotePairs": 47,
@@ -6983,7 +6983,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "贤媛",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 32,
     "chars": 3169,
     "quotePairs": 64,
@@ -6994,7 +6994,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "简傲",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 17,
     "chars": 1522,
     "quotePairs": 30,
@@ -7005,7 +7005,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "任诞",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 54,
     "chars": 3906,
     "quotePairs": 76,
@@ -7016,7 +7016,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "宠礼",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 6,
     "chars": 363,
     "quotePairs": 7,
@@ -7027,7 +7027,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "企羡",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 6,
     "chars": 267,
     "quotePairs": 5,
@@ -7038,7 +7038,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "捷悟",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 7,
     "chars": 703,
     "quotePairs": 13,
@@ -7093,7 +7093,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "雅量",
-    "volume": "上卷",
+    "volume": "中卷",
     "entries": 42,
     "chars": 3478,
     "quotePairs": 55,
@@ -7148,7 +7148,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "巧艺",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 14,
     "chars": 747,
     "quotePairs": 10,
@@ -7181,7 +7181,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "栖逸",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 17,
     "chars": 1125,
     "quotePairs": 14,
@@ -7192,7 +7192,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "自新",
-    "volume": "中卷",
+    "volume": "下卷",
     "entries": 2,
     "chars": 371,
     "quotePairs": 3,
@@ -7206,7 +7206,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "品藻",
     "seq": 36,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 16,
     "lead": 10,
     "chars": 207,
@@ -7216,7 +7216,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "赏誉",
     "seq": 17,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 11,
     "lead": 5,
     "chars": 371,
@@ -7256,7 +7256,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "贤媛",
     "seq": 6,
-    "volume": "中卷",
+    "volume": "下卷",
     "quotePairs": 7,
     "lead": 4,
     "chars": 218,
@@ -7266,7 +7266,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "捷悟",
     "seq": 3,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 7,
     "lead": 3,
     "chars": 181,
@@ -7276,7 +7276,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "品藻",
     "seq": 15,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 7,
     "lead": 2,
     "chars": 113,
@@ -7296,7 +7296,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "识鉴",
     "seq": 28,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 6,
     "lead": 0,
     "chars": 170,
@@ -7326,7 +7326,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "简傲",
     "seq": 11,
-    "volume": "中卷",
+    "volume": "下卷",
     "quotePairs": 6,
     "lead": 6,
     "chars": 93,
@@ -7336,7 +7336,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "品藻",
     "seq": 76,
-    "volume": "上卷",
+    "volume": "中卷",
     "quotePairs": 6,
     "lead": 2,
     "chars": 77,
@@ -7346,7 +7346,7 @@ window.SHISHUO_RESEARCH = {
    {
     "ch": "术解",
     "seq": 9,
-    "volume": "中卷",
+    "volume": "下卷",
     "quotePairs": 6,
     "lead": 0,
     "chars": 70,
@@ -8912,6 +8912,7 @@ window.SHISHUO_RESEARCH = {
   "byChapter": [
    {
     "ch": "品藻",
+    "volume": "中卷",
     "name": 13,
     "courtesy": 19,
     "title": 24,
@@ -8919,6 +8920,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "赏誉",
+    "volume": "中卷",
     "name": 18,
     "courtesy": 8,
     "title": 28,
@@ -8926,6 +8928,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "文学",
+    "volume": "上卷",
     "name": 8,
     "courtesy": 29,
     "title": 12,
@@ -8933,6 +8936,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "言语",
+    "volume": "上卷",
     "name": 14,
     "courtesy": 11,
     "title": 16,
@@ -8940,6 +8944,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "任诞",
+    "volume": "下卷",
     "name": 18,
     "courtesy": 3,
     "title": 10,
@@ -8947,6 +8952,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "排调",
+    "volume": "下卷",
     "name": 10,
     "courtesy": 13,
     "title": 7,
@@ -8954,6 +8960,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "雅量",
+    "volume": "中卷",
     "name": 10,
     "courtesy": 8,
     "title": 7,
@@ -8961,6 +8968,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "方正",
+    "volume": "中卷",
     "name": 5,
     "courtesy": 9,
     "title": 7,
@@ -8968,6 +8976,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "轻诋",
+    "volume": "下卷",
     "name": 6,
     "courtesy": 8,
     "title": 6,
@@ -8975,6 +8984,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "识鉴",
+    "volume": "中卷",
     "name": 5,
     "courtesy": 5,
     "title": 8,
@@ -8982,6 +8992,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "德行",
+    "volume": "上卷",
     "name": 8,
     "courtesy": 1,
     "title": 5,
@@ -8989,6 +9000,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "容止",
+    "volume": "下卷",
     "name": 2,
     "courtesy": 9,
     "title": 3,
@@ -8996,6 +9008,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "简傲",
+    "volume": "下卷",
     "name": 11,
     "courtesy": 0,
     "title": 1,
@@ -9003,6 +9016,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "伤逝",
+    "volume": "下卷",
     "name": 4,
     "courtesy": 6,
     "title": 1,
@@ -9010,6 +9024,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "规箴",
+    "volume": "中卷",
     "name": 2,
     "courtesy": 3,
     "title": 5,
@@ -9017,6 +9032,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "豪爽",
+    "volume": "中卷",
     "name": 1,
     "courtesy": 2,
     "title": 5,
@@ -9024,6 +9040,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "俭啬",
+    "volume": "下卷",
     "name": 4,
     "courtesy": 4,
     "title": 0,
@@ -9031,6 +9048,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "汰侈",
+    "volume": "下卷",
     "name": 1,
     "courtesy": 6,
     "title": 1,
@@ -9038,6 +9056,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "巧艺",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 6,
     "title": 1,
@@ -9045,6 +9064,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "政事",
+    "volume": "上卷",
     "name": 2,
     "courtesy": 0,
     "title": 4,
@@ -9052,6 +9072,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "栖逸",
+    "volume": "下卷",
     "name": 4,
     "courtesy": 0,
     "title": 1,
@@ -9059,6 +9080,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "贤媛",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 2,
     "title": 2,
@@ -9066,6 +9088,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "黜免",
+    "volume": "下卷",
     "name": 1,
     "courtesy": 2,
     "title": 1,
@@ -9073,6 +9096,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "尤悔",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 0,
     "title": 4,
@@ -9080,6 +9104,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "宠礼",
+    "volume": "下卷",
     "name": 1,
     "courtesy": 0,
     "title": 2,
@@ -9087,6 +9112,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "假谲",
+    "volume": "下卷",
     "name": 1,
     "courtesy": 1,
     "title": 1,
@@ -9094,6 +9120,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "忿狷",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 0,
     "title": 3,
@@ -9101,6 +9128,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "纰漏",
+    "volume": "下卷",
     "name": 1,
     "courtesy": 1,
     "title": 1,
@@ -9108,6 +9136,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "仇隙",
+    "volume": "下卷",
     "name": 2,
     "courtesy": 0,
     "title": 1,
@@ -9115,6 +9144,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "捷悟",
+    "volume": "中卷",
     "name": 1,
     "courtesy": 0,
     "title": 1,
@@ -9122,6 +9152,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "夙惠",
+    "volume": "中卷",
     "name": 0,
     "courtesy": 0,
     "title": 2,
@@ -9129,6 +9160,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "术解",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 2,
     "title": 0,
@@ -9136,6 +9168,7 @@ window.SHISHUO_RESEARCH = {
    },
    {
     "ch": "企羡",
+    "volume": "下卷",
     "name": 0,
     "courtesy": 1,
     "title": 0,
